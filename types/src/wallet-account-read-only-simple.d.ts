@@ -9,6 +9,24 @@
  */
 export interface IWalletAccountReadOnlySimple {
     /**
+     * The account's configuration.
+     *
+     * @type {Readonly<Record<string, unknown>>}
+     */
+    get config(): Readonly<Record<string, unknown>>;
+    /**
+     * True if the account only provides read-only operations.
+     *
+     * @type {boolean}
+     */
+    get isReadOnly(): boolean;
+    /**
+     * The network the account interacts with.
+     *
+     * @type {string}
+     */
+    get network(): string;
+    /**
      * Returns the account's address.
      *
      * @returns {Promise<string>} The account's address.

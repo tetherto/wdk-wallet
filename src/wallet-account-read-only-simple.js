@@ -72,6 +72,33 @@ import { NotImplementedError } from './errors.js'
  */
 export class IWalletAccountReadOnlySimple {
   /**
+   * The account's configuration.
+   *
+   * @type {Readonly<Record<string, unknown>>}
+   */
+  get config () {
+    throw new NotImplementedError('config')
+  }
+
+  /**
+   * True if the account only provides read-only operations.
+   *
+   * @type {boolean}
+   */
+  get isReadOnly () {
+    throw new NotImplementedError('isReadOnly')
+  }
+
+  /**
+   * The network the account interacts with.
+   *
+   * @type {string}
+   */
+  get network () {
+    throw new NotImplementedError('network')
+  }
+
+  /**
    * Returns the account's address.
    *
    * @returns {Promise<string>} The account's address.

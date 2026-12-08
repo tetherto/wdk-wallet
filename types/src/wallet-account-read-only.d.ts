@@ -12,12 +12,6 @@ export namespace FINALITY {
 /** @interface */
 export interface IWalletAccountReadOnly extends IWalletAccountReadOnlySimple {
     /**
-     * The account's configuration.
-     *
-     * @type {Readonly<Record<string, unknown>>}
-     */
-    get config(): Readonly<Record<string, unknown>>;
-    /**
      * Quotes the costs of a send transaction operation.
      *
      * @param {Transaction} tx - The transaction.
@@ -91,6 +85,19 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      * @type {Readonly<Record<string, unknown>>}
      */
     get config(): Readonly<Record<string, unknown>>;
+    /**
+     * True if the account only provides read-only operations.
+     *
+     * @type {boolean}
+     */
+    get isReadOnly(): boolean;
+    /**
+     * The network the account interacts with.
+     *
+     * @abstract
+     * @type {string}
+     */
+    abstract get network(): string;
     /**
      * Returns the account's address.
      *
