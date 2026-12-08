@@ -1,5 +1,11 @@
 /** @interface */
-export interface ILendingProtocol {
+export interface ILendingProtocol extends IProtocol {
+    /**
+     * The protocol's type.
+     *
+     * @type {'lending'}
+     */
+    get protocolType(): "lending";
     /**
      * Supplies a specific token amount to the lending pool.
      *
@@ -139,6 +145,12 @@ export default abstract class LendingProtocol implements ILendingProtocol {
      * @type {IWalletAccountReadOnly | IWalletAccount}
      */
     protected _account: IWalletAccountReadOnly | IWalletAccount;
+    /**
+     * The protocol's type.
+     *
+     * @type {'lending'}
+     */
+    get protocolType(): "lending";
     /**
      * Supplies a specific token amount to the lending pool.
      *
@@ -366,3 +378,4 @@ export type RepayResult = {
      */
     fee: bigint;
 };
+import { IProtocol } from './protocol.js';

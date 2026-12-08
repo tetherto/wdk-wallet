@@ -13,6 +13,8 @@
 // limitations under the License.
 'use strict'
 
+import { IProtocol } from './protocol.js'
+
 import { NotImplementedError } from './errors.js'
 
 /** @typedef {import('../wallet-account-read-only.js').IWalletAccountReadOnly} IWalletAccountReadOnly */
@@ -139,7 +141,16 @@ import { NotImplementedError } from './errors.js'
  */
 
 /** @interface */
-export class IFiatProtocol {
+export class IFiatProtocol extends IProtocol {
+  /**
+   * The protocol's type.
+   *
+   * @type {'fiat'}
+   */
+  get protocolType () {
+    throw new NotImplementedError('protocolType')
+  }
+
   /**
    * Gets a quote for a crypto asset purchase.
    *
@@ -283,6 +294,15 @@ export default class FiatProtocol {
      * @type {IWalletAccountReadOnly | IWalletAccount | undefined}
      */
     this._account = account
+  }
+
+  /**
+   * The protocol's type.
+   *
+   * @type {'fiat'}
+   */
+  get protocolType () {
+    return 'fiat'
   }
 
   /**

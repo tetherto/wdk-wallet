@@ -13,6 +13,8 @@
 // limitations under the License.
 'use strict'
 
+/** @typedef {import('./protocol.js').ProtocolType} ProtocolType */
+
 /** @typedef {import('./swap-protocol.js').SwapProtocolConfig} SwapProtocolConfig */
 /** @typedef {import('./swap-protocol.js').SwapOptions} SwapOptions */
 /** @typedef {import('./swap-protocol.js').SwapResult} SwapResult */
@@ -97,6 +99,8 @@
 /** @typedef {import('./errors.js').SellErrorOptions} SellErrorOptions */
 /** @typedef {import('./errors.js').SwidgeErrorOptions} SwidgeErrorOptions */
 /** @typedef {import('./errors.js').SdaErrorOptions} SdaErrorOptions */
+
+export { IProtocol } from './protocol.js'
 
 export { default as SwapProtocol, ISwapProtocol } from './swap-protocol.js'
 

@@ -1,3 +1,4 @@
+export type ProtocolType = import("./protocol.js").ProtocolType;
 export type SwapProtocolConfig = import("./swap-protocol.js").SwapProtocolConfig;
 export type SwapOptions = import("./swap-protocol.js").SwapOptions;
 export type SwapResult = import("./swap-protocol.js").SwapResult;
@@ -72,6 +73,7 @@ export type BuyErrorOptions = import("./errors.js").BuyErrorOptions;
 export type SellErrorOptions = import("./errors.js").SellErrorOptions;
 export type SwidgeErrorOptions = import("./errors.js").SwidgeErrorOptions;
 export type SdaErrorOptions = import("./errors.js").SdaErrorOptions;
+export { IProtocol } from "./protocol.js";
 export { default as SwapProtocol, ISwapProtocol } from "./swap-protocol.js";
 export { default as BridgeProtocol, IBridgeProtocol } from "./bridge-protocol.js";
 export { default as LendingProtocol, ILendingProtocol } from "./lending-protocol.js";

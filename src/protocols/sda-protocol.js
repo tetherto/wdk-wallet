@@ -13,6 +13,8 @@
 // limitations under the License.
 'use strict'
 
+import { IProtocol } from './protocol.js'
+
 import { NotImplementedError, UnsupportedOperationError } from './errors.js'
 
 /** @typedef {import('../wallet-account-read-only.js').IWalletAccountReadOnly} IWalletAccountReadOnly */
@@ -232,7 +234,16 @@ import { NotImplementedError, UnsupportedOperationError } from './errors.js'
  *
  * @interface
  */
-export class ISdaProtocol {
+export class ISdaProtocol extends IProtocol {
+  /**
+   * The protocol's type.
+   *
+   * @type {'sda'}
+   */
+  get protocolType () {
+    throw new NotImplementedError('protocolType')
+  }
+
   /**
    * Lists the conversion routes the protocol supports: source chains, accepted input tokens, output assets and
    * per-route deposit limits. A protocol that discovers routes by blockchain pairs might require the `sourceChain`
@@ -459,6 +470,15 @@ export default class SdaProtocol {
      * @type {IWalletAccountReadOnly | IWalletAccount | undefined}
      */
     this._account = account
+  }
+
+  /**
+   * The protocol's type.
+   *
+   * @type {'sda'}
+   */
+  get protocolType () {
+    return 'sda'
   }
 
   /**

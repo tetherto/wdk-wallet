@@ -13,6 +13,8 @@
 // limitations under the License.
 'use strict'
 
+import { IProtocol } from './protocol.js'
+
 import { NotImplementedError } from './errors.js'
 
 /** @typedef {import('../wallet-account-read-only.js').IWalletAccountReadOnly} IWalletAccountReadOnly */
@@ -85,7 +87,16 @@ import { NotImplementedError } from './errors.js'
  */
 
 /** @interface */
-export class ILendingProtocol {
+export class ILendingProtocol extends IProtocol {
+  /**
+   * The protocol's type.
+   *
+   * @type {'lending'}
+   */
+  get protocolType () {
+    throw new NotImplementedError('protocolType')
+  }
+
   /**
    * Supplies a specific token amount to the lending pool.
    *
@@ -249,6 +260,15 @@ export default class LendingProtocol {
      * @type {IWalletAccountReadOnly | IWalletAccount}
      */
     this._account = account
+  }
+
+  /**
+   * The protocol's type.
+   *
+   * @type {'lending'}
+   */
+  get protocolType () {
+    return 'lending'
   }
 
   /**

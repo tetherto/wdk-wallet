@@ -13,6 +13,8 @@
 // limitations under the License.
 'use strict'
 
+import { IProtocol } from './protocol.js'
+
 import { BridgeError, NotImplementedError, SwapError, SwidgeError } from './errors.js'
 
 /** @typedef {import('../wallet-account-read-only.js').IWalletAccountReadOnly} IWalletAccountReadOnly */
@@ -161,10 +163,20 @@ import { BridgeError, NotImplementedError, SwapError, SwidgeError } from './erro
 
 /**
  * @interface
+ * @extends {IProtocol}
  * @extends {ISwapProtocol}
  * @extends {IBridgeProtocol}
  */
 export class ISwidgeProtocol {
+  /**
+   * The protocol's type.
+   *
+   * @type {'swidge'}
+   */
+  get protocolType () {
+    throw new NotImplementedError('protocolType')
+  }
+
   /**
    * Quotes the estimated costs and output of a cross-chain swap/bridge operation.
    * Returns a non-binding quote; the actual execution is performed
@@ -287,6 +299,15 @@ export default class SwidgeProtocol {
      * @type {SwidgeProtocolConfig}
      */
     this._config = config
+  }
+
+  /**
+   * The protocol's type.
+   *
+   * @type {'swidge'}
+   */
+  get protocolType () {
+    return 'swidge'
   }
 
   /**

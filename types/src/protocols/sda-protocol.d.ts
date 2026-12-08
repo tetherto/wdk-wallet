@@ -8,7 +8,13 @@
  *
  * @interface
  */
-export interface ISdaProtocol {
+export interface ISdaProtocol extends IProtocol {
+    /**
+     * The protocol's type.
+     *
+     * @type {'sda'}
+     */
+    get protocolType(): "sda";
     /**
      * Lists the conversion routes the protocol supports: source chains, accepted input tokens, output assets and
      * per-route deposit limits. A protocol that discovers routes by blockchain pairs might require the `sourceChain`
@@ -202,6 +208,12 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @type {IWalletAccountReadOnly | IWalletAccount | undefined}
      */
     protected _account: IWalletAccountReadOnly | IWalletAccount | undefined;
+    /**
+     * The protocol's type.
+     *
+     * @type {'sda'}
+     */
+    get protocolType(): "sda";
     /**
      * Lists the conversion routes the protocol supports: source chains, accepted input tokens, output assets and
      * per-route deposit limits. A protocol that discovers routes by blockchain pairs might require the `sourceChain`
@@ -746,3 +758,4 @@ export type SdaRecoveryResult = {
      */
     message?: string;
 };
+import { IProtocol } from './protocol.js';

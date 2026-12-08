@@ -1,5 +1,11 @@
 /** @interface */
-export interface IBridgeProtocol {
+export interface IBridgeProtocol extends IProtocol {
+    /**
+     * The protocol's type.
+     *
+     * @type {'bridge' | 'swidge'}
+     */
+    get protocolType(): "bridge" | "swidge";
     /**
      * Bridges a token to a different blockchain.
      *
@@ -64,6 +70,12 @@ export default abstract class BridgeProtocol implements IBridgeProtocol {
      * @type {BridgeProtocolConfig}
      */
     protected _config: BridgeProtocolConfig;
+    /**
+     * The protocol's type.
+     *
+     * @type {'bridge'}
+     */
+    get protocolType(): "bridge";
     /**
      * Bridges a token to a different blockchain.
      *
@@ -143,3 +155,4 @@ export type BridgeResult = {
      */
     bridgeFee: bigint;
 };
+import { IProtocol } from './protocol.js';
