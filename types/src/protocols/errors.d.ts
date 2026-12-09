@@ -5,7 +5,7 @@ export type SwapErrorReason = string;
 export namespace SwapErrorReason {
     let INSUFFICIENT_BALANCE: string;
     let INSUFFICIENT_TOKEN_BALANCE: string;
-    let COULD_NOT_MET_THRESHOLD: string;
+    let COULD_NOT_MEET_THRESHOLD: string;
 }
 /**
  * Enum for bridge error reasons.
@@ -81,8 +81,8 @@ export namespace SwidgeErrorReason {
     export { INSUFFICIENT_BALANCE_6 as INSUFFICIENT_BALANCE };
     let INSUFFICIENT_TOKEN_BALANCE_6: string;
     export { INSUFFICIENT_TOKEN_BALANCE_6 as INSUFFICIENT_TOKEN_BALANCE };
-    let COULD_NOT_MET_THRESHOLD_1: string;
-    export { COULD_NOT_MET_THRESHOLD_1 as COULD_NOT_MET_THRESHOLD };
+    let COULD_NOT_MEET_THRESHOLD_1: string;
+    export { COULD_NOT_MEET_THRESHOLD_1 as COULD_NOT_MEET_THRESHOLD };
     export let SLIPPAGE_TOO_HIGH: string;
 }
 /**
