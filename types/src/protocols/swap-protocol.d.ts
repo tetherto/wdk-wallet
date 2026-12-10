@@ -1,5 +1,11 @@
 /** @interface */
-export interface ISwapProtocol {
+export interface ISwapProtocol extends IProtocol {
+    /**
+     * The protocol's type.
+     *
+     * @type {'swap' | 'swidge'}
+     */
+    get protocolType(): "swap" | "swidge";
     /**
      * Swaps a pair of tokens.
      *
@@ -64,6 +70,12 @@ export default abstract class SwapProtocol implements ISwapProtocol {
      * @type {SwapProtocolConfig}
      */
     protected _config: SwapProtocolConfig;
+    /**
+     * The protocol's type.
+     *
+     * @type {'swap'}
+     */
+    get protocolType(): "swap";
     /**
      * Swaps a pair of tokens.
      *
@@ -168,3 +180,4 @@ export type SwapResult = {
      */
     tokenOutAmount: bigint;
 };
+import { IProtocol } from './protocol.js';

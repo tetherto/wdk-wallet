@@ -13,6 +13,8 @@
 // limitations under the License.
 'use strict'
 
+import { IProtocol } from './protocol.js'
+
 import { NotImplementedError } from './errors.js'
 
 /** @typedef {import('../wallet-account-read-only.js').IWalletAccountReadOnly} IWalletAccountReadOnly */
@@ -50,7 +52,16 @@ import { NotImplementedError } from './errors.js'
  */
 
 /** @interface */
-export class IBridgeProtocol {
+export class IBridgeProtocol extends IProtocol {
+  /**
+   * The protocol's type.
+   *
+   * @type {'bridge' | 'swidge'}
+   */
+  get protocolType () {
+    throw new NotImplementedError('protocolType')
+  }
+
   /**
    * Bridges a token to a different blockchain.
    *
@@ -122,6 +133,15 @@ export default class BridgeProtocol {
      * @type {BridgeProtocolConfig}
      */
     this._config = config
+  }
+
+  /**
+   * The protocol's type.
+   *
+   * @type {'bridge'}
+   */
+  get protocolType () {
+    return 'bridge'
   }
 
   /**

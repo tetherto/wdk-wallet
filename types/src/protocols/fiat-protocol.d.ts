@@ -1,5 +1,11 @@
 /** @interface */
-export interface IFiatProtocol {
+export interface IFiatProtocol extends IProtocol {
+    /**
+     * The protocol's type.
+     *
+     * @type {'fiat'}
+     */
+    get protocolType(): "fiat";
     /**
      * Gets a quote for a crypto asset purchase.
      *
@@ -121,6 +127,12 @@ export default abstract class FiatProtocol implements IFiatProtocol {
      * @type {IWalletAccountReadOnly | IWalletAccount | undefined}
      */
     protected _account: IWalletAccountReadOnly | IWalletAccount | undefined;
+    /**
+     * The protocol's type.
+     *
+     * @type {'fiat'}
+     */
+    get protocolType(): "fiat";
     /**
      * Gets a quote for a crypto asset purchase.
      *
@@ -412,3 +424,4 @@ export type FiatQuote = {
      */
     rate: string;
 };
+import { IProtocol } from './protocol.js';

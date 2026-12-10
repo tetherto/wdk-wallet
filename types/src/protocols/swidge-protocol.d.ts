@@ -1,5 +1,11 @@
 /** @interface */
-export interface ISwidgeProtocol extends ISwapProtocol, IBridgeProtocol {
+export interface ISwidgeProtocol extends IProtocol, ISwapProtocol, IBridgeProtocol {
+    /**
+     * The protocol's type.
+     *
+     * @type {'swidge'}
+     */
+    get protocolType(): "swidge";
     /**
      * Quotes the estimated costs and output of a cross-chain swap/bridge operation.
      * Returns a non-binding quote; the actual execution is performed
@@ -101,6 +107,12 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol, ISwapPr
      * @type {SwidgeProtocolConfig}
      */
     protected _config: SwidgeProtocolConfig;
+    /**
+     * The protocol's type.
+     *
+     * @type {'swidge'}
+     */
+    get protocolType(): "swidge";
     /**
      * Swaps a pair of tokens by delegating to {@link swidge}.
      *
@@ -486,3 +498,4 @@ export type SwidgeSupportedTokensOptions = {
      */
     toChain?: string | number;
 };
+import { IProtocol } from './protocol.js';

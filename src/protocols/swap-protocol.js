@@ -13,6 +13,8 @@
 // limitations under the License.
 'use strict'
 
+import { IProtocol } from './protocol.js'
+
 import { NotImplementedError } from './errors.js'
 
 /** @typedef {import('../wallet-account-read-only.js').IWalletAccountReadOnly} IWalletAccountReadOnly */
@@ -67,7 +69,16 @@ import { NotImplementedError } from './errors.js'
  */
 
 /** @interface */
-export class ISwapProtocol {
+export class ISwapProtocol extends IProtocol {
+  /**
+   * The protocol's type.
+   *
+   * @type {'swap' | 'swidge'}
+   */
+  get protocolType () {
+    throw new NotImplementedError('protocolType')
+  }
+
   /**
    * Swaps a pair of tokens.
    *
@@ -139,6 +150,15 @@ export default class SwapProtocol {
      * @type {SwapProtocolConfig}
      */
     this._config = config
+  }
+
+  /**
+   * The protocol's type.
+   *
+   * @type {'swap'}
+   */
+  get protocolType () {
+    return 'swap'
   }
 
   /**
