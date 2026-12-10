@@ -50,6 +50,15 @@ import { NotImplementedError } from './errors.js'
  */
 export class IWalletAccountMultisig extends IWalletAccountReadOnlyMultisig {
   /**
+   * True if the account only provides read-only operations.
+   *
+   * @type {false}
+   */
+  get isReadOnly () {
+    throw new NotImplementedError('isReadOnly')
+  }
+
+  /**
    * The derivation path of this account (see [BIP-44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki)),
    * or null if the account's signer is not bound to a BIP-44 position (e.g. private-key signers).
    *

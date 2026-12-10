@@ -79,15 +79,6 @@ async function sleep (amount) {
 /** @interface */
 export class IWalletAccountReadOnly extends IWalletAccountReadOnlySimple {
   /**
-   * The account's configuration.
-   *
-   * @type {Readonly<Record<string, unknown>>}
-   */
-  get config () {
-    throw new NotImplementedError('config')
-  }
-
-  /**
    * Quotes the costs of a send transaction operation.
    *
    * @param {Transaction} tx - The transaction.
@@ -180,6 +171,25 @@ export default class WalletAccountReadOnly {
    */
   get config () {
     return this._config
+  }
+
+  /**
+   * True if the account only provides read-only operations.
+   *
+   * @type {boolean}
+   */
+  get isReadOnly () {
+    return true
+  }
+
+  /**
+   * The network the account interacts with.
+   *
+   * @abstract
+   * @type {string}
+   */
+  get network () {
+    throw new NotImplementedError('network')
   }
 
   /**
