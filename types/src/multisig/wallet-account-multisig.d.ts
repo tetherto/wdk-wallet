@@ -69,7 +69,7 @@ export interface IWalletAccountMultisig extends IWalletAccountReadOnlyMultisig, 
      * @throws {TransactionError} If the transaction fails with an error.
      * @throws {AccountNotOwnerError} If the account is not an owner of the multisig wallet.
      * @throws {ThresholdNotMetError} If the proposal's threshold has not been met yet.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the transaction max. fee option.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the transaction max. fee option.
      */
     executeProposal(proposalId: string): Promise<TransactionResult>;
 }

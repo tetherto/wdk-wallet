@@ -196,7 +196,7 @@ export class ISwidgeProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the swidge.
    * @throws {SwidgeError} If the swidge fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the max. network or protocol fee options.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the max. network or protocol fee options.
    */
   async swidge (options, config) {
     throw new NotImplementedError('swidge(options, config)')
@@ -301,7 +301,7 @@ export default class SwidgeProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the swap.
    * @throws {SwapError} If the swap fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the max. network or protocol fee options.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the max. network or protocol fee options.
    */
   async swap (options) {
     try {
@@ -373,7 +373,7 @@ export default class SwidgeProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the bridge.
    * @throws {BridgeError} If the bridge fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the max. network or protocol fee options.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the max. network or protocol fee options.
    */
   async bridge (options) {
     try {
@@ -472,7 +472,7 @@ export default class SwidgeProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the swidge.
    * @throws {SwidgeError} If the swidge fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the max. network or protocol fee options.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the max. network or protocol fee options.
    */
   async swidge (options, config) {
     throw new NotImplementedError('swidge(options, config)')
