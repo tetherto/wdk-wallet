@@ -102,7 +102,7 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol, ISwapPr
      */
     protected _config: SwidgeProtocolConfig;
     /**
-     * Swaps a pair of tokens by delegating to {@link swidge}.
+     * Swaps a pair of tokens by delegating to {@link swidge}. The returned `hash` is the swidge's transaction hash, or its identifier when the implementation does not return a hash. The returned `fee` is the sum of the swidge's network fees; other fees are reflected in the token amounts.
      *
      * @param {SwapOptions} options - The swap's options.
      * @returns {Promise<SwapResult>} The swap's result.
@@ -117,7 +117,7 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol, ISwapPr
      */
     swap(options: SwapOptions): Promise<SwapResult>;
     /**
-     * Quotes the costs of a swap operation by delegating to {@link quoteSwidge}.
+     * Quotes the costs of a swap operation by delegating to {@link quoteSwidge}. The returned `fee` is the sum of the swidge's network fees; other fees are reflected in the token amounts.
      *
      * @param {SwapOptions} options - The swap's options.
      * @returns {Promise<Omit<SwapResult, 'hash'>>} The swap's quotes.
@@ -130,7 +130,7 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol, ISwapPr
      */
     quoteSwap(options: SwapOptions): Promise<Omit<SwapResult, "hash">>;
     /**
-     * Bridges a token to a different blockchain by delegating to {@link swidge}.
+     * Bridges a token to a different blockchain by delegating to {@link swidge}. The returned `hash` is the swidge's transaction hash, or its identifier when the implementation does not return a hash. The returned `bridgeFee` is the sum of the swidge's protocol fees.
      *
      * @param {BridgeOptions} options - The bridge's options.
      * @returns {Promise<BridgeResult>} The bridge's result.
@@ -145,7 +145,7 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol, ISwapPr
      */
     bridge(options: BridgeOptions): Promise<BridgeResult>;
     /**
-     * Quotes the costs of a bridge operation by delegating to {@link quoteSwidge}.
+     * Quotes the costs of a bridge operation by delegating to {@link quoteSwidge}. The returned `bridgeFee` is the sum of the swidge's protocol fees.
      *
      * @param {BridgeOptions} options - The bridge's options.
      * @returns {Promise<Omit<BridgeResult, 'hash'>>} The bridge's quotes.
@@ -305,7 +305,7 @@ export type SwidgeExactOutOptions = {
 };
 export type SwidgeFee = {
     /**
-     * - The category of the fee.
+     * - The category of the fee. A 'network' fee is the gas the account pays on the source chain, in the token it pays gas with. A bridge's 'protocol' fees are in the source chain's native token.
      */
     type: SwidgeFeeType;
     /**

@@ -81,7 +81,7 @@ import { BridgeError, NotImplementedError, SwapError, SwidgeError } from './erro
 
 /**
  * @typedef {Object} SwidgeFee
- * @property {SwidgeFeeType} type - The category of the fee.
+ * @property {SwidgeFeeType} type - The category of the fee. A 'network' fee is the gas the account pays on the source chain, in the token it pays gas with. A bridge's 'protocol' fees are in the source chain's native token.
  * @property {bigint} amount - The fee amount in base units.
  * @property {string} token - The token in which the fee is denominated.
  * @property {string | number} [chain] - The chain on which the fee is charged.
@@ -290,7 +290,7 @@ export default class SwidgeProtocol {
   }
 
   /**
-   * Swaps a pair of tokens by delegating to {@link swidge}.
+   * Swaps a pair of tokens by delegating to {@link swidge}. The returned `hash` is the swidge's transaction hash, or its identifier when the implementation does not return a hash. The returned `fee` is the sum of the swidge's network fees; other fees are reflected in the token amounts.
    *
    * @param {SwapOptions} options - The swap's options.
    * @returns {Promise<SwapResult>} The swap's result.
@@ -314,9 +314,10 @@ export default class SwidgeProtocol {
         minAmountOut: options.minAmountOut
       })
 
-      const fee = result.fees.reduce((acc, f) => acc + f.amount, 0n)
+      const fee = result.fees.filter(f => f.type === 'network')
+        .reduce((acc, { amount }) => acc + amount, 0n)
 
-      return { hash: result.id, fee, tokenInAmount: result.fromTokenAmount, tokenOutAmount: result.toTokenAmount }
+      return { hash: result.hash ?? result.id, fee, tokenInAmount: result.fromTokenAmount, tokenOutAmount: result.toTokenAmount }
     } catch (error) {
       if (error instanceof SwidgeError) {
         throw new SwapError(error.message, { reason: error.reason, cause: error })
@@ -327,7 +328,7 @@ export default class SwidgeProtocol {
   }
 
   /**
-   * Quotes the costs of a swap operation by delegating to {@link quoteSwidge}.
+   * Quotes the costs of a swap operation by delegating to {@link quoteSwidge}. The returned `fee` is the sum of the swidge's network fees; other fees are reflected in the token amounts.
    *
    * @param {SwapOptions} options - The swap's options.
    * @returns {Promise<Omit<SwapResult, 'hash'>>} The swap's quotes.
@@ -349,7 +350,8 @@ export default class SwidgeProtocol {
         minAmountOut: options.minAmountOut
       })
 
-      const fee = result.fees.reduce((acc, f) => acc + f.amount, 0n)
+      const fee = result.fees.filter(f => f.type === 'network')
+        .reduce((acc, { amount }) => acc + amount, 0n)
 
       return { fee, tokenInAmount: result.fromTokenAmount, tokenOutAmount: result.toTokenAmount }
     } catch (error) {
@@ -362,7 +364,7 @@ export default class SwidgeProtocol {
   }
 
   /**
-   * Bridges a token to a different blockchain by delegating to {@link swidge}.
+   * Bridges a token to a different blockchain by delegating to {@link swidge}. The returned `hash` is the swidge's transaction hash, or its identifier when the implementation does not return a hash. The returned `bridgeFee` is the sum of the swidge's protocol fees.
    *
    * @param {BridgeOptions} options - The bridge's options.
    * @returns {Promise<BridgeResult>} The bridge's result.
@@ -377,7 +379,7 @@ export default class SwidgeProtocol {
    */
   async bridge (options) {
     try {
-      const { id: hash, fees } = await this.swidge({
+      const { id, hash, fees } = await this.swidge({
         fromToken: options.token,
         toToken: options.token,
         toChain: options.targetChain,
@@ -391,7 +393,7 @@ export default class SwidgeProtocol {
       const bridgeFee = fees.filter(f => f.type === 'protocol')
         .reduce((acc, { amount }) => acc + amount, 0n)
 
-      return { hash, fee, bridgeFee }
+      return { hash: hash ?? id, fee, bridgeFee }
     } catch (error) {
       if (error instanceof SwidgeError) {
         throw new BridgeError(error.message, { reason: error.reason, cause: error })
@@ -402,7 +404,7 @@ export default class SwidgeProtocol {
   }
 
   /**
-   * Quotes the costs of a bridge operation by delegating to {@link quoteSwidge}.
+   * Quotes the costs of a bridge operation by delegating to {@link quoteSwidge}. The returned `bridgeFee` is the sum of the swidge's protocol fees.
    *
    * @param {BridgeOptions} options - The bridge's options.
    * @returns {Promise<Omit<BridgeResult, 'hash'>>} The bridge's quotes.
