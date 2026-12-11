@@ -12,7 +12,7 @@ export interface IBridgeProtocol {
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the bridge.
      * @throws {BridgeError} If the bridge fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the bridge max. fee option.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the bridge max. fee option.
      */
     bridge(options: BridgeOptions): Promise<BridgeResult>;
     /**
@@ -77,7 +77,7 @@ export default abstract class BridgeProtocol implements IBridgeProtocol {
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the bridge.
      * @throws {BridgeError} If the bridge fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the bridge max. fee option.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the bridge max. fee option.
      */
     abstract bridge(options: BridgeOptions): Promise<BridgeResult>;
     /**

@@ -28,7 +28,7 @@ export interface ISwidgeProtocol extends ISwapProtocol, IBridgeProtocol {
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the swidge.
      * @throws {SwidgeError} If the swidge fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the max. network or protocol fee options.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the max. network or protocol fee options.
      */
     swidge(options: SwidgeOptions, config?: SwidgeProtocolConfig): Promise<SwidgeResult>;
     /**
@@ -113,7 +113,7 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol, ISwapPr
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the swap.
      * @throws {SwapError} If the swap fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the max. network or protocol fee options.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the max. network or protocol fee options.
      */
     swap(options: SwapOptions): Promise<SwapResult>;
     /**
@@ -141,7 +141,7 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol, ISwapPr
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the bridge.
      * @throws {BridgeError} If the bridge fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the max. network or protocol fee options.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the max. network or protocol fee options.
      */
     bridge(options: BridgeOptions): Promise<BridgeResult>;
     /**
@@ -187,7 +187,7 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol, ISwapPr
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the swidge.
      * @throws {SwidgeError} If the swidge fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the max. network or protocol fee options.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the max. network or protocol fee options.
      */
     abstract swidge(options: SwidgeOptions, config?: SwidgeProtocolConfig): Promise<SwidgeResult>;
     /**
