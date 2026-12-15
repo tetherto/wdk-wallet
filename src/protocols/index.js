@@ -13,17 +13,17 @@
 // limitations under the License.
 'use strict'
 
-import { default as SwapProtocol, ISwapProtocol } from './swap-protocol.js'
+import SwapProtocol, { ISwapProtocol } from './swap-protocol.js'
 
-import { default as BridgeProtocol, IBridgeProtocol } from './bridge-protocol.js'
+import BridgeProtocol, { IBridgeProtocol } from './bridge-protocol.js'
 
-import { default as LendingProtocol, ILendingProtocol } from './lending-protocol.js'
+import LendingProtocol, { ILendingProtocol } from './lending-protocol.js'
 
-import { default as FiatProtocol, IFiatProtocol } from './fiat-protocol.js'
+import FiatProtocol, { IFiatProtocol } from './fiat-protocol.js'
 
-import { default as SwidgeProtocol, ISwidgeProtocol } from './swidge-protocol.js'
+import SwidgeProtocol, { ISwidgeProtocol } from './swidge-protocol.js'
 
-import { default as SdaProtocol, ISdaProtocol } from './sda-protocol.js'
+import SdaProtocol, { ISdaProtocol } from './sda-protocol.js'
 
 /** @typedef {ISwapProtocol | IBridgeProtocol | ILendingProtocol | IFiatProtocol | ISwidgeProtocol | ISdaProtocol} Protocol */
 

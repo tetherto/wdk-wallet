@@ -75,11 +75,11 @@ export type BuyErrorOptions = import("./errors.js").BuyErrorOptions;
 export type SellErrorOptions = import("./errors.js").SellErrorOptions;
 export type SwidgeErrorOptions = import("./errors.js").SwidgeErrorOptions;
 export type SdaErrorOptions = import("./errors.js").SdaErrorOptions;
-import { default as SwapProtocol, ISwapProtocol } from './swap-protocol.js';
-import { default as BridgeProtocol, IBridgeProtocol } from './bridge-protocol.js';
-import { default as LendingProtocol, ILendingProtocol } from './lending-protocol.js';
-import { default as FiatProtocol, IFiatProtocol } from './fiat-protocol.js';
-import { default as SwidgeProtocol, ISwidgeProtocol } from './swidge-protocol.js';
-import { default as SdaProtocol, ISdaProtocol } from './sda-protocol.js';
+import SwapProtocol, { ISwapProtocol } from './swap-protocol.js'
+import BridgeProtocol, { IBridgeProtocol } from './bridge-protocol.js'
+import LendingProtocol, { ILendingProtocol } from './lending-protocol.js'
+import FiatProtocol, { IFiatProtocol } from './fiat-protocol.js'
+import SwidgeProtocol, { ISwidgeProtocol } from './swidge-protocol.js'
+import SdaProtocol, { ISdaProtocol } from './sda-protocol.js'
 export { SwapProtocol, ISwapProtocol, BridgeProtocol, IBridgeProtocol, LendingProtocol, ILendingProtocol, FiatProtocol, IFiatProtocol, SwidgeProtocol, ISwidgeProtocol, SdaProtocol, ISdaProtocol };
 export { AccountRequiredError, BorrowError, BorrowErrorReason, BridgeError, BridgeErrorReason, BuyError, BuyErrorReason, DisposalError, InvalidTokenError, MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderRequiredError, ReadOnlyAccountRequiredError, RepayError, RepayErrorReason, SdaError, SdaErrorReason, SellError, SellErrorReason, SupplyError, SupplyErrorReason, SwapError, SwapErrorReason, SwidgeError, SwidgeErrorReason, UnsupportedOperationError, ValueError, WdkError, WithdrawError, WithdrawErrorReason } from "./errors.js";
