@@ -13,8 +13,6 @@
 // limitations under the License.
 'use strict'
 
-import { IProtocol } from './protocol.js'
-
 import { NotImplementedError, UnsupportedOperationError } from './errors.js'
 
 /** @typedef {import('../wallet-account-read-only.js').IWalletAccountReadOnly} IWalletAccountReadOnly */
@@ -234,7 +232,7 @@ import { NotImplementedError, UnsupportedOperationError } from './errors.js'
  *
  * @interface
  */
-export class ISdaProtocol extends IProtocol {
+export class ISdaProtocol {
   /**
    * The protocol's type.
    *

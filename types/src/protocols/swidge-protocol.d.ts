@@ -1,5 +1,5 @@
 /** @interface */
-export interface ISwidgeProtocol extends IProtocol, ISwapProtocol, IBridgeProtocol {
+export interface ISwidgeProtocol extends ISwapProtocol, IBridgeProtocol {
     /**
      * The protocol's type.
      *
@@ -498,4 +498,3 @@ export type SwidgeSupportedTokensOptions = {
      */
     toChain?: string | number;
 };
-import { IProtocol } from './protocol.js';

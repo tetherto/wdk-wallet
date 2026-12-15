@@ -13,8 +13,6 @@
 // limitations under the License.
 'use strict'
 
-import { IProtocol } from './protocol.js'
-
 import { BridgeError, NotImplementedError, SwapError, SwidgeError } from './errors.js'
 
 /** @typedef {import('../wallet-account-read-only.js').IWalletAccountReadOnly} IWalletAccountReadOnly */
@@ -163,7 +161,6 @@ import { BridgeError, NotImplementedError, SwapError, SwidgeError } from './erro
 
 /**
  * @interface
- * @extends {IProtocol}
  * @extends {ISwapProtocol}
  * @extends {IBridgeProtocol}
  */

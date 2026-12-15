@@ -13,8 +13,6 @@
 // limitations under the License.
 'use strict'
 
-import { IProtocol } from './protocol.js'
-
 import { NotImplementedError } from './errors.js'
 
 /** @typedef {import('../wallet-account-read-only.js').IWalletAccountReadOnly} IWalletAccountReadOnly */
@@ -87,7 +85,7 @@ import { NotImplementedError } from './errors.js'
  */
 
 /** @interface */
-export class ILendingProtocol extends IProtocol {
+export class ILendingProtocol {
   /**
    * The protocol's type.
    *

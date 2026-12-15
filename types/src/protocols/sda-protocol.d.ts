@@ -8,7 +8,7 @@
  *
  * @interface
  */
-export interface ISdaProtocol extends IProtocol {
+export interface ISdaProtocol {
     /**
      * The protocol's type.
      *
@@ -758,4 +758,3 @@ export type SdaRecoveryResult = {
      */
     message?: string;
 };
-import { IProtocol } from './protocol.js';

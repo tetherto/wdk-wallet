@@ -1,5 +1,5 @@
 /** @interface */
-export interface ISwapProtocol extends IProtocol {
+export interface ISwapProtocol {
     /**
      * The protocol's type.
      *
@@ -180,4 +180,3 @@ export type SwapResult = {
      */
     tokenOutAmount: bigint;
 };
-import { IProtocol } from './protocol.js';

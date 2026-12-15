@@ -1,5 +1,5 @@
 /** @interface */
-export interface ILendingProtocol extends IProtocol {
+export interface ILendingProtocol {
     /**
      * The protocol's type.
      *
@@ -378,4 +378,3 @@ export type RepayResult = {
      */
     fee: bigint;
 };
-import { IProtocol } from './protocol.js';

@@ -1,5 +1,5 @@
 /** @interface */
-export interface IBridgeProtocol extends IProtocol {
+export interface IBridgeProtocol {
     /**
      * The protocol's type.
      *
@@ -155,4 +155,3 @@ export type BridgeResult = {
      */
     bridgeFee: bigint;
 };
-import { IProtocol } from './protocol.js';

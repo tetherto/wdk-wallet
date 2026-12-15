@@ -1,5 +1,5 @@
 /** @interface */
-export interface IFiatProtocol extends IProtocol {
+export interface IFiatProtocol {
     /**
      * The protocol's type.
      *
@@ -424,4 +424,3 @@ export type FiatQuote = {
      */
     rate: string;
 };
-import { IProtocol } from './protocol.js';
