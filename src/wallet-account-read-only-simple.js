@@ -15,6 +15,10 @@
 
 import { NotImplementedError } from './errors.js'
 
+/** @typedef {import('./wallet-account.js').IWalletAccount} IWalletAccount */
+
+/** @typedef {import('./multisig/wallet-account-multisig.js').IWalletAccountMultisig} IWalletAccountMultisig */
+
 /** @typedef {import('./errors.js').InvalidTokenError} InvalidTokenError */
 /** @typedef {import('./errors.js').NoSuchElementError} NoSuchElementError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
@@ -81,21 +85,21 @@ export class IWalletAccountReadOnlySimple {
   }
 
   /**
-   * True if the account only provides read-only operations.
-   *
-   * @type {boolean}
-   */
-  get isReadOnly () {
-    throw new NotImplementedError('isReadOnly')
-  }
-
-  /**
    * The network the account interacts with.
    *
    * @type {string}
    */
   get network () {
     throw new NotImplementedError('network')
+  }
+
+  /**
+   * Returns true if the account also includes signing operations.
+   *
+   * @returns {this is IWalletAccount | IWalletAccountMultisig} True if the account also includes signing operations.
+   */
+  isFullAccount () {
+    throw new NotImplementedError('isFullAccount()')
   }
 
   /**

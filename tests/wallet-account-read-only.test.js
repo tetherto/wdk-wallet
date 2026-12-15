@@ -86,11 +86,11 @@ describe('WalletAccountReadOnly', () => {
     })
   })
 
-  describe('isReadOnly', () => {
-    it('should be set to true', () => {
+  describe('isFullAccount', () => {
+    it('should be set to false', () => {
       const account = new DummyWalletAccountReadOnly(ADDRESS)
 
-      expect(account.isReadOnly).toBe(true)
+      expect(account.isFullAccount()).toBe(false)
     })
   })
 

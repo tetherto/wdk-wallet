@@ -19,6 +19,8 @@ import { NotImplementedError } from './errors.js'
 
 /** @typedef {import('../wallet-account-read-only.js').TransactionResult} TransactionResult */
 
+/** @typedef {import('./wallet-account-multisig.js').IWalletAccountMultisig} IWalletAccountMultisig */
+
 /** @typedef {import('./errors.js').NoSuchElementError} NoSuchElementError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
 /** @typedef {import('./errors.js').ProviderRequiredError} ProviderRequiredError */
@@ -43,6 +45,15 @@ import { NotImplementedError } from './errors.js'
 
 /** @interface */
 export class IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySimple {
+  /**
+   * Returns true if the account also includes signing operations.
+   *
+   * @returns {this is IWalletAccountMultisig} True if the account also includes signing operations.
+   */
+  isFullAccount () {
+    throw new NotImplementedError('isFullAccount()')
+  }
+
   /**
    * Returns the multisig wallet account info.
    *
