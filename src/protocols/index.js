@@ -27,10 +27,12 @@ import { default as SdaProtocol, ISdaProtocol } from './sda-protocol.js'
 
 /** @typedef {ISwapProtocol | IBridgeProtocol | ILendingProtocol | IFiatProtocol | ISwidgeProtocol | ISdaProtocol} Protocol */
 
+/** @typedef {import('./swap-protocol.js').ISwapOperations} ISwapOperations */
 /** @typedef {import('./swap-protocol.js').SwapProtocolConfig} SwapProtocolConfig */
 /** @typedef {import('./swap-protocol.js').SwapOptions} SwapOptions */
 /** @typedef {import('./swap-protocol.js').SwapResult} SwapResult */
 
+/** @typedef {import('./bridge-protocol.js').IBridgeOperations} IBridgeOperations */
 /** @typedef {import('./bridge-protocol.js').BridgeProtocolConfig} BridgeProtocolConfig */
 /** @typedef {import('./bridge-protocol.js').BridgeOptions} BridgeOptions */
 /** @typedef {import('./bridge-protocol.js').BridgeResult} BridgeResult */

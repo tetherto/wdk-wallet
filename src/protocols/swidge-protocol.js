@@ -19,11 +19,11 @@ import { BridgeError, NotImplementedError, SwapError, SwidgeError } from './erro
 
 /** @typedef {import('../wallet-account.js').IWalletAccount} IWalletAccount */
 
-/** @typedef {import('./swap-protocol.js').ISwapProtocol} ISwapProtocol */
+/** @typedef {import('./swap-protocol.js').ISwapOperations} ISwapOperations */
 /** @typedef {import('./swap-protocol.js').SwapOptions} SwapOptions */
 /** @typedef {import('./swap-protocol.js').SwapResult} SwapResult */
 
-/** @typedef {import('./bridge-protocol.js').IBridgeProtocol} IBridgeProtocol */
+/** @typedef {import('./bridge-protocol.js').IBridgeOperations} IBridgeOperations */
 /** @typedef {import('./bridge-protocol.js').BridgeOptions} BridgeOptions */
 /** @typedef {import('./bridge-protocol.js').BridgeResult} BridgeResult */
 
@@ -161,8 +161,8 @@ import { BridgeError, NotImplementedError, SwapError, SwidgeError } from './erro
 
 /**
  * @interface
- * @extends {ISwapProtocol}
- * @extends {IBridgeProtocol}
+ * @extends {ISwapOperations}
+ * @extends {IBridgeOperations}
  */
 export class ISwidgeProtocol {
   /**
@@ -253,8 +253,6 @@ export class ISwidgeProtocol {
 /**
  * @abstract
  * @implements {ISwidgeProtocol}
- * @implements {ISwapProtocol}
- * @implements {IBridgeProtocol}
  */
 export default class SwidgeProtocol {
   /**

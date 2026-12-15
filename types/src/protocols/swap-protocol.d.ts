@@ -1,11 +1,5 @@
 /** @interface */
-export interface ISwapProtocol {
-    /**
-     * The protocol's type.
-     *
-     * @type {'swap' | 'swidge'}
-     */
-    get protocolType(): "swap" | "swidge";
+export interface ISwapOperations {
     /**
      * Swaps a pair of tokens.
      *
@@ -34,6 +28,15 @@ export interface ISwapProtocol {
      * @throws {SwapError} If the swap fails with an error.
      */
     quoteSwap(options: SwapOptions): Promise<Omit<SwapResult, "hash">>;
+}
+/** @interface */
+export interface ISwapProtocol extends ISwapOperations {
+    /**
+     * The protocol's type.
+     *
+     * @type {'swap'}
+     */
+    get protocolType(): "swap";
 }
 /**
  * @abstract

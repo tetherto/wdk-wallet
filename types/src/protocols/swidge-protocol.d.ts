@@ -1,5 +1,9 @@
-/** @interface */
-export interface ISwidgeProtocol extends ISwapProtocol, IBridgeProtocol {
+/**
+ * @interface
+ * @extends {ISwapOperations}
+ * @extends {IBridgeOperations}
+ */
+export interface ISwidgeProtocol extends ISwapOperations, IBridgeOperations {
     /**
      * The protocol's type.
      *
@@ -67,8 +71,11 @@ export interface ISwidgeProtocol extends ISwapProtocol, IBridgeProtocol {
      */
     getSupportedTokens(options?: SwidgeSupportedTokensOptions): Promise<SwidgeSupportedToken[]>;
 }
-/** @abstract */
-export default abstract class SwidgeProtocol implements ISwidgeProtocol, ISwapProtocol, IBridgeProtocol {
+/**
+ * @abstract
+ * @implements {ISwidgeProtocol}
+ */
+export default abstract class SwidgeProtocol implements ISwidgeProtocol {
     /**
      * Creates a new swidge protocol without binding it to a wallet account.
      *
@@ -237,10 +244,10 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol, ISwapPr
 }
 export type IWalletAccountReadOnly = import("../wallet-account-read-only.js").IWalletAccountReadOnly;
 export type IWalletAccount = import("../wallet-account.js").IWalletAccount;
-export type ISwapProtocol = import("./swap-protocol.js").ISwapProtocol;
+export type ISwapOperations = import("./swap-protocol.js").ISwapOperations;
 export type SwapOptions = import("./swap-protocol.js").SwapOptions;
 export type SwapResult = import("./swap-protocol.js").SwapResult;
-export type IBridgeProtocol = import("./bridge-protocol.js").IBridgeProtocol;
+export type IBridgeOperations = import("./bridge-protocol.js").IBridgeOperations;
 export type BridgeOptions = import("./bridge-protocol.js").BridgeOptions;
 export type BridgeResult = import("./bridge-protocol.js").BridgeResult;
 export type AccountRequiredError = import("./errors.js").AccountRequiredError;

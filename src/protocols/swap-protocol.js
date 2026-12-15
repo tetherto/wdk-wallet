@@ -67,16 +67,7 @@ import { NotImplementedError } from './errors.js'
  */
 
 /** @interface */
-export class ISwapProtocol {
-  /**
-   * The protocol's type.
-   *
-   * @type {'swap' | 'swidge'}
-   */
-  get protocolType () {
-    throw new NotImplementedError('protocolType')
-  }
-
+export class ISwapOperations {
   /**
    * Swaps a pair of tokens.
    *
@@ -109,6 +100,18 @@ export class ISwapProtocol {
    */
   async quoteSwap (options) {
     throw new NotImplementedError('quoteSwap(options)')
+  }
+}
+
+/** @interface */
+export class ISwapProtocol extends ISwapOperations {
+  /**
+   * The protocol's type.
+   *
+   * @type {'swap'}
+   */
+  get protocolType () {
+    throw new NotImplementedError('protocolType')
   }
 }
 

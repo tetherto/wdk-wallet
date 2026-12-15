@@ -1,7 +1,9 @@
 export type Protocol = ISwapProtocol | IBridgeProtocol | ILendingProtocol | IFiatProtocol | ISwidgeProtocol | ISdaProtocol;
+export type ISwapOperations = import("./swap-protocol.js").ISwapOperations;
 export type SwapProtocolConfig = import("./swap-protocol.js").SwapProtocolConfig;
 export type SwapOptions = import("./swap-protocol.js").SwapOptions;
 export type SwapResult = import("./swap-protocol.js").SwapResult;
+export type IBridgeOperations = import("./bridge-protocol.js").IBridgeOperations;
 export type BridgeProtocolConfig = import("./bridge-protocol.js").BridgeProtocolConfig;
 export type BridgeOptions = import("./bridge-protocol.js").BridgeOptions;
 export type BridgeResult = import("./bridge-protocol.js").BridgeResult;

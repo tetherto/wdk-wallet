@@ -50,16 +50,7 @@ import { NotImplementedError } from './errors.js'
  */
 
 /** @interface */
-export class IBridgeProtocol {
-  /**
-   * The protocol's type.
-   *
-   * @type {'bridge' | 'swidge'}
-   */
-  get protocolType () {
-    throw new NotImplementedError('protocolType')
-  }
-
+export class IBridgeOperations {
   /**
    * Bridges a token to a different blockchain.
    *
@@ -92,6 +83,18 @@ export class IBridgeProtocol {
    */
   async quoteBridge (options) {
     throw new NotImplementedError('quoteBridge(options)')
+  }
+}
+
+/** @interface */
+export class IBridgeProtocol extends IBridgeOperations {
+  /**
+   * The protocol's type.
+   *
+   * @type {'bridge'}
+   */
+  get protocolType () {
+    throw new NotImplementedError('protocolType')
   }
 }
 
