@@ -92,6 +92,13 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      */
     get config(): Readonly<Record<string, unknown>>;
     /**
+     * The provider the account uses to interact with the network. Undefined if the account isn't connected to any provider.
+     *
+     * @abstract
+     * @type {unknown}
+     */
+    abstract get provider(): unknown;
+    /**
      * Returns the account's address.
      *
      * @returns {Promise<string>} The account's address.

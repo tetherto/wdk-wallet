@@ -183,6 +183,16 @@ export default class WalletAccountReadOnly {
   }
 
   /**
+   * The provider the account uses to interact with the network. Undefined if the account isn't connected to any provider.
+   *
+   * @abstract
+   * @type {unknown}
+   */
+  get provider () {
+    throw new NotImplementedError('provider')
+  }
+
+  /**
    * Returns the account's address.
    *
    * @returns {Promise<string>} The account's address.
