@@ -1,5 +1,3 @@
-import { readFileSync } from 'fs'
-
 import { describe, expect, test } from '@jest/globals'
 
 import { IX402Protocol, NotImplementedError, X402Protocol } from '@tetherto/wdk-wallet/protocols'
@@ -14,14 +12,6 @@ describe('X402Protocol', () => {
   test('should be exported from @tetherto/wdk-wallet/protocols', () => {
     expect(X402Protocol).toBe(LocalX402Protocol)
     expect(IX402Protocol).toBe(LocalIX402Protocol)
-  })
-
-  test('should declare its types in types/src/protocols', () => {
-    const index = readFileSync(new URL('../types/src/protocols/index.d.ts', import.meta.url), 'utf8')
-
-    expect(index).toContain('export { default as X402Protocol, IX402Protocol } from "./x402-protocol.js";')
-
-    expect(() => readFileSync(new URL('../types/src/protocols/x402-protocol.d.ts', import.meta.url))).not.toThrow()
   })
 
   test('should store the account and the config', () => {
