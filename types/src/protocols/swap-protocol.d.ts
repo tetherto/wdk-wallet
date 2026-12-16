@@ -1,5 +1,5 @@
 /** @interface */
-export interface ISwapProtocol {
+export interface ISwapOperations {
     /**
      * Swaps a pair of tokens.
      *
@@ -12,7 +12,7 @@ export interface ISwapProtocol {
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the swap.
      * @throws {SwapError} If the swap fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the swap max. fee option.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the swap max. fee option.
      */
     swap(options: SwapOptions): Promise<SwapResult>;
     /**
@@ -28,6 +28,15 @@ export interface ISwapProtocol {
      * @throws {SwapError} If the swap fails with an error.
      */
     quoteSwap(options: SwapOptions): Promise<Omit<SwapResult, "hash">>;
+}
+/** @interface */
+export interface ISwapProtocol extends ISwapOperations {
+    /**
+     * The protocol's type.
+     *
+     * @type {'swap'}
+     */
+    get protocolType(): "swap";
 }
 /**
  * @abstract
@@ -65,6 +74,12 @@ export default abstract class SwapProtocol implements ISwapProtocol {
      */
     protected _config: SwapProtocolConfig;
     /**
+     * The protocol's type.
+     *
+     * @type {'swap'}
+     */
+    get protocolType(): "swap";
+    /**
      * Swaps a pair of tokens.
      *
      * @abstract
@@ -77,7 +92,7 @@ export default abstract class SwapProtocol implements ISwapProtocol {
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the swap.
      * @throws {SwapError} If the swap fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the swap max. fee option.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the swap max. fee option.
      */
     abstract swap(options: SwapOptions): Promise<SwapResult>;
     /**

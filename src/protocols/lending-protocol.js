@@ -87,6 +87,15 @@ import { NotImplementedError } from './errors.js'
 /** @interface */
 export class ILendingProtocol {
   /**
+   * The protocol's type.
+   *
+   * @type {'lending'}
+   */
+  get protocolType () {
+    throw new NotImplementedError('protocolType')
+  }
+
+  /**
    * Supplies a specific token amount to the lending pool.
    *
    * @param {SupplyOptions} options - The supply's options.
@@ -98,7 +107,7 @@ export class ILendingProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the supply.
    * @throws {SupplyError} If the supply fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the supply max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the supply max. fee option.
    */
   async supply (options) {
     throw new NotImplementedError('supply(options)')
@@ -132,7 +141,7 @@ export class ILendingProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the withdraw.
    * @throws {WithdrawError} If the withdraw fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the withdraw max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the withdraw max. fee option.
    */
   async withdraw (options) {
     throw new NotImplementedError('withdraw(options)')
@@ -166,7 +175,7 @@ export class ILendingProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the borrow.
    * @throws {BorrowError} If the borrow fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the borrow max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the borrow max. fee option.
    */
   async borrow (options) {
     throw new NotImplementedError('borrow(options)')
@@ -200,7 +209,7 @@ export class ILendingProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the repay.
    * @throws {RepayError} If the repay fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the repay max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the repay max. fee option.
    */
   async repay (options) {
     throw new NotImplementedError('repay(options)')
@@ -252,6 +261,15 @@ export default class LendingProtocol {
   }
 
   /**
+   * The protocol's type.
+   *
+   * @type {'lending'}
+   */
+  get protocolType () {
+    return 'lending'
+  }
+
+  /**
    * Supplies a specific token amount to the lending pool.
    *
    * @abstract
@@ -264,7 +282,7 @@ export default class LendingProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the supply.
    * @throws {SupplyError} If the supply fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the supply max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the supply max. fee option.
    */
   async supply (options) {
     throw new NotImplementedError('supply(options)')
@@ -299,7 +317,7 @@ export default class LendingProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the withdraw.
    * @throws {WithdrawError} If the withdraw fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the withdraw max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the withdraw max. fee option.
    */
   async withdraw (options) {
     throw new NotImplementedError('withdraw(options)')
@@ -334,7 +352,7 @@ export default class LendingProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the borrow.
    * @throws {BorrowError} If the borrow fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the borrow max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the borrow max. fee option.
    */
   async borrow (options) {
     throw new NotImplementedError('borrow(options)')
@@ -369,7 +387,7 @@ export default class LendingProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the repay.
    * @throws {RepayError} If the repay fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the repay max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the repay max. fee option.
    */
   async repay (options) {
     throw new NotImplementedError('repay(options)')

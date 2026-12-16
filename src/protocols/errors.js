@@ -85,7 +85,7 @@ export const SwapErrorReason = {
   /**
    * Thrown when the output amount is lower than the min. amount out option.
    */
-  COULD_NOT_MET_THRESHOLD: 'COULD_NOT_MET_THRESHOLD'
+  COULD_NOT_MEET_THRESHOLD: 'COULD_NOT_MEET_THRESHOLD'
 }
 
 /**
@@ -217,7 +217,7 @@ export const SwidgeErrorReason = {
   /**
    * Thrown when the output amount is lower than the min. amount out option.
    */
-  COULD_NOT_MET_THRESHOLD: 'COULD_NOT_MET_THRESHOLD',
+  COULD_NOT_MEET_THRESHOLD: 'COULD_NOT_MEET_THRESHOLD',
   /**
    * Thrown when the actual slippage is higher than the slippage option.
    */

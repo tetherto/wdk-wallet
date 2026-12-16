@@ -53,7 +53,7 @@ export interface IWalletAccount<TSignedTransaction = unknown> extends IWalletAcc
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the transaction.
      * @throws {TransactionError} If the transaction fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the transaction max. fee option.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the transaction max. fee option.
      * @throws {DisposalError} If the account has been disposed.
      */
     sendTransaction(tx: Transaction | TSignedTransaction): Promise<TransactionResult>;
@@ -78,7 +78,7 @@ export interface IWalletAccount<TSignedTransaction = unknown> extends IWalletAcc
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the transfer.
      * @throws {TransferError} If the transfer fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transfer exceeds the transfer max. fee option.
+     * @throws {MaximumFeeExceededError} If the costs of the transfer exceed the transfer max. fee option.
      * @throws {DisposalError} If the account has been disposed.
      */
     transfer(options: TransferOptions): Promise<TransferResult>;

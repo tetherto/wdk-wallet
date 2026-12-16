@@ -13,10 +13,26 @@
 // limitations under the License.
 'use strict'
 
+import SwapProtocol, { ISwapProtocol } from './swap-protocol.js'
+
+import BridgeProtocol, { IBridgeProtocol } from './bridge-protocol.js'
+
+import LendingProtocol, { ILendingProtocol } from './lending-protocol.js'
+
+import FiatProtocol, { IFiatProtocol } from './fiat-protocol.js'
+
+import SwidgeProtocol, { ISwidgeProtocol } from './swidge-protocol.js'
+
+import SdaProtocol, { ISdaProtocol } from './sda-protocol.js'
+
+/** @typedef {ISwapProtocol | IBridgeProtocol | ILendingProtocol | IFiatProtocol | ISwidgeProtocol | ISdaProtocol} Protocol */
+
+/** @typedef {import('./swap-protocol.js').ISwapOperations} ISwapOperations */
 /** @typedef {import('./swap-protocol.js').SwapProtocolConfig} SwapProtocolConfig */
 /** @typedef {import('./swap-protocol.js').SwapOptions} SwapOptions */
 /** @typedef {import('./swap-protocol.js').SwapResult} SwapResult */
 
+/** @typedef {import('./bridge-protocol.js').IBridgeOperations} IBridgeOperations */
 /** @typedef {import('./bridge-protocol.js').BridgeProtocolConfig} BridgeProtocolConfig */
 /** @typedef {import('./bridge-protocol.js').BridgeOptions} BridgeOptions */
 /** @typedef {import('./bridge-protocol.js').BridgeResult} BridgeResult */
@@ -35,18 +51,14 @@
 /** @typedef {import('./fiat-protocol.js').BuyExactCryptoAmountOptions} BuyExactCryptoAmountOptions */
 /** @typedef {import('./fiat-protocol.js').BuyWithFiatAmountOptions} BuyWithFiatAmountOptions */
 /** @typedef {import('./fiat-protocol.js').BuyResult} BuyResult */
-
 /** @typedef {import('./fiat-protocol.js').SellOptions} SellOptions */
 /** @typedef {import('./fiat-protocol.js').SellCommonOptions} SellCommonOptions */
 /** @typedef {import('./fiat-protocol.js').SellExactCryptoAmountOptions} SellExactCryptoAmountOptions */
 /** @typedef {import('./fiat-protocol.js').SellForFiatAmountOptions} SellForFiatAmountOptions */
 /** @typedef {import('./fiat-protocol.js').SellResult} SellResult */
-
 /** @typedef {import('./fiat-protocol.js').FiatQuote} FiatQuote */
-
 /** @typedef {import('./fiat-protocol.js').FiatTransactionStatus} FiatTransactionStatus */
 /** @typedef {import('./fiat-protocol.js').FiatTransactionDetail} FiatTransactionDetail */
-
 /** @typedef {import('./fiat-protocol.js').SupportedCryptoAsset} SupportedCryptoAsset */
 /** @typedef {import('./fiat-protocol.js').SupportedFiatCurrency} SupportedFiatCurrency */
 /** @typedef {import('./fiat-protocol.js').SupportedCountry} SupportedCountry */
@@ -98,16 +110,6 @@
 /** @typedef {import('./errors.js').SwidgeErrorOptions} SwidgeErrorOptions */
 /** @typedef {import('./errors.js').SdaErrorOptions} SdaErrorOptions */
 
-export { default as SwapProtocol, ISwapProtocol } from './swap-protocol.js'
-
-export { default as BridgeProtocol, IBridgeProtocol } from './bridge-protocol.js'
-
-export { default as LendingProtocol, ILendingProtocol } from './lending-protocol.js'
-
-export { default as FiatProtocol, IFiatProtocol } from './fiat-protocol.js'
-
-export { default as SwidgeProtocol, ISwidgeProtocol } from './swidge-protocol.js'
-
-export { default as SdaProtocol, ISdaProtocol } from './sda-protocol.js'
+export { SwapProtocol, ISwapProtocol, BridgeProtocol, IBridgeProtocol, LendingProtocol, ILendingProtocol, FiatProtocol, IFiatProtocol, SwidgeProtocol, ISwidgeProtocol, SdaProtocol, ISdaProtocol }
 
 export { AccountRequiredError, BorrowError, BorrowErrorReason, BridgeError, BridgeErrorReason, BuyError, BuyErrorReason, DisposalError, InvalidTokenError, MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderRequiredError, ReadOnlyAccountRequiredError, RepayError, RepayErrorReason, SdaError, SdaErrorReason, SellError, SellErrorReason, SupplyError, SupplyErrorReason, SwapError, SwapErrorReason, SwidgeError, SwidgeErrorReason, UnsupportedOperationError, ValueError, WdkError, WithdrawError, WithdrawErrorReason } from './errors.js'

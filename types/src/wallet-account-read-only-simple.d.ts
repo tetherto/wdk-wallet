@@ -21,6 +21,12 @@ export interface IWalletAccountReadOnlySimple {
      */
     get blockchain(): string;
     /**
+     * The provider the account uses to interact with the network. Undefined if the account isn't connected to any provider.
+     *
+     * @type {unknown}
+     */
+    get provider(): unknown;
+    /**
      * Returns true if the account also includes signing operations.
      *
      * @returns {this is IWalletAccount | IWalletAccountMultisig} True if the account also includes signing operations.

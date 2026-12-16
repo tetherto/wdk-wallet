@@ -193,6 +193,16 @@ export default class WalletAccountReadOnly {
   get blockchain () {
     throw new NotImplementedError('blockchain')
   }
+  
+  /**
+   * The provider the account uses to interact with the network. Undefined if the account isn't connected to any provider.
+   *
+   * @abstract
+   * @type {unknown}
+   */
+  get provider () {
+    throw new NotImplementedError('provider')
+  }
 
   /**
    * Returns true if the account also includes signing operations.

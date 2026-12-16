@@ -1,5 +1,15 @@
-/** @interface */
-export interface ISwidgeProtocol extends ISwapProtocol, IBridgeProtocol {
+/**
+ * @interface
+ * @extends {ISwapOperations}
+ * @extends {IBridgeOperations}
+ */
+export interface ISwidgeProtocol extends ISwapOperations, IBridgeOperations {
+    /**
+     * The protocol's type.
+     *
+     * @type {'swidge'}
+     */
+    get protocolType(): "swidge";
     /**
      * Quotes the estimated costs and output of a cross-chain swap/bridge operation.
      * Returns a non-binding quote; the actual execution is performed
@@ -28,7 +38,7 @@ export interface ISwidgeProtocol extends ISwapProtocol, IBridgeProtocol {
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the swidge.
      * @throws {SwidgeError} If the swidge fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the max. network or protocol fee options.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the max. network or protocol fee options.
      */
     swidge(options: SwidgeOptions, config?: SwidgeProtocolConfig): Promise<SwidgeResult>;
     /**
@@ -61,8 +71,11 @@ export interface ISwidgeProtocol extends ISwapProtocol, IBridgeProtocol {
      */
     getSupportedTokens(options?: SwidgeSupportedTokensOptions): Promise<SwidgeSupportedToken[]>;
 }
-/** @abstract */
-export default abstract class SwidgeProtocol implements ISwidgeProtocol, ISwapProtocol, IBridgeProtocol {
+/**
+ * @abstract
+ * @implements {ISwidgeProtocol}
+ */
+export default abstract class SwidgeProtocol implements ISwidgeProtocol {
     /**
      * Creates a new swidge protocol without binding it to a wallet account.
      *
@@ -102,7 +115,13 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol, ISwapPr
      */
     protected _config: SwidgeProtocolConfig;
     /**
-     * Swaps a pair of tokens by delegating to {@link swidge}.
+     * The protocol's type.
+     *
+     * @type {'swidge'}
+     */
+    get protocolType(): "swidge";
+    /**
+     * Swaps a pair of tokens by delegating to {@link swidge}. The returned `hash` is the swidge's transaction hash, or its identifier when the implementation does not return a hash. The returned `fee` is the sum of the swidge's network fees; other fees are reflected in the token amounts.
      *
      * @param {SwapOptions} options - The swap's options.
      * @returns {Promise<SwapResult>} The swap's result.
@@ -113,11 +132,11 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol, ISwapPr
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the swap.
      * @throws {SwapError} If the swap fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the max. network or protocol fee options.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the max. network or protocol fee options.
      */
     swap(options: SwapOptions): Promise<SwapResult>;
     /**
-     * Quotes the costs of a swap operation by delegating to {@link quoteSwidge}.
+     * Quotes the costs of a swap operation by delegating to {@link quoteSwidge}. The returned `fee` is the sum of the swidge's network fees; other fees are reflected in the token amounts.
      *
      * @param {SwapOptions} options - The swap's options.
      * @returns {Promise<Omit<SwapResult, 'hash'>>} The swap's quotes.
@@ -130,7 +149,7 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol, ISwapPr
      */
     quoteSwap(options: SwapOptions): Promise<Omit<SwapResult, "hash">>;
     /**
-     * Bridges a token to a different blockchain by delegating to {@link swidge}.
+     * Bridges a token to a different blockchain by delegating to {@link swidge}. The returned `hash` is the swidge's transaction hash, or its identifier when the implementation does not return a hash. The returned `bridgeFee` is the sum of the swidge's protocol fees.
      *
      * @param {BridgeOptions} options - The bridge's options.
      * @returns {Promise<BridgeResult>} The bridge's result.
@@ -141,11 +160,11 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol, ISwapPr
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the bridge.
      * @throws {BridgeError} If the bridge fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the max. network or protocol fee options.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the max. network or protocol fee options.
      */
     bridge(options: BridgeOptions): Promise<BridgeResult>;
     /**
-     * Quotes the costs of a bridge operation by delegating to {@link quoteSwidge}.
+     * Quotes the costs of a bridge operation by delegating to {@link quoteSwidge}. The returned `bridgeFee` is the sum of the swidge's protocol fees.
      *
      * @param {BridgeOptions} options - The bridge's options.
      * @returns {Promise<Omit<BridgeResult, 'hash'>>} The bridge's quotes.
@@ -187,7 +206,7 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol, ISwapPr
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the swidge.
      * @throws {SwidgeError} If the swidge fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the max. network or protocol fee options.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the max. network or protocol fee options.
      */
     abstract swidge(options: SwidgeOptions, config?: SwidgeProtocolConfig): Promise<SwidgeResult>;
     /**
@@ -225,10 +244,10 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol, ISwapPr
 }
 export type IWalletAccountReadOnly = import("../wallet-account-read-only.js").IWalletAccountReadOnly;
 export type IWalletAccount = import("../wallet-account.js").IWalletAccount;
-export type ISwapProtocol = import("./swap-protocol.js").ISwapProtocol;
+export type ISwapOperations = import("./swap-protocol.js").ISwapOperations;
 export type SwapOptions = import("./swap-protocol.js").SwapOptions;
 export type SwapResult = import("./swap-protocol.js").SwapResult;
-export type IBridgeProtocol = import("./bridge-protocol.js").IBridgeProtocol;
+export type IBridgeOperations = import("./bridge-protocol.js").IBridgeOperations;
 export type BridgeOptions = import("./bridge-protocol.js").BridgeOptions;
 export type BridgeResult = import("./bridge-protocol.js").BridgeResult;
 export type AccountRequiredError = import("./errors.js").AccountRequiredError;
@@ -305,7 +324,7 @@ export type SwidgeExactOutOptions = {
 };
 export type SwidgeFee = {
     /**
-     * - The category of the fee.
+     * - The category of the fee. A 'network' fee is the gas the account pays on the source chain, in the token it pays gas with. A bridge's 'protocol' fees are in the source chain's native token.
      */
     type: SwidgeFeeType;
     /**

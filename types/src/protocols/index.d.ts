@@ -1,6 +1,9 @@
+export type Protocol = ISwapProtocol | IBridgeProtocol | ILendingProtocol | IFiatProtocol | ISwidgeProtocol | ISdaProtocol;
+export type ISwapOperations = import("./swap-protocol.js").ISwapOperations;
 export type SwapProtocolConfig = import("./swap-protocol.js").SwapProtocolConfig;
 export type SwapOptions = import("./swap-protocol.js").SwapOptions;
 export type SwapResult = import("./swap-protocol.js").SwapResult;
+export type IBridgeOperations = import("./bridge-protocol.js").IBridgeOperations;
 export type BridgeProtocolConfig = import("./bridge-protocol.js").BridgeProtocolConfig;
 export type BridgeOptions = import("./bridge-protocol.js").BridgeOptions;
 export type BridgeResult = import("./bridge-protocol.js").BridgeResult;
@@ -72,10 +75,11 @@ export type BuyErrorOptions = import("./errors.js").BuyErrorOptions;
 export type SellErrorOptions = import("./errors.js").SellErrorOptions;
 export type SwidgeErrorOptions = import("./errors.js").SwidgeErrorOptions;
 export type SdaErrorOptions = import("./errors.js").SdaErrorOptions;
-export { default as SwapProtocol, ISwapProtocol } from "./swap-protocol.js";
-export { default as BridgeProtocol, IBridgeProtocol } from "./bridge-protocol.js";
-export { default as LendingProtocol, ILendingProtocol } from "./lending-protocol.js";
-export { default as FiatProtocol, IFiatProtocol } from "./fiat-protocol.js";
-export { default as SwidgeProtocol, ISwidgeProtocol } from "./swidge-protocol.js";
-export { default as SdaProtocol, ISdaProtocol } from "./sda-protocol.js";
+import SwapProtocol, { ISwapProtocol } from './swap-protocol.js'
+import BridgeProtocol, { IBridgeProtocol } from './bridge-protocol.js'
+import LendingProtocol, { ILendingProtocol } from './lending-protocol.js'
+import FiatProtocol, { IFiatProtocol } from './fiat-protocol.js'
+import SwidgeProtocol, { ISwidgeProtocol } from './swidge-protocol.js'
+import SdaProtocol, { ISdaProtocol } from './sda-protocol.js'
+export { SwapProtocol, ISwapProtocol, BridgeProtocol, IBridgeProtocol, LendingProtocol, ILendingProtocol, FiatProtocol, IFiatProtocol, SwidgeProtocol, ISwidgeProtocol, SdaProtocol, ISdaProtocol };
 export { AccountRequiredError, BorrowError, BorrowErrorReason, BridgeError, BridgeErrorReason, BuyError, BuyErrorReason, DisposalError, InvalidTokenError, MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderRequiredError, ReadOnlyAccountRequiredError, RepayError, RepayErrorReason, SdaError, SdaErrorReason, SellError, SellErrorReason, SupplyError, SupplyErrorReason, SwapError, SwapErrorReason, SwidgeError, SwidgeErrorReason, UnsupportedOperationError, ValueError, WdkError, WithdrawError, WithdrawErrorReason } from "./errors.js";
