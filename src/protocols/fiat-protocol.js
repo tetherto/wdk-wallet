@@ -141,6 +141,15 @@ import { NotImplementedError } from './errors.js'
 /** @interface */
 export class IFiatProtocol {
   /**
+   * The protocol's type.
+   *
+   * @type {'fiat'}
+   */
+  get protocolType () {
+    throw new NotImplementedError('protocolType')
+  }
+
+  /**
    * Gets a quote for a crypto asset purchase.
    *
    * @param {Omit<BuyOptions, 'recipient'>} options - The options for the buy operation.
@@ -283,6 +292,15 @@ export default class FiatProtocol {
      * @type {IWalletAccountReadOnly | IWalletAccount | undefined}
      */
     this._account = account
+  }
+
+  /**
+   * The protocol's type.
+   *
+   * @type {'fiat'}
+   */
+  get protocolType () {
+    return 'fiat'
   }
 
   /**

@@ -1,5 +1,5 @@
 /** @interface */
-export interface IBridgeProtocol {
+export interface IBridgeOperations {
     /**
      * Bridges a token to a different blockchain.
      *
@@ -28,6 +28,15 @@ export interface IBridgeProtocol {
      * @throws {BridgeError} If the bridge fails with an error.
      */
     quoteBridge(options: BridgeOptions): Promise<Omit<BridgeResult, "hash">>;
+}
+/** @interface */
+export interface IBridgeProtocol extends IBridgeOperations {
+    /**
+     * The protocol's type.
+     *
+     * @type {'bridge'}
+     */
+    get protocolType(): "bridge";
 }
 /**
  * @abstract
@@ -64,6 +73,12 @@ export default abstract class BridgeProtocol implements IBridgeProtocol {
      * @type {BridgeProtocolConfig}
      */
     protected _config: BridgeProtocolConfig;
+    /**
+     * The protocol's type.
+     *
+     * @type {'bridge'}
+     */
+    get protocolType(): "bridge";
     /**
      * Bridges a token to a different blockchain.
      *

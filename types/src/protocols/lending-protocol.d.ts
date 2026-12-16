@@ -1,6 +1,12 @@
 /** @interface */
 export interface ILendingProtocol {
     /**
+     * The protocol's type.
+     *
+     * @type {'lending'}
+     */
+    get protocolType(): "lending";
+    /**
      * Supplies a specific token amount to the lending pool.
      *
      * @param {SupplyOptions} options - The supply's options.
@@ -139,6 +145,12 @@ export default abstract class LendingProtocol implements ILendingProtocol {
      * @type {IWalletAccountReadOnly | IWalletAccount}
      */
     protected _account: IWalletAccountReadOnly | IWalletAccount;
+    /**
+     * The protocol's type.
+     *
+     * @type {'lending'}
+     */
+    get protocolType(): "lending";
     /**
      * Supplies a specific token amount to the lending pool.
      *

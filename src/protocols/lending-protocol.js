@@ -87,6 +87,15 @@ import { NotImplementedError } from './errors.js'
 /** @interface */
 export class ILendingProtocol {
   /**
+   * The protocol's type.
+   *
+   * @type {'lending'}
+   */
+  get protocolType () {
+    throw new NotImplementedError('protocolType')
+  }
+
+  /**
    * Supplies a specific token amount to the lending pool.
    *
    * @param {SupplyOptions} options - The supply's options.
@@ -249,6 +258,15 @@ export default class LendingProtocol {
      * @type {IWalletAccountReadOnly | IWalletAccount}
      */
     this._account = account
+  }
+
+  /**
+   * The protocol's type.
+   *
+   * @type {'lending'}
+   */
+  get protocolType () {
+    return 'lending'
   }
 
   /**

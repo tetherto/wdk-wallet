@@ -1,6 +1,12 @@
 /** @interface */
 export interface IFiatProtocol {
     /**
+     * The protocol's type.
+     *
+     * @type {'fiat'}
+     */
+    get protocolType(): "fiat";
+    /**
      * Gets a quote for a crypto asset purchase.
      *
      * @param {Omit<BuyOptions, 'recipient'>} options - The options for the buy operation.
@@ -121,6 +127,12 @@ export default abstract class FiatProtocol implements IFiatProtocol {
      * @type {IWalletAccountReadOnly | IWalletAccount | undefined}
      */
     protected _account: IWalletAccountReadOnly | IWalletAccount | undefined;
+    /**
+     * The protocol's type.
+     *
+     * @type {'fiat'}
+     */
+    get protocolType(): "fiat";
     /**
      * Gets a quote for a crypto asset purchase.
      *

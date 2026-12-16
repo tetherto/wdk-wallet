@@ -19,11 +19,11 @@ import { BridgeError, NotImplementedError, SwapError, SwidgeError } from './erro
 
 /** @typedef {import('../wallet-account.js').IWalletAccount} IWalletAccount */
 
-/** @typedef {import('./swap-protocol.js').ISwapProtocol} ISwapProtocol */
+/** @typedef {import('./swap-protocol.js').ISwapOperations} ISwapOperations */
 /** @typedef {import('./swap-protocol.js').SwapOptions} SwapOptions */
 /** @typedef {import('./swap-protocol.js').SwapResult} SwapResult */
 
-/** @typedef {import('./bridge-protocol.js').IBridgeProtocol} IBridgeProtocol */
+/** @typedef {import('./bridge-protocol.js').IBridgeOperations} IBridgeOperations */
 /** @typedef {import('./bridge-protocol.js').BridgeOptions} BridgeOptions */
 /** @typedef {import('./bridge-protocol.js').BridgeResult} BridgeResult */
 
@@ -161,10 +161,19 @@ import { BridgeError, NotImplementedError, SwapError, SwidgeError } from './erro
 
 /**
  * @interface
- * @extends {ISwapProtocol}
- * @extends {IBridgeProtocol}
+ * @extends {ISwapOperations}
+ * @extends {IBridgeOperations}
  */
 export class ISwidgeProtocol {
+  /**
+   * The protocol's type.
+   *
+   * @type {'swidge'}
+   */
+  get protocolType () {
+    throw new NotImplementedError('protocolType')
+  }
+
   /**
    * Quotes the estimated costs and output of a cross-chain swap/bridge operation.
    * Returns a non-binding quote; the actual execution is performed
@@ -244,8 +253,6 @@ export class ISwidgeProtocol {
 /**
  * @abstract
  * @implements {ISwidgeProtocol}
- * @implements {ISwapProtocol}
- * @implements {IBridgeProtocol}
  */
 export default class SwidgeProtocol {
   /**
@@ -287,6 +294,15 @@ export default class SwidgeProtocol {
      * @type {SwidgeProtocolConfig}
      */
     this._config = config
+  }
+
+  /**
+   * The protocol's type.
+   *
+   * @type {'swidge'}
+   */
+  get protocolType () {
+    return 'swidge'
   }
 
   /**
