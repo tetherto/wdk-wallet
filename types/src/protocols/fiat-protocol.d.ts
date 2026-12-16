@@ -23,7 +23,7 @@ export interface IFiatProtocol {
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the purchase.
      * @throws {BuyError} If the purchase fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the purchase exceeds the buy max. fee option.
+     * @throws {MaximumFeeExceededError} If the costs of the purchase exceed the buy max. fee option.
      */
     buy(options: BuyOptions): Promise<BuyResult>;
     /**
@@ -49,7 +49,7 @@ export interface IFiatProtocol {
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the sale.
      * @throws {SellError} If the sale fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the sale exceeds the sell max. fee option.
+     * @throws {MaximumFeeExceededError} If the costs of the sale exceed the sell max. fee option.
      */
     sell(options: SellOptions): Promise<SellResult>;
     /**
@@ -146,7 +146,7 @@ export default abstract class FiatProtocol implements IFiatProtocol {
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the purchase.
      * @throws {BuyError} If the purchase fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the purchase exceeds the buy max. fee option.
+     * @throws {MaximumFeeExceededError} If the costs of the purchase exceed the buy max. fee option.
      */
     abstract buy(options: BuyOptions): Promise<BuyResult>;
     /**
@@ -174,7 +174,7 @@ export default abstract class FiatProtocol implements IFiatProtocol {
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the sale.
      * @throws {SellError} If the sale fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the sale exceeds the sell max. fee option.
+     * @throws {MaximumFeeExceededError} If the costs of the sale exceed the sell max. fee option.
      */
     abstract sell(options: SellOptions): Promise<SellResult>;
     /**

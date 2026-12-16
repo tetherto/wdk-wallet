@@ -12,7 +12,7 @@ export interface ILendingProtocol {
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the supply.
      * @throws {SupplyError} If the supply fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the supply max. fee option.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the supply max. fee option.
      */
     supply(options: SupplyOptions): Promise<SupplyResult>;
     /**
@@ -40,7 +40,7 @@ export interface ILendingProtocol {
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the withdraw.
      * @throws {WithdrawError} If the withdraw fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the withdraw max. fee option.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the withdraw max. fee option.
      */
     withdraw(options: WithdrawOptions): Promise<WithdrawResult>;
     /**
@@ -68,7 +68,7 @@ export interface ILendingProtocol {
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the borrow.
      * @throws {BorrowError} If the borrow fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the borrow max. fee option.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the borrow max. fee option.
      */
     borrow(options: BorrowOptions): Promise<BorrowResult>;
     /**
@@ -96,7 +96,7 @@ export interface ILendingProtocol {
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the repay.
      * @throws {RepayError} If the repay fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the repay max. fee option.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the repay max. fee option.
      */
     repay(options: RepayOptions): Promise<RepayResult>;
     /**
@@ -152,7 +152,7 @@ export default abstract class LendingProtocol implements ILendingProtocol {
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the supply.
      * @throws {SupplyError} If the supply fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the supply max. fee option.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the supply max. fee option.
      */
     abstract supply(options: SupplyOptions): Promise<SupplyResult>;
     /**
@@ -181,7 +181,7 @@ export default abstract class LendingProtocol implements ILendingProtocol {
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the withdraw.
      * @throws {WithdrawError} If the withdraw fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the withdraw max. fee option.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the withdraw max. fee option.
      */
     abstract withdraw(options: WithdrawOptions): Promise<WithdrawResult>;
     /**
@@ -210,7 +210,7 @@ export default abstract class LendingProtocol implements ILendingProtocol {
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the borrow.
      * @throws {BorrowError} If the borrow fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the borrow max. fee option.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the borrow max. fee option.
      */
     abstract borrow(options: BorrowOptions): Promise<BorrowResult>;
     /**
@@ -239,7 +239,7 @@ export default abstract class LendingProtocol implements ILendingProtocol {
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the repay.
      * @throws {RepayError} If the repay fails with an error.
-     * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the repay max. fee option.
+     * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the repay max. fee option.
      */
     abstract repay(options: RepayOptions): Promise<RepayResult>;
     /**

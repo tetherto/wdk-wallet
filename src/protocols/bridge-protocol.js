@@ -63,7 +63,7 @@ export class IBridgeProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the bridge.
    * @throws {BridgeError} If the bridge fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the bridge max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the bridge max. fee option.
    */
   async bridge (options) {
     throw new NotImplementedError('bridge(options)')
@@ -137,7 +137,7 @@ export default class BridgeProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the bridge.
    * @throws {BridgeError} If the bridge fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the bridge max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the bridge max. fee option.
    */
   async bridge (options) {
     throw new NotImplementedError('bridge(options)')

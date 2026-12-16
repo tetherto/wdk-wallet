@@ -80,7 +80,7 @@ export class ISwapProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the swap.
    * @throws {SwapError} If the swap fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the swap max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the swap max. fee option.
    */
   async swap (options) {
     throw new NotImplementedError('swap(options)')
@@ -154,7 +154,7 @@ export default class SwapProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the swap.
    * @throws {SwapError} If the swap fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the swap max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the swap max. fee option.
    */
   async swap (options) {
     throw new NotImplementedError('swap(options)')
