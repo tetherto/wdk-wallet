@@ -28,6 +28,7 @@ import { NotImplementedError } from './errors.js'
 /** @typedef {import('./errors.js').ProviderRequiredError} ProviderRequiredError */
 /** @typedef {import('./errors.js').SwapError} SwapError */
 /** @typedef {import('./errors.js').ValueError} ValueError */
+/** @typedef {import('./errors.js').UnsupportedOperationError} UnsupportedOperationError */
 
 /**
  * @typedef {Object} SwapProtocolConfig

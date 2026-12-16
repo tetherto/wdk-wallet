@@ -122,6 +122,7 @@ export type ProviderError = import("./errors.js").ProviderError;
 export type ProviderRequiredError = import("./errors.js").ProviderRequiredError;
 export type SwapError = import("./errors.js").SwapError;
 export type ValueError = import("./errors.js").ValueError;
+export type UnsupportedOperationError = import("./errors.js").UnsupportedOperationError;
 export type SwapProtocolConfig = {
     /**
      * - The maximum fee amount for swap operations.
