@@ -13,6 +13,7 @@ export type WaitForTransactionTarget = import("./src/wallet-account-read-only-si
 export type WaitForTransactionOptions = import("./src/wallet-account-read-only-simple.js").WaitForTransactionOptions;
 export type KeyPair = import("./src/wallet-account.js").KeyPair;
 export { IDisposable } from "./src/disposable.js";
+export { assertSafeAmount } from "./src/amounts.js";
 export type ProviderErrorOptions = import("./src/errors.js").ProviderErrorOptions;
 export type TransactionErrorOptions = import("./src/errors.js").TransactionErrorOptions;
 export type TransferErrorOptions = import("./src/errors.js").TransferErrorOptions;
