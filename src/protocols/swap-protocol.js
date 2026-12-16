@@ -67,7 +67,7 @@ import { NotImplementedError } from './errors.js'
  */
 
 /** @interface */
-export class ISwapProtocol {
+export class ISwapOperations {
   /**
    * Swaps a pair of tokens.
    *
@@ -80,7 +80,7 @@ export class ISwapProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the swap.
    * @throws {SwapError} If the swap fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the swap max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the swap max. fee option.
    */
   async swap (options) {
     throw new NotImplementedError('swap(options)')
@@ -100,6 +100,18 @@ export class ISwapProtocol {
    */
   async quoteSwap (options) {
     throw new NotImplementedError('quoteSwap(options)')
+  }
+}
+
+/** @interface */
+export class ISwapProtocol extends ISwapOperations {
+  /**
+   * The protocol's type.
+   *
+   * @type {'swap'}
+   */
+  get protocolType () {
+    throw new NotImplementedError('protocolType')
   }
 }
 
@@ -142,6 +154,15 @@ export default class SwapProtocol {
   }
 
   /**
+   * The protocol's type.
+   *
+   * @type {'swap'}
+   */
+  get protocolType () {
+    return 'swap'
+  }
+
+  /**
    * Swaps a pair of tokens.
    *
    * @abstract
@@ -154,7 +175,7 @@ export default class SwapProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the swap.
    * @throws {SwapError} If the swap fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the swap max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the swap max. fee option.
    */
   async swap (options) {
     throw new NotImplementedError('swap(options)')

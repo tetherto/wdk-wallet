@@ -9,6 +9,12 @@
  */
 export interface IWalletAccountReadOnlySimple {
     /**
+     * The provider the account uses to interact with the network. Undefined if the account isn't connected to any provider.
+     *
+     * @type {unknown}
+     */
+    get provider(): unknown;
+    /**
      * Returns the account's address.
      *
      * @returns {Promise<string>} The account's address.

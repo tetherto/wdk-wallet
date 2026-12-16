@@ -87,22 +87,24 @@ export default class WalletManager {
     this._defaultSigner = isSeed ? undefined : seedOrSigner
 
     /**
-     * A map between signer names and signers added via {@link addSigner}.
+     * A map between signer names and signers added via {@link addSigner}. It has a null prototype, so names
+     * such as "constructor" or "__proto__" are treated as plain keys.
      *
      * @protected
      * @type {Record<string, TSigner>}
      */
-    this._signers = {}
+    this._signers = Object.create(null)
 
     /**
      * A map between derivation paths and wallet accounts. The {@link dispose} method will automatically dispose
-     * all the accounts in this map, so developers are encouraged to map all accounts accessed through the
-     * {@link getAccount} and {@link getAccountByPath} methods.
+     * the accounts in this map that hold a private key, so developers are encouraged to map all accounts accessed
+     * through the {@link getAccount} and {@link getAccountByPath} methods. It has a null prototype, so lookups
+     * never resolve to inherited object properties.
      *
      * @protected
      * @type {Record<string, IWalletAccount>}
      */
-    this._accounts = {}
+    this._accounts = Object.create(null)
 
     /**
      * The wallet configuration.
@@ -277,7 +279,9 @@ export default class WalletManager {
   }
 
   /**
-   * Disposes all wallet accounts, clearing secret material from memory.
+   * Disposes the cached wallet accounts that hold a private key. An account created directly on a signer added via
+   * {@link addSigner} keeps its key. Signers supplied by the caller (as the default signer or via {@link addSigner})
+   * are never disposed, and the seed stored by this class is not cleared.
    */
   dispose () {
     if (this._disposed) return
@@ -288,7 +292,7 @@ export default class WalletManager {
       }
     }
 
-    this._accounts = {}
+    this._accounts = Object.create(null)
 
     this._disposed = true
   }

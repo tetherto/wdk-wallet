@@ -50,7 +50,7 @@ import { NotImplementedError } from './errors.js'
  */
 
 /** @interface */
-export class IBridgeProtocol {
+export class IBridgeOperations {
   /**
    * Bridges a token to a different blockchain.
    *
@@ -63,7 +63,7 @@ export class IBridgeProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the bridge.
    * @throws {BridgeError} If the bridge fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the bridge max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the bridge max. fee option.
    */
   async bridge (options) {
     throw new NotImplementedError('bridge(options)')
@@ -83,6 +83,18 @@ export class IBridgeProtocol {
    */
   async quoteBridge (options) {
     throw new NotImplementedError('quoteBridge(options)')
+  }
+}
+
+/** @interface */
+export class IBridgeProtocol extends IBridgeOperations {
+  /**
+   * The protocol's type.
+   *
+   * @type {'bridge'}
+   */
+  get protocolType () {
+    throw new NotImplementedError('protocolType')
   }
 }
 
@@ -125,6 +137,15 @@ export default class BridgeProtocol {
   }
 
   /**
+   * The protocol's type.
+   *
+   * @type {'bridge'}
+   */
+  get protocolType () {
+    return 'bridge'
+  }
+
+  /**
    * Bridges a token to a different blockchain.
    *
    * @abstract
@@ -137,7 +158,7 @@ export default class BridgeProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the bridge.
    * @throws {BridgeError} If the bridge fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the bridge max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the bridge max. fee option.
    */
   async bridge (options) {
     throw new NotImplementedError('bridge(options)')

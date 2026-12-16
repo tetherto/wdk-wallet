@@ -1,6 +1,6 @@
 {
   "name": "@tetherto/wdk-wallet",
-  "version": "1.0.0-beta.25",
+  "version": "1.0.0-beta.28",
   "description": "Base wallet and protocol classes for WDK (Wallet Development Kit) by Tether. For internal use only.",
   "homepage": "https://docs.wdk.tether.io/",
   "keywords": [
@@ -25,7 +25,7 @@
     "test:coverage": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --coverage"
   },
   "dependencies": {
-    "bare-node-runtime": "^1.5.2",
+    "bare-wdk-runtime": "^3.0.2",
     "bip39": "3.1.0"
   },
   "devDependencies": {

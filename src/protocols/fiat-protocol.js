@@ -141,6 +141,15 @@ import { NotImplementedError } from './errors.js'
 /** @interface */
 export class IFiatProtocol {
   /**
+   * The protocol's type.
+   *
+   * @type {'fiat'}
+   */
+  get protocolType () {
+    throw new NotImplementedError('protocolType')
+  }
+
+  /**
    * Gets a quote for a crypto asset purchase.
    *
    * @param {Omit<BuyOptions, 'recipient'>} options - The options for the buy operation.
@@ -166,7 +175,7 @@ export class IFiatProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the purchase.
    * @throws {BuyError} If the purchase fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the purchase exceeds the buy max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the purchase exceed the buy max. fee option.
    */
   async buy (options) {
     throw new NotImplementedError('buy(options)')
@@ -198,7 +207,7 @@ export class IFiatProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the sale.
    * @throws {SellError} If the sale fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the sale exceeds the sell max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the sale exceed the sell max. fee option.
    */
   async sell (options) {
     throw new NotImplementedError('sell(options)')
@@ -286,6 +295,15 @@ export default class FiatProtocol {
   }
 
   /**
+   * The protocol's type.
+   *
+   * @type {'fiat'}
+   */
+  get protocolType () {
+    return 'fiat'
+  }
+
+  /**
    * Gets a quote for a crypto asset purchase.
    *
    * @abstract
@@ -313,7 +331,7 @@ export default class FiatProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the purchase.
    * @throws {BuyError} If the purchase fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the purchase exceeds the buy max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the purchase exceed the buy max. fee option.
    */
   async buy (options) {
     throw new NotImplementedError('buy(options)')
@@ -347,7 +365,7 @@ export default class FiatProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the sale.
    * @throws {SellError} If the sale fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the sale exceeds the sell max. fee option.
+   * @throws {MaximumFeeExceededError} If the costs of the sale exceed the sell max. fee option.
    */
   async sell (options) {
     throw new NotImplementedError('sell(options)')

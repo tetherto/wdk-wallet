@@ -19,11 +19,11 @@ import { BridgeError, NotImplementedError, SwapError, SwidgeError } from './erro
 
 /** @typedef {import('../wallet-account.js').IWalletAccount} IWalletAccount */
 
-/** @typedef {import('./swap-protocol.js').ISwapProtocol} ISwapProtocol */
+/** @typedef {import('./swap-protocol.js').ISwapOperations} ISwapOperations */
 /** @typedef {import('./swap-protocol.js').SwapOptions} SwapOptions */
 /** @typedef {import('./swap-protocol.js').SwapResult} SwapResult */
 
-/** @typedef {import('./bridge-protocol.js').IBridgeProtocol} IBridgeProtocol */
+/** @typedef {import('./bridge-protocol.js').IBridgeOperations} IBridgeOperations */
 /** @typedef {import('./bridge-protocol.js').BridgeOptions} BridgeOptions */
 /** @typedef {import('./bridge-protocol.js').BridgeResult} BridgeResult */
 
@@ -82,7 +82,7 @@ import { BridgeError, NotImplementedError, SwapError, SwidgeError } from './erro
 
 /**
  * @typedef {Object} SwidgeFee
- * @property {SwidgeFeeType} type - The category of the fee.
+ * @property {SwidgeFeeType} type - The category of the fee. A 'network' fee is the gas the account pays on the source chain, in the token it pays gas with. A bridge's 'protocol' fees are in the source chain's native token.
  * @property {bigint} amount - The fee amount in base units.
  * @property {string} token - The token in which the fee is denominated.
  * @property {string | number} [chain] - The chain on which the fee is charged.
@@ -162,9 +162,19 @@ import { BridgeError, NotImplementedError, SwapError, SwidgeError } from './erro
 
 /**
  * @interface
- * @extends {IBridgeProtocol}
+ * @extends {ISwapOperations}
+ * @extends {IBridgeOperations}
  */
 export class ISwidgeProtocol {
+  /**
+   * The protocol's type.
+   *
+   * @type {'swidge'}
+   */
+  get protocolType () {
+    throw new NotImplementedError('protocolType')
+  }
+
   /**
    * Quotes the estimated costs and output of a cross-chain swap/bridge operation.
    * Returns a non-binding quote; the actual execution is performed
@@ -196,7 +206,7 @@ export class ISwidgeProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the swidge.
    * @throws {SwidgeError} If the swidge fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the max. network or protocol fee options.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the max. network or protocol fee options.
    */
   async swidge (options, config) {
     throw new NotImplementedError('swidge(options, config)')
@@ -244,7 +254,6 @@ export class ISwidgeProtocol {
 /**
  * @abstract
  * @implements {ISwidgeProtocol}
- * @implements {IBridgeProtocol}
  */
 export default class SwidgeProtocol {
   /**
@@ -289,7 +298,16 @@ export default class SwidgeProtocol {
   }
 
   /**
-   * Swaps a pair of tokens by delegating to {@link swidge}.
+   * The protocol's type.
+   *
+   * @type {'swidge'}
+   */
+  get protocolType () {
+    return 'swidge'
+  }
+
+  /**
+   * Swaps a pair of tokens by delegating to {@link swidge}. The returned `hash` is the swidge's transaction hash, or its identifier when the implementation does not return a hash. The returned `fee` is the sum of the swidge's network fees; other fees are reflected in the token amounts.
    *
    * @param {SwapOptions} options - The swap's options.
    * @returns {Promise<SwapResult>} The swap's result.
@@ -300,7 +318,7 @@ export default class SwidgeProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the swap.
    * @throws {SwapError} If the swap fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the max. network or protocol fee options.
+   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceed the max. network or protocol fee options.
    * @throws {UnsupportedOperationError} If the protocol only supports cross-chain swaps.
    */
   async swap (options) {
@@ -314,9 +332,10 @@ export default class SwidgeProtocol {
         minAmountOut: options.minAmountOut
       })
 
-      const fee = result.fees.reduce((acc, f) => acc + f.amount, 0n)
+      const fee = result.fees.filter(f => f.type === 'network')
+        .reduce((acc, { amount }) => acc + amount, 0n)
 
-      return { hash: result.id, fee, tokenInAmount: result.fromTokenAmount, tokenOutAmount: result.toTokenAmount }
+      return { hash: result.hash ?? result.id, fee, tokenInAmount: result.fromTokenAmount, tokenOutAmount: result.toTokenAmount }
     } catch (error) {
       if (error instanceof SwidgeError) {
         throw new SwapError(error.message, { reason: error.reason, cause: error })
@@ -327,7 +346,7 @@ export default class SwidgeProtocol {
   }
 
   /**
-   * Quotes the costs of a swap operation by delegating to {@link quoteSwidge}.
+   * Quotes the costs of a swap operation by delegating to {@link quoteSwidge}. The returned `fee` is the sum of the swidge's network fees; other fees are reflected in the token amounts.
    *
    * @param {SwapOptions} options - The swap's options.
    * @returns {Promise<Omit<SwapResult, 'hash'>>} The swap's quotes.
@@ -350,7 +369,8 @@ export default class SwidgeProtocol {
         minAmountOut: options.minAmountOut
       })
 
-      const fee = result.fees.reduce((acc, f) => acc + f.amount, 0n)
+      const fee = result.fees.filter(f => f.type === 'network')
+        .reduce((acc, { amount }) => acc + amount, 0n)
 
       return { fee, tokenInAmount: result.fromTokenAmount, tokenOutAmount: result.toTokenAmount }
     } catch (error) {
@@ -363,7 +383,7 @@ export default class SwidgeProtocol {
   }
 
   /**
-   * Bridges a token to a different blockchain by delegating to {@link swidge}.
+   * Bridges a token to a different blockchain by delegating to {@link swidge}. The returned `hash` is the swidge's transaction hash, or its identifier when the implementation does not return a hash. The returned `bridgeFee` is the sum of the swidge's protocol fees.
    *
    * @param {BridgeOptions} options - The bridge's options.
    * @returns {Promise<BridgeResult>} The bridge's result.
@@ -374,11 +394,11 @@ export default class SwidgeProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the bridge.
    * @throws {BridgeError} If the bridge fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the max. network or protocol fee options.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the max. network or protocol fee options.
    */
   async bridge (options) {
     try {
-      const { id: hash, fees } = await this.swidge({
+      const { id, hash, fees } = await this.swidge({
         fromToken: options.token,
         toToken: options.token,
         toChain: options.targetChain,
@@ -392,7 +412,7 @@ export default class SwidgeProtocol {
       const bridgeFee = fees.filter(f => f.type === 'protocol')
         .reduce((acc, { amount }) => acc + amount, 0n)
 
-      return { hash, fee, bridgeFee }
+      return { hash: hash ?? id, fee, bridgeFee }
     } catch (error) {
       if (error instanceof SwidgeError) {
         throw new BridgeError(error.message, { reason: error.reason, cause: error })
@@ -403,7 +423,7 @@ export default class SwidgeProtocol {
   }
 
   /**
-   * Quotes the costs of a bridge operation by delegating to {@link quoteSwidge}.
+   * Quotes the costs of a bridge operation by delegating to {@link quoteSwidge}. The returned `bridgeFee` is the sum of the swidge's protocol fees.
    *
    * @param {BridgeOptions} options - The bridge's options.
    * @returns {Promise<Omit<BridgeResult, 'hash'>>} The bridge's quotes.
@@ -473,7 +493,7 @@ export default class SwidgeProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the swidge.
    * @throws {SwidgeError} If the swidge fails with an error.
-   * @throws {MaximumFeeExceededError} If the the costs of the transaction exceeds the max. network or protocol fee options.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the max. network or protocol fee options.
    */
   async swidge (options, config) {
     throw new NotImplementedError('swidge(options, config)')

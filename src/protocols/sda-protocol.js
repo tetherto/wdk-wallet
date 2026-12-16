@@ -234,6 +234,15 @@ import { NotImplementedError, UnsupportedOperationError } from './errors.js'
  */
 export class ISdaProtocol {
   /**
+   * The protocol's type.
+   *
+   * @type {'sda'}
+   */
+  get protocolType () {
+    throw new NotImplementedError('protocolType')
+  }
+
+  /**
    * Lists the conversion routes the protocol supports: source chains, accepted input tokens, output assets and
    * per-route deposit limits. A protocol that discovers routes by blockchain pairs might require the `sourceChain`
    * and `destinationChain` options to be set.
@@ -459,6 +468,15 @@ export default class SdaProtocol {
      * @type {IWalletAccountReadOnly | IWalletAccount | undefined}
      */
     this._account = account
+  }
+
+  /**
+   * The protocol's type.
+   *
+   * @type {'sda'}
+   */
+  get protocolType () {
+    return 'sda'
   }
 
   /**
