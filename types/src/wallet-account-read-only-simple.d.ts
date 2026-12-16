@@ -15,11 +15,11 @@ export interface IWalletAccountReadOnlySimple {
      */
     get config(): Readonly<Record<string, unknown>>;
     /**
-     * The network the account interacts with.
+     * The blockchain the account interacts with.
      *
      * @type {string}
      */
-    get network(): string;
+    get blockchain(): string;
     /**
      * Returns true if the account also includes signing operations.
      *

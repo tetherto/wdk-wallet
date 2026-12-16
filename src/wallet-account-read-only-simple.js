@@ -85,12 +85,12 @@ export class IWalletAccountReadOnlySimple {
   }
 
   /**
-   * The network the account interacts with.
+   * The blockchain the account interacts with.
    *
    * @type {string}
    */
-  get network () {
-    throw new NotImplementedError('network')
+  get blockchain () {
+    throw new NotImplementedError('blockchain')
   }
 
   /**

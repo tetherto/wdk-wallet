@@ -185,13 +185,13 @@ export default class WalletAccountReadOnly {
   }
 
   /**
-   * The network the account interacts with.
+   * The blockchain the account interacts with.
    *
    * @abstract
    * @type {string}
    */
-  get network () {
-    throw new NotImplementedError('network')
+  get blockchain () {
+    throw new NotImplementedError('blockchain')
   }
 
   /**
