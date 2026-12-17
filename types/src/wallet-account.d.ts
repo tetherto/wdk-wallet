@@ -33,6 +33,7 @@ export interface IWalletAccount<TSignedTransaction = unknown> extends IWalletAcc
      * @param {Transaction} tx - The transaction to sign.
      * @returns {Promise<TSignedTransaction>} The signed transaction.
      * @throws {ValueError} If the transaction is not valid.
+     * @throws {UnsupportedOperationError} If the wallet account class doesn't support arbitrary transactions.
      * @throws {DisposalError} If the account has been disposed.
      */
     signTransaction(tx: Transaction): Promise<TSignedTransaction>;
@@ -50,6 +51,7 @@ export interface IWalletAccount<TSignedTransaction = unknown> extends IWalletAcc
      * @param {Transaction | TSignedTransaction} tx - The transaction.
      * @returns {Promise<TransactionResult>} The transaction's result.
      * @throws {ValueError} If the transaction is not valid.
+     * @throws {UnsupportedOperationError} If the wallet account class doesn't support arbitrary transactions.
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to perform the transaction.
      * @throws {TransactionError} If the transaction fails with an error.
@@ -63,6 +65,7 @@ export interface IWalletAccount<TSignedTransaction = unknown> extends IWalletAcc
      * @param {Transaction | TSignedTransaction} tx - The transaction.
      * @returns {Promise<Omit<TransactionResult, 'hash'>>} The transaction's quotes.
      * @throws {ValueError} If the transaction is not valid.
+     * @throws {UnsupportedOperationError} If the wallet account class doesn't support arbitrary transactions.
      * @throws {ProviderRequiredError} If the method requires a provider.
      * @throws {ProviderError} If the provider fails to estimate the costs of the transaction.
      * @throws {TransactionError} If the transaction fails with an error.
@@ -100,6 +103,7 @@ export type ProviderError = import("./errors.js").ProviderError;
 export type ProviderRequiredError = import("./errors.js").ProviderRequiredError;
 export type TransactionError = import("./errors.js").TransactionError;
 export type TransferError = import("./errors.js").TransferError;
+export type UnsupportedOperationError = import("./errors.js").UnsupportedOperationError;
 export type ValueError = import("./errors.js").ValueError;
 export type KeyPair = {
     /**
