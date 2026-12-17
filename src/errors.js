@@ -54,7 +54,16 @@ export const ProviderErrorReason = {
   /**
    * Thrown when the provider experiences an internal server error.
    */
-  INTERNAL_SERVER_ERROR: 'INTERNAL_SERVER_ERROR'
+  INTERNAL_SERVER_ERROR: 'INTERNAL_SERVER_ERROR',
+  /**
+   * Thrown when the provider rejects the request (e.g., an unexpected client error status or an error code in the
+   * response's body).
+   */
+  REQUEST_REJECTED: 'REQUEST_REJECTED',
+  /**
+   * Thrown when the provider's response is malformed, or doesn't match the expected values.
+   */
+  INVALID_RESPONSE: 'INVALID_RESPONSE'
 }
 
 /**
