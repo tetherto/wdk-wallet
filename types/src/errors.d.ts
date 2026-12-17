@@ -8,6 +8,8 @@ export namespace ProviderErrorReason {
     let FORBIDDEN: string;
     let REQUEST_TIMEOUT: string;
     let INTERNAL_SERVER_ERROR: string;
+    let REQUEST_REJECTED: string;
+    let INVALID_RESPONSE: string;
 }
 /**
  * Enum for transaction error reasons.
@@ -191,9 +193,9 @@ export class MaximumFeeExceededError extends WdkError {
      * Creates a new maximum fee exceeded error.
      *
      * @param {string} message - The error's message.
-     * @param {ErrorOptions} options - The error's options.
+     * @param {ErrorOptions} [options] - The error's options.
      */
-    constructor(message: string, options: ErrorOptions);
+    constructor(message: string, options?: ErrorOptions);
 }
 /**
  * Thrown when an operation times out.
