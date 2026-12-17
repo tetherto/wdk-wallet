@@ -440,10 +440,10 @@ export class ISdaProtocol {
  */
 export default class SdaProtocol {
   /**
-   * Creates a new SDA protocol without binding it to a wallet account.
+   * Creates a new SDA protocol.
    *
    * @overload
-   * @param {undefined} [account] - The wallet account to use to interact with the protocol.
+   * @param {IWalletAccount} account - The wallet account to use to interact with the protocol.
    */
 
   /**
@@ -454,10 +454,10 @@ export default class SdaProtocol {
    */
 
   /**
-   * Creates a new SDA protocol.
+   * Creates a new SDA protocol without binding it to a wallet account.
    *
    * @overload
-   * @param {IWalletAccount} account - The wallet account to use to interact with the protocol.
+   * @param {undefined} [account] - The wallet account to use to interact with the protocol.
    */
   constructor (account) {
     /**

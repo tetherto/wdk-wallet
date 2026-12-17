@@ -256,10 +256,10 @@ export class ISwidgeProtocol {
  */
 export default class SwidgeProtocol {
   /**
-   * Creates a new swidge protocol without binding it to a wallet account.
+   * Creates a new swidge protocol.
    *
    * @overload
-   * @param {undefined} [account] - The wallet account to use to interact with the protocol.
+   * @param {IWalletAccount} account - The wallet account to use to interact with the protocol.
    * @param {SwidgeProtocolConfig} [config] - The swidge protocol configuration.
    */
 
@@ -272,10 +272,10 @@ export default class SwidgeProtocol {
    */
 
   /**
-   * Creates a new swidge protocol.
+   * Creates a new swidge protocol without binding it to a wallet account.
    *
    * @overload
-   * @param {IWalletAccount} account - The wallet account to use to interact with the protocol.
+   * @param {undefined} [account] - The wallet account to use to interact with the protocol.
    * @param {SwidgeProtocolConfig} [config] - The swidge protocol configuration.
    */
   constructor (account, config = {}) {

@@ -238,17 +238,17 @@ export class ILendingProtocol {
  */
 export default class LendingProtocol {
   /**
-   * Creates a new read-only lending protocol.
-   *
-   * @overload
-   * @param {IWalletAccountReadOnly} account - The wallet account to use to interact with the protocol.
-   */
-
-  /**
    * Creates a new lending protocol.
    *
    * @overload
    * @param {IWalletAccount} account - The wallet account to use to interact with the protocol.
+   */
+
+  /**
+   * Creates a new read-only lending protocol.
+   *
+   * @overload
+   * @param {IWalletAccountReadOnly} account - The wallet account to use to interact with the protocol.
    */
   constructor (account) {
     /**

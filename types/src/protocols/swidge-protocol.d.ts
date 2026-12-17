@@ -77,13 +77,13 @@ export interface ISwidgeProtocol extends ISwapOperations, IBridgeOperations {
  */
 export default abstract class SwidgeProtocol implements ISwidgeProtocol {
     /**
-     * Creates a new swidge protocol without binding it to a wallet account.
+     * Creates a new swidge protocol.
      *
      * @overload
-     * @param {undefined} [account] - The wallet account to use to interact with the protocol.
+     * @param {IWalletAccount} account - The wallet account to use to interact with the protocol.
      * @param {SwidgeProtocolConfig} [config] - The swidge protocol configuration.
      */
-    constructor(account?: undefined, config?: SwidgeProtocolConfig);
+    constructor(account: IWalletAccount, config?: SwidgeProtocolConfig);
     /**
      * Creates a new read-only swidge protocol.
      *
@@ -93,13 +93,13 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol {
      */
     constructor(account: IWalletAccountReadOnly, config?: SwidgeProtocolConfig);
     /**
-     * Creates a new swidge protocol.
+     * Creates a new swidge protocol without binding it to a wallet account.
      *
      * @overload
-     * @param {IWalletAccount} account - The wallet account to use to interact with the protocol.
+     * @param {undefined} [account] - The wallet account to use to interact with the protocol.
      * @param {SwidgeProtocolConfig} [config] - The swidge protocol configuration.
      */
-    constructor(account: IWalletAccount, config?: SwidgeProtocolConfig);
+    constructor(account?: undefined, config?: SwidgeProtocolConfig);
     /**
      * The wallet account to use to interact with the protocol.
      *
