@@ -1,6 +1,12 @@
 /** @interface */
 export interface IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySimple {
     /**
+     * Returns true if the account also includes signing operations.
+     *
+     * @returns {this is IWalletAccountMultisig} True if the account also includes signing operations.
+     */
+    isFullAccount(): this is IWalletAccountMultisig;
+    /**
      * Returns the multisig wallet account info.
      *
      * @returns {Promise<MultisigInfo>} The info.
@@ -43,6 +49,7 @@ export interface IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySi
     quoteExecuteProposal(proposalId: string): Promise<Omit<TransactionResult, "hash">>;
 }
 export type TransactionResult = import("../wallet-account-read-only.js").TransactionResult;
+export type IWalletAccountMultisig = import("./wallet-account-multisig.js").IWalletAccountMultisig;
 export type NoSuchElementError = import("./errors.js").NoSuchElementError;
 export type ProviderError = import("./errors.js").ProviderError;
 export type ProviderRequiredError = import("./errors.js").ProviderRequiredError;

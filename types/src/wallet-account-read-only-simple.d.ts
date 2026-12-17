@@ -9,11 +9,29 @@
  */
 export interface IWalletAccountReadOnlySimple {
     /**
+     * The account's configuration.
+     *
+     * @type {Readonly<Record<string, unknown>>}
+     */
+    get config(): Readonly<Record<string, unknown>>;
+    /**
+     * The type of blockchain the account interacts with (e.g., 'evm', 'bitcoin', 'solana').
+     *
+     * @type {string}
+     */
+    get blockchainType(): string;
+    /**
      * The provider the account uses to interact with the network. Undefined if the account isn't connected to any provider.
      *
      * @type {unknown}
      */
     get provider(): unknown;
+    /**
+     * Returns true if the account also includes signing operations.
+     *
+     * @returns {this is IWalletAccount | IWalletAccountMultisig} True if the account also includes signing operations.
+     */
+    isFullAccount(): this is IWalletAccount | IWalletAccountMultisig;
     /**
      * Returns the account's address.
      *
@@ -83,6 +101,8 @@ export interface IWalletAccountReadOnlySimple {
      */
     waitForTransaction(hash: string, options?: WaitForTransactionOptions): Promise<TransactionReceipt>;
 }
+export type IWalletAccount = import("./wallet-account.js").IWalletAccount;
+export type IWalletAccountMultisig = import("./multisig/wallet-account-multisig.js").IWalletAccountMultisig;
 export type InvalidTokenError = import("./errors.js").InvalidTokenError;
 export type NoSuchElementError = import("./errors.js").NoSuchElementError;
 export type ProviderError = import("./errors.js").ProviderError;

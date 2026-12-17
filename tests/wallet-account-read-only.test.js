@@ -86,6 +86,14 @@ describe('WalletAccountReadOnly', () => {
     })
   })
 
+  describe('isFullAccount', () => {
+    it('should be set to false', () => {
+      const account = new DummyWalletAccountReadOnly(ADDRESS)
+
+      expect(account.isFullAccount()).toBe(false)
+    })
+  })
+
   describe('FINALITY', () => {
     test('orders finalities so stronger settlement compares higher', () => {
       expect(FINALITY.pending).toBeLessThan(FINALITY.confirmed)

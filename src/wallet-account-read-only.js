@@ -21,6 +21,8 @@ import { AssertionError, NoSuchElementError, NotImplementedError, ProviderError,
 /** @typedef {import('./wallet-account-read-only-simple.js').TransactionReceipt} TransactionReceipt */
 /** @typedef {import('./wallet-account-read-only-simple.js').WaitForTransactionOptions} WaitForTransactionOptions */
 
+/** @typedef {import('./wallet-account.js').IWalletAccount} IWalletAccount */
+
 /** @typedef {import('./errors.js').InvalidTokenError} InvalidTokenError */
 /** @typedef {import('./errors.js').ProviderRequiredError} ProviderRequiredError */
 /** @typedef {import('./errors.js').TransactionError} TransactionError */
@@ -79,12 +81,12 @@ async function sleep (amount) {
 /** @interface */
 export class IWalletAccountReadOnly extends IWalletAccountReadOnlySimple {
   /**
-   * The account's configuration.
+   * Returns true if the account also includes signing operations.
    *
-   * @type {Readonly<Record<string, unknown>>}
+   * @returns {this is IWalletAccount} True if the account also includes signing operations.
    */
-  get config () {
-    throw new NotImplementedError('config')
+  isFullAccount () {
+    throw new NotImplementedError('isFullAccount()')
   }
 
   /**
@@ -183,6 +185,16 @@ export default class WalletAccountReadOnly {
   }
 
   /**
+   * The type of blockchain the account interacts with (e.g., 'evm', 'bitcoin', 'solana').
+   *
+   * @abstract
+   * @type {string}
+   */
+  get blockchainType () {
+    throw new NotImplementedError('blockchainType')
+  }
+
+  /**
    * The provider the account uses to interact with the network. Undefined if the account isn't connected to any provider.
    *
    * @abstract
@@ -190,6 +202,15 @@ export default class WalletAccountReadOnly {
    */
   get provider () {
     throw new NotImplementedError('provider')
+  }
+
+  /**
+   * Returns true if the account also includes signing operations.
+   *
+   * @returns {this is IWalletAccount} True if the account also includes signing operations.
+   */
+  isFullAccount () {
+    return false
   }
 
   /**

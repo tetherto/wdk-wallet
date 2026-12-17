@@ -15,6 +15,10 @@
 
 import { NotImplementedError } from './errors.js'
 
+/** @typedef {import('./wallet-account.js').IWalletAccount} IWalletAccount */
+
+/** @typedef {import('./multisig/wallet-account-multisig.js').IWalletAccountMultisig} IWalletAccountMultisig */
+
 /** @typedef {import('./errors.js').InvalidTokenError} InvalidTokenError */
 /** @typedef {import('./errors.js').NoSuchElementError} NoSuchElementError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
@@ -72,12 +76,39 @@ import { NotImplementedError } from './errors.js'
  */
 export class IWalletAccountReadOnlySimple {
   /**
+   * The account's configuration.
+   *
+   * @type {Readonly<Record<string, unknown>>}
+   */
+  get config () {
+    throw new NotImplementedError('config')
+  }
+
+  /**
+   * The type of blockchain the account interacts with (e.g., 'evm', 'bitcoin', 'solana').
+   *
+   * @type {string}
+   */
+  get blockchainType () {
+    throw new NotImplementedError('blockchainType')
+  }
+
+  /**
    * The provider the account uses to interact with the network. Undefined if the account isn't connected to any provider.
    *
    * @type {unknown}
    */
   get provider () {
     throw new NotImplementedError('provider')
+  }
+
+  /**
+   * Returns true if the account also includes signing operations.
+   *
+   * @returns {this is IWalletAccount | IWalletAccountMultisig} True if the account also includes signing operations.
+   */
+  isFullAccount () {
+    throw new NotImplementedError('isFullAccount()')
   }
 
   /**

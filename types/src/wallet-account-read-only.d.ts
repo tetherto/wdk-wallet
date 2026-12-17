@@ -12,11 +12,11 @@ export namespace FINALITY {
 /** @interface */
 export interface IWalletAccountReadOnly extends IWalletAccountReadOnlySimple {
     /**
-     * The account's configuration.
+     * Returns true if the account also includes signing operations.
      *
-     * @type {Readonly<Record<string, unknown>>}
+     * @returns {this is IWalletAccount} True if the account also includes signing operations.
      */
-    get config(): Readonly<Record<string, unknown>>;
+    isFullAccount(): this is IWalletAccount;
     /**
      * Quotes the costs of a send transaction operation.
      *
@@ -72,6 +72,13 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
     /** @private */
     private __address;
     /**
+     * The account's configuration.
+     *
+     * @protected
+     * @type {Record<string, unknown>}
+     */
+    protected _config: Record<string, unknown>;
+    /**
      * The account's address.
      *
      * @protected
@@ -81,16 +88,16 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
     /**
      * The account's configuration.
      *
-     * @protected
-     * @type {Record<string, unknown>}
-     */
-    protected _config: Record<string, unknown>;
-    /**
-     * The account's configuration.
-     *
      * @type {Readonly<Record<string, unknown>>}
      */
     get config(): Readonly<Record<string, unknown>>;
+    /**
+     * The type of blockchain the account interacts with (e.g., 'evm', 'bitcoin', 'solana').
+     *
+     * @abstract
+     * @type {string}
+     */
+    abstract get blockchainType(): string;
     /**
      * The provider the account uses to interact with the network. Undefined if the account isn't connected to any provider.
      *
@@ -98,6 +105,12 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      * @type {unknown}
      */
     abstract get provider(): unknown;
+    /**
+     * Returns true if the account also includes signing operations.
+     *
+     * @returns {this is IWalletAccount} True if the account also includes signing operations.
+     */
+    isFullAccount(): this is IWalletAccount;
     /**
      * Returns the account's address.
      *
@@ -205,6 +218,7 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
 export type Finality = import("./wallet-account-read-only-simple.js").Finality;
 export type TransactionReceipt = import("./wallet-account-read-only-simple.js").TransactionReceipt;
 export type WaitForTransactionOptions = import("./wallet-account-read-only-simple.js").WaitForTransactionOptions;
+export type IWalletAccount = import("./wallet-account.js").IWalletAccount;
 export type InvalidTokenError = import("./errors.js").InvalidTokenError;
 export type ProviderRequiredError = import("./errors.js").ProviderRequiredError;
 export type TransactionError = import("./errors.js").TransactionError;
