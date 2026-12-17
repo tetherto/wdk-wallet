@@ -8,6 +8,8 @@ export namespace ProviderErrorReason {
     let FORBIDDEN: string;
     let REQUEST_TIMEOUT: string;
     let INTERNAL_SERVER_ERROR: string;
+    let REQUEST_REJECTED: string;
+    let INVALID_RESPONSE: string;
 }
 /**
  * Enum for transaction error reasons.
