@@ -92,7 +92,7 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      */
     get config(): Readonly<Record<string, unknown>>;
     /**
-     * The blockchain the account interacts with.
+     * The type of blockchain the account interacts with (e.g., 'evm', 'bitcoin', 'solana').
      *
      * @abstract
      * @type {string}
