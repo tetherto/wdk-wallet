@@ -121,18 +121,18 @@ export class ISwapProtocol extends ISwapOperations {
  */
 export default class SwapProtocol {
   /**
-   * Creates a new read-only swap protocol.
-   *
-   * @overload
-   * @param {IWalletAccountReadOnly} account - The wallet account to use to interact with the protocol.
-   * @param {SwapProtocolConfig} [config] - The swap protocol configuration.
-   */
-
-  /**
    * Creates a new swap protocol.
    *
    * @overload
    * @param {IWalletAccount} account - The wallet account to use to interact with the protocol.
+   * @param {SwapProtocolConfig} [config] - The swap protocol configuration.
+   */
+
+  /**
+   * Creates a new read-only swap protocol.
+   *
+   * @overload
+   * @param {IWalletAccountReadOnly} account - The wallet account to use to interact with the protocol.
    * @param {SwapProtocolConfig} [config] - The swap protocol configuration.
    */
   constructor (account, config = {}) {

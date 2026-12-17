@@ -180,12 +180,12 @@ export interface ISdaProtocol {
  */
 export default abstract class SdaProtocol implements ISdaProtocol {
     /**
-     * Creates a new SDA protocol without binding it to a wallet account.
+     * Creates a new SDA protocol.
      *
      * @overload
-     * @param {undefined} [account] - The wallet account to use to interact with the protocol.
+     * @param {IWalletAccount} account - The wallet account to use to interact with the protocol.
      */
-    constructor(account?: undefined);
+    constructor(account: IWalletAccount);
     /**
      * Creates a new read-only SDA protocol.
      *
@@ -194,12 +194,12 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      */
     constructor(account: IWalletAccountReadOnly);
     /**
-     * Creates a new SDA protocol.
+     * Creates a new SDA protocol without binding it to a wallet account.
      *
      * @overload
-     * @param {IWalletAccount} account - The wallet account to use to interact with the protocol.
+     * @param {undefined} [account] - The wallet account to use to interact with the protocol.
      */
-    constructor(account: IWalletAccount);
+    constructor(account?: undefined);
     /**
      * The wallet account to use to interact with the protocol. The account's address is the default delivery
      * destination for created addresses.

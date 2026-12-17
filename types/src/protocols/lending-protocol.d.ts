@@ -125,19 +125,19 @@ export interface ILendingProtocol {
  */
 export default abstract class LendingProtocol implements ILendingProtocol {
     /**
-     * Creates a new read-only lending protocol.
-     *
-     * @overload
-     * @param {IWalletAccountReadOnly} account - The wallet account to use to interact with the protocol.
-     */
-    constructor(account: IWalletAccountReadOnly);
-    /**
      * Creates a new lending protocol.
      *
      * @overload
      * @param {IWalletAccount} account - The wallet account to use to interact with the protocol.
      */
     constructor(account: IWalletAccount);
+    /**
+     * Creates a new read-only lending protocol.
+     *
+     * @overload
+     * @param {IWalletAccountReadOnly} account - The wallet account to use to interact with the protocol.
+     */
+    constructor(account: IWalletAccountReadOnly);
     /**
      * The wallet account to use to interact with the protocol.
      *

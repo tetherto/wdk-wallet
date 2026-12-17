@@ -104,18 +104,18 @@ export class IBridgeProtocol extends IBridgeOperations {
  */
 export default class BridgeProtocol {
   /**
-   * Creates a new read-only bridge protocol.
-   *
-   * @overload
-   * @param {IWalletAccountReadOnly} account - The wallet account to use to interact with the protocol.
-   * @param {BridgeProtocolConfig} [config] - The bridge protocol configuration.
-   */
-
-  /**
    * Creates a new bridge protocol.
    *
    * @overload
    * @param {IWalletAccount} account - The wallet account to use to interact with the protocol.
+   * @param {BridgeProtocolConfig} [config] - The bridge protocol configuration.
+   */
+
+  /**
+   * Creates a new read-only bridge protocol.
+   *
+   * @overload
+   * @param {IWalletAccountReadOnly} account - The wallet account to use to interact with the protocol.
    * @param {BridgeProtocolConfig} [config] - The bridge protocol configuration.
    */
   constructor (account, config = {}) {

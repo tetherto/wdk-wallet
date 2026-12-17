@@ -44,14 +44,6 @@ export interface IBridgeProtocol extends IBridgeOperations {
  */
 export default abstract class BridgeProtocol implements IBridgeProtocol {
     /**
-     * Creates a new read-only bridge protocol.
-     *
-     * @overload
-     * @param {IWalletAccountReadOnly} account - The wallet account to use to interact with the protocol.
-     * @param {BridgeProtocolConfig} [config] - The bridge protocol configuration.
-     */
-    constructor(account: IWalletAccountReadOnly, config?: BridgeProtocolConfig);
-    /**
      * Creates a new bridge protocol.
      *
      * @overload
@@ -59,6 +51,14 @@ export default abstract class BridgeProtocol implements IBridgeProtocol {
      * @param {BridgeProtocolConfig} [config] - The bridge protocol configuration.
      */
     constructor(account: IWalletAccount, config?: BridgeProtocolConfig);
+    /**
+     * Creates a new read-only bridge protocol.
+     *
+     * @overload
+     * @param {IWalletAccountReadOnly} account - The wallet account to use to interact with the protocol.
+     * @param {BridgeProtocolConfig} [config] - The bridge protocol configuration.
+     */
+    constructor(account: IWalletAccountReadOnly, config?: BridgeProtocolConfig);
     /**
      * The wallet account to use to interact with the protocol.
      *
