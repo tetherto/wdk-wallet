@@ -316,7 +316,7 @@ export class MaximumFeeExceededError extends WdkError {
    * Creates a new maximum fee exceeded error.
    *
    * @param {string} message - The error's message.
-   * @param {ErrorOptions} options - The error's options.
+   * @param {ErrorOptions} [options] - The error's options.
    */
   constructor (message, options) {
     super(message, options)
