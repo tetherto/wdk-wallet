@@ -190,10 +190,10 @@ export default class WalletAccountReadOnly {
    * @abstract
    * @type {string}
    */
-  get blockchain () {
+  get blockchainType () {
     throw new NotImplementedError('blockchain')
   }
-  
+
   /**
    * The provider the account uses to interact with the network. Undefined if the account isn't connected to any provider.
    *

@@ -97,7 +97,7 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      * @abstract
      * @type {string}
      */
-    abstract get blockchain(): string;
+    abstract get blockchainType(): string;
     /**
      * The provider the account uses to interact with the network. Undefined if the account isn't connected to any provider.
      *

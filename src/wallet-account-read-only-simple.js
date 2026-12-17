@@ -89,10 +89,10 @@ export class IWalletAccountReadOnlySimple {
    *
    * @type {string}
    */
-  get blockchain () {
+  get blockchainType () {
     throw new NotImplementedError('blockchain')
   }
-  
+
   /**
    * The provider the account uses to interact with the network. Undefined if the account isn't connected to any provider.
    *

@@ -19,7 +19,7 @@ export interface IWalletAccountReadOnlySimple {
      *
      * @type {string}
      */
-    get blockchain(): string;
+    get blockchainType(): string;
     /**
      * The provider the account uses to interact with the network. Undefined if the account isn't connected to any provider.
      *
