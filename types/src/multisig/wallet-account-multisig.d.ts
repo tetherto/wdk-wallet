@@ -36,6 +36,11 @@ export interface IWalletAccountMultisig extends IWalletAccountReadOnlyMultisig, 
      *   account's configuration.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {TransactionError} If `autoExecute` is set, and the transaction fails at the network level, either because the
+     *   blockchain rejects it or because its execution fails. See {@link TransactionErrorReason} for the list of possible
+     *   reasons.
+     * @throws {MaximumFeeExceededError} If `autoExecute` is set, and the costs of the execution exceed the transaction max.
+     *   fee option.
      * @throws {AccountNotOwnerError} If the account is not an owner of the multisig wallet.
      */
     propose(tx: Transaction, transactionOptions?: MultisigTransactionOptions): Promise<MultisigProposal & MultisigInteractionResult>;
