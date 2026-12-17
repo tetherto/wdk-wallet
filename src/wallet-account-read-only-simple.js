@@ -90,7 +90,7 @@ export class IWalletAccountReadOnlySimple {
    * @type {string}
    */
   get blockchainType () {
-    throw new NotImplementedError('blockchain')
+    throw new NotImplementedError('blockchainType')
   }
 
   /**
