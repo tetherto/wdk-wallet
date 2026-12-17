@@ -29,6 +29,7 @@ import { NotImplementedError } from './errors.js'
 /** @typedef {import('./errors.js').ProviderRequiredError} ProviderRequiredError */
 /** @typedef {import('./errors.js').TransactionError} TransactionError */
 /** @typedef {import('./errors.js').TransferError} TransferError */
+/** @typedef {import('./errors.js').UnsupportedOperationError} UnsupportedOperationError */
 /** @typedef {import('./errors.js').ValueError} ValueError */
 
 /**
@@ -83,6 +84,7 @@ export class IWalletAccount {
    * @param {Transaction} tx - The transaction to sign.
    * @returns {Promise<TSignedTransaction>} The signed transaction.
    * @throws {ValueError} If the transaction is not valid.
+   * @throws {UnsupportedOperationError} If the wallet account class doesn't support arbitrary transactions.
    * @throws {ProviderRequiredError} If signing requires a provider, and the account has none.
    * @throws {ProviderError} If the provider fails to supply the data needed to sign the transaction.
    * @throws {TransactionError} If the transaction fails with an error.
@@ -110,6 +112,7 @@ export class IWalletAccount {
    * @param {Transaction | TSignedTransaction} tx - The transaction.
    * @returns {Promise<TransactionResult>} The transaction's result.
    * @throws {ValueError} If the transaction is not valid.
+   * @throws {UnsupportedOperationError} If the wallet account class doesn't support arbitrary transactions.
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to perform the transaction.
    * @throws {TransactionError} If the transaction fails with an error.
@@ -126,6 +129,7 @@ export class IWalletAccount {
    * @param {Transaction | TSignedTransaction} tx - The transaction.
    * @returns {Promise<Omit<TransactionResult, 'hash'>>} The transaction's quotes.
    * @throws {ValueError} If the transaction is not valid.
+   * @throws {UnsupportedOperationError} If the wallet account class doesn't support arbitrary transactions.
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to estimate the costs of the transaction.
    * @throws {TransactionError} If the transaction fails with an error.
