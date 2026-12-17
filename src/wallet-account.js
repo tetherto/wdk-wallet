@@ -86,6 +86,10 @@ export class IWalletAccount {
    * @param {Transaction} tx - The transaction to sign.
    * @returns {Promise<TSignedTransaction>} The signed transaction.
    * @throws {ValueError} If the transaction is not valid.
+   * @throws {ProviderRequiredError} If signing requires a provider, and the account has none.
+   * @throws {ProviderError} If the provider fails to supply the data needed to sign the transaction.
+   * @throws {TransactionError} If the transaction fails with an error.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the transaction max. fee option.
    * @throws {DisposalError} If the account has been disposed.
    */
   async signTransaction (tx) {
