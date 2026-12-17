@@ -23,6 +23,7 @@ export interface IWalletAccountReadOnly extends IWalletAccountReadOnlySimple {
      * @param {Transaction} tx - The transaction.
      * @returns {Promise<Omit<TransactionResult, 'hash'>>} The transaction's quotes.
      * @throws {ValueError} If the transaction is not valid.
+     * @throws {UnsupportedOperationError} If the wallet account class doesn't support arbitrary transactions.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
@@ -165,6 +166,7 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      * @param {Transaction} tx - The transaction.
      * @returns {Promise<Omit<TransactionResult, 'hash'>>} The transaction's quotes.
      * @throws {ValueError} If the transaction is not valid.
+     * @throws {UnsupportedOperationError} If the wallet account class doesn't support arbitrary transactions.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails

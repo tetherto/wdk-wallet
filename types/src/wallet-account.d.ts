@@ -33,6 +33,7 @@ export interface IWalletAccount<TSignedTransaction = unknown> extends IWalletAcc
      * @param {Transaction} tx - The transaction to sign.
      * @returns {Promise<TSignedTransaction>} The signed transaction.
      * @throws {ValueError} If the transaction is not valid.
+     * @throws {UnsupportedOperationError} If the wallet account class doesn't support arbitrary transactions.
      * @throws {ProviderRequiredError} If signing requires a provider, and the account has none.
      * @throws {ProviderError} If the provider fails to supply the data needed to sign the transaction.
      * @throws {TransactionError} If the transaction fails with an error.
@@ -54,6 +55,7 @@ export interface IWalletAccount<TSignedTransaction = unknown> extends IWalletAcc
      * @param {Transaction | TSignedTransaction} tx - The transaction.
      * @returns {Promise<TransactionResult>} The transaction's result.
      * @throws {ValueError} If the transaction is not valid.
+     * @throws {UnsupportedOperationError} If the wallet account class doesn't support arbitrary transactions.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
@@ -71,6 +73,7 @@ export interface IWalletAccount<TSignedTransaction = unknown> extends IWalletAcc
      * @param {Transaction | TSignedTransaction} tx - The transaction.
      * @returns {Promise<Omit<TransactionResult, 'hash'>>} The transaction's quotes.
      * @throws {ValueError} If the transaction is not valid.
+     * @throws {UnsupportedOperationError} If the wallet account class doesn't support arbitrary transactions.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
@@ -119,6 +122,7 @@ export type TransactionError = import("./errors.js").TransactionError;
 export type TransactionErrorReason = import("./errors.js").TransactionErrorReason;
 export type TransferError = import("./errors.js").TransferError;
 export type TransferErrorReason = import("./errors.js").TransferErrorReason;
+export type UnsupportedOperationError = import("./errors.js").UnsupportedOperationError;
 export type ValueError = import("./errors.js").ValueError;
 export type KeyPair = {
     /**
