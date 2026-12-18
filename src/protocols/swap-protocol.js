@@ -28,6 +28,7 @@ import { NotImplementedError } from './errors.js'
 /** @typedef {import('./errors.js').ProviderRequiredError} ProviderRequiredError */
 /** @typedef {import('./errors.js').SwapError} SwapError */
 /** @typedef {import('./errors.js').ValueError} ValueError */
+/** @typedef {import('./errors.js').UnsupportedOperationError} UnsupportedOperationError */
 
 /**
  * @typedef {Object} SwapProtocolConfig
@@ -81,6 +82,7 @@ export class ISwapOperations {
    * @throws {ProviderError} If the provider fails to perform the swap.
    * @throws {SwapError} If the swap fails with an error.
    * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the swap max. fee option.
+   * @throws {UnsupportedOperationError} If the protocol doesn't support swap operations.
    */
   async swap (options) {
     throw new NotImplementedError('swap(options)')
@@ -97,6 +99,7 @@ export class ISwapOperations {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to estimate the costs of the swap.
    * @throws {SwapError} If the swap fails with an error.
+   * @throws {UnsupportedOperationError} If the protocol doesn't support swap operations.
    */
   async quoteSwap (options) {
     throw new NotImplementedError('quoteSwap(options)')
