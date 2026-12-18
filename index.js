@@ -42,4 +42,4 @@ export { ISigner } from './src/signer.js'
 export { IDisposable } from './src/disposable.js'
 export { assertAmount } from './src/assertions.js'
 
-export { AssertionError, DisposalError, InvalidTokenError, InvalidSignerError, MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, TimeoutError, TransactionError, TransactionErrorReason, TransferError, TransferErrorReason, UnsupportedOperationError, ValueError, WdkError } from './src/errors.js'
+export { AssertionError, DisposalError, InvalidTokenError, InvalidSignerError, MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, TimeoutError, TransactionError, TransactionErrorReason, TransferError, TransferErrorReason, UnsupportedOperationError, UserRejectedError, ValueError, WdkError } from './src/errors.js'
