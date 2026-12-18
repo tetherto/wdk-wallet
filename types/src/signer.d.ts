@@ -45,6 +45,7 @@ export class ISigner extends IDisposable {
      *
      * @param {string} message - The message to sign.
      * @returns {Promise<string>} The message's signature.
+     * @throws {UserRejectedError} If the person behind the signer declines to sign.
      * @throws {DisposalError} If the signer has been disposed.
      */
     sign(message: string): Promise<string>;
