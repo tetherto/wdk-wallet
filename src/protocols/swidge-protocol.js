@@ -322,18 +322,18 @@ export default class SwidgeProtocol {
   async swap (options) {
     try {
       const result = await this.swidge({
-        fromToken: options.tokenIn,
-        toToken: options.tokenOut,
-        recipient: options.to,
-        fromTokenAmount: options.tokenInAmount,
-        toTokenAmount: options.tokenOutAmount,
+        fromToken: options.fromToken,
+        toToken: options.toToken,
+        recipient: options.recipient,
+        fromTokenAmount: options.fromTokenAmount,
+        toTokenAmount: options.toTokenAmount,
         minAmountOut: options.minAmountOut
       })
 
       const fee = result.fees.filter(f => f.type === 'network')
         .reduce((acc, { amount }) => acc + amount, 0n)
 
-      return { hash: result.hash ?? result.id, fee, tokenInAmount: result.fromTokenAmount, tokenOutAmount: result.toTokenAmount }
+      return { hash: result.hash ?? result.id, fee, fromTokenAmount: result.fromTokenAmount, toTokenAmount: result.toTokenAmount }
     } catch (error) {
       if (error instanceof SwidgeError) {
         throw new SwapError(error.message, { reason: error.reason, cause: error })
@@ -358,18 +358,18 @@ export default class SwidgeProtocol {
   async quoteSwap (options) {
     try {
       const result = await this.quoteSwidge({
-        fromToken: options.tokenIn,
-        toToken: options.tokenOut,
-        recipient: options.to,
-        fromTokenAmount: options.tokenInAmount,
-        toTokenAmount: options.tokenOutAmount,
+        fromToken: options.fromToken,
+        toToken: options.toToken,
+        recipient: options.recipient,
+        fromTokenAmount: options.fromTokenAmount,
+        toTokenAmount: options.toTokenAmount,
         minAmountOut: options.minAmountOut
       })
 
       const fee = result.fees.filter(f => f.type === 'network')
         .reduce((acc, { amount }) => acc + amount, 0n)
 
-      return { fee, tokenInAmount: result.fromTokenAmount, tokenOutAmount: result.toTokenAmount }
+      return { fee, fromTokenAmount: result.fromTokenAmount, toTokenAmount: result.toTokenAmount }
     } catch (error) {
       if (error instanceof SwidgeError) {
         throw new SwapError(error.message, { reason: error.reason, cause: error })
@@ -396,11 +396,11 @@ export default class SwidgeProtocol {
   async bridge (options) {
     try {
       const { id, hash, fees } = await this.swidge({
-        fromToken: options.token,
-        toToken: options.token,
-        toChain: options.targetChain,
+        fromToken: options.fromToken,
+        toToken: options.fromToken,
+        toChain: options.toChain,
         recipient: options.recipient,
-        fromTokenAmount: options.amount
+        fromTokenAmount: options.fromTokenAmount
       })
 
       const fee = fees.filter(f => f.type === 'network')
@@ -434,11 +434,11 @@ export default class SwidgeProtocol {
   async quoteBridge (options) {
     try {
       const { fees } = await this.quoteSwidge({
-        fromToken: options.token,
-        toToken: options.token,
-        toChain: options.targetChain,
+        fromToken: options.fromToken,
+        toToken: options.fromToken,
+        toChain: options.toChain,
         recipient: options.recipient,
-        fromTokenAmount: options.amount
+        fromTokenAmount: options.fromTokenAmount
       })
 
       const fee = fees.filter(f => f.type === 'network')

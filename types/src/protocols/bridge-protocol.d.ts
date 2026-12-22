@@ -130,7 +130,7 @@ export type BridgeOptions = {
     /**
      * - The identifier of the destination blockchain (e.g., "arbitrum").
      */
-    targetChain: string;
+    toChain: string;
     /**
      * - The address of the recipient.
      */
@@ -138,11 +138,11 @@ export type BridgeOptions = {
     /**
      * - The address of the token to bridge.
      */
-    token: string;
+    fromToken: string;
     /**
-     * - The amount of tokenss to bridge to the destination chain (in base unit).
+     * - The amount of tokens to bridge to the destination chain (in base unit).
      */
-    amount: number | bigint;
+    fromTokenAmount: number | bigint;
 };
 export type BridgeResult = {
     /**

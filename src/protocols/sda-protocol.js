@@ -62,10 +62,10 @@ import { NotImplementedError, UnsupportedOperationError } from './errors.js'
  * Optional filters for narrowing route discovery.
  *
  * @typedef {Object} SdaRoutesOptions
- * @property {Blockchain} [sourceChain] - Restrict to routes that accept deposits from this chain.
- * @property {string} [sourceToken] - Restrict to routes that accept this input token.
- * @property {Blockchain} [destinationChain] - Restrict to routes that deliver to this chain.
- * @property {string} [outputAsset] - Restrict to routes that deliver this asset.
+ * @property {Blockchain} [fromChain] - Restrict to routes that accept deposits from this chain.
+ * @property {string} [fromToken] - Restrict to routes that accept this input token.
+ * @property {Blockchain} [toChain] - Restrict to routes that deliver to this chain.
+ * @property {string} [toToken] - Restrict to routes that deliver this asset.
  */
 
 /**
@@ -73,11 +73,11 @@ import { NotImplementedError, UnsupportedOperationError } from './errors.js'
  * and the asset delivered there.
  *
  * @typedef {Object} SdaRoute
- * @property {Blockchain[]} sourceChains - The source chains this route accepts deposits from. A list because some
+ * @property {Blockchain[]} fromChains - The source chains this route accepts deposits from. A list because some
  *   protocols issue one address valid across a VM family.
- * @property {SdaToken[]} inputTokens - The deposit tokens accepted on the source side.
- * @property {Blockchain} destinationChain - The chain the converted asset is delivered to.
- * @property {SdaToken} [outputAsset] - The asset delivered to the destination (e.g., USDT). If unset, the route
+ * @property {SdaToken[]} fromTokens - The deposit tokens accepted on the source side.
+ * @property {Blockchain} toChain - The chain the converted asset is delivered to.
+ * @property {SdaToken} [toToken] - The asset delivered to the destination (e.g., USDT). If unset, the route
  *   delivers each input token as its own equivalent on the destination chain.
  * @property {SdaDepositAddressLimits} [limits] - Deposit limits for this route.
  * @property {boolean} [reusable] - Whether addresses issued for this route can receive more than one deposit.
@@ -88,12 +88,12 @@ import { NotImplementedError, UnsupportedOperationError } from './errors.js'
  * Options for fetching a deposit quote — a non-binding estimate of what a given deposit would deliver.
  *
  * @typedef {Object} SdaDepositOptions
- * @property {Blockchain} sourceChain - The chain the deposit originates from.
- * @property {string} inputToken - The protocol identifier of the token being deposited.
- * @property {Blockchain} destinationChain - The chain the converted asset is delivered to.
- * @property {string} [outputAsset] - The protocol identifier of the asset to deliver. Omit for protocols that deliver
+ * @property {Blockchain} fromChain - The chain the deposit originates from.
+ * @property {string} fromToken - The protocol identifier of the token being deposited.
+ * @property {Blockchain} toChain - The chain the converted asset is delivered to.
+ * @property {string} [toToken] - The protocol identifier of the asset to deliver. Omit for protocols that deliver
  *   each input token as its own equivalent.
- * @property {number | bigint} inputAmount - The amount to deposit, in the input token's base unit.
+ * @property {number | bigint} fromTokenAmount - The amount to deposit, in the input token's base unit.
  */
 
 /**
@@ -118,12 +118,12 @@ import { NotImplementedError, UnsupportedOperationError } from './errors.js'
  * A non-binding estimate of the asset delivered for a given deposit.
  *
  * @typedef {Object} SdaDepositQuote
- * @property {Blockchain} inputChain - The chain the deposit originates from.
- * @property {string} inputToken - The protocol identifier of the deposited token.
- * @property {bigint} inputAmount - The amount deposited, in the input token's base unit.
- * @property {Blockchain} destinationChain - The chain the converted asset is delivered to.
- * @property {string} outputAsset - The protocol identifier of the delivered asset.
- * @property {bigint} outputAmount - The estimated amount delivered, in the destination asset's base unit.
+ * @property {Blockchain} fromChain - The chain the deposit originates from.
+ * @property {string} fromToken - The protocol identifier of the deposited token.
+ * @property {bigint} fromTokenAmount - The amount deposited, in the input token's base unit.
+ * @property {Blockchain} toChain - The chain the converted asset is delivered to.
+ * @property {string} toToken - The protocol identifier of the delivered asset.
+ * @property {bigint} toTokenAmount - The estimated amount delivered, in the destination asset's base unit.
  * @property {SdaFee[]} fees - Itemised fee breakdown.
  * @property {string} [rate] - The effective conversion rate as a string, to avoid precision loss.
  * @property {number} [expiry] - Unix timestamp (seconds) at which the quote expires.
@@ -134,12 +134,12 @@ import { NotImplementedError, UnsupportedOperationError } from './errors.js'
  * Options for creating a deposit address.
  *
  * @typedef {Object} SdaCreateDepositAddressOptions
- * @property {Blockchain[]} sourceChains - One or more source chains the address should accept deposits from. Protocols
+ * @property {Blockchain[]} fromChains - One or more source chains the address should accept deposits from. Protocols
  *   that issue one address per VM family use the full list; single-chain protocols use a one-element list.
- * @property {Blockchain} destinationChain - The chain the converted asset is delivered to.
- * @property {string} [outputAsset] - The protocol identifier of the asset to deliver (e.g., USDT). Omit for protocols
+ * @property {Blockchain} toChain - The chain the converted asset is delivered to.
+ * @property {string} [toToken] - The protocol identifier of the asset to deliver (e.g., USDT). Omit for protocols
  *   that deliver each input token as its own equivalent.
- * @property {string} [destinationAddress] - The address that receives the delivered asset. Defaults to the bound
+ * @property {string} [recipient] - The address that receives the delivered asset. Defaults to the bound
  *   account's address.
  */
 
@@ -150,12 +150,12 @@ import { NotImplementedError, UnsupportedOperationError } from './errors.js'
  * @typedef {Object} SdaDepositAddress
  * @property {string} address - The deposit address the user sends funds to.
  * @property {string} id - The protocol identifier for this SDA, used for status, recovery and disabling.
- * @property {Blockchain[]} sourceChains - The chains this address accepts deposits from.
- * @property {SdaToken[]} supportedInputTokens - The tokens this address accepts.
- * @property {Blockchain} destinationChain - The chain the converted asset is delivered to.
- * @property {SdaToken} [outputAsset] - The asset delivered to the destination. If unset, the address delivers each
+ * @property {Blockchain[]} fromChains - The chains this address accepts deposits from.
+ * @property {SdaToken[]} fromTokens - The tokens this address accepts.
+ * @property {Blockchain} toChain - The chain the converted asset is delivered to.
+ * @property {SdaToken} [toToken] - The asset delivered to the destination. If unset, the address delivers each
  *   input token as its own equivalent on the destination chain.
- * @property {string} destinationAddress - The resolved address that receives the delivered asset.
+ * @property {string} recipient - The resolved address that receives the delivered asset.
  * @property {SdaDepositAddressLimits} [limits] - Deposit limits for this address.
  * @property {boolean} reusable - Whether the address can receive more than one deposit.
  * @property {number} [expiry] - Unix timestamp (seconds) at which the address's activation expires, when the protocol's
@@ -181,7 +181,7 @@ import { NotImplementedError, UnsupportedOperationError } from './errors.js'
  * Optional pagination/filtering for transfer history.
  *
  * @typedef {Object} SdaTransfersOptions
- * @property {Blockchain} [sourceChain] - The source chain of the deposit address, required by protocols that key
+ * @property {Blockchain} [fromChain] - The source chain of the deposit address, required by protocols that key
  *   addresses by (address, chain).
  * @property {number} [limit] - The maximum number of transfers to return.
  * @property {number} [skip] - The number of transfers to skip, for offset-based pagination.
@@ -200,7 +200,7 @@ import { NotImplementedError, UnsupportedOperationError } from './errors.js'
  *
  * @typedef {Object} SdaRecoverByAddress
  * @property {string} address - The deposit address to reindex.
- * @property {Blockchain} [sourceChain] - The chain of the deposit address, required by protocols that key addresses by
+ * @property {Blockchain} [fromChain] - The chain of the deposit address, required by protocols that key addresses by
  *   (address, chain).
  */
 
@@ -244,8 +244,8 @@ export class ISdaProtocol {
 
   /**
    * Lists the conversion routes the protocol supports: source chains, accepted input tokens, output assets and
-   * per-route deposit limits. A protocol that discovers routes by blockchain pairs might require the `sourceChain`
-   * and `destinationChain` options to be set.
+   * per-route deposit limits. A protocol that discovers routes by blockchain pairs might require the `fromChain`
+   * and `toChain` options to be set.
    *
    * @param {SdaRoutesOptions} [options] - Optional filters for route discovery.
    * @returns {Promise<SdaRoute[]>} The supported routes.
@@ -278,7 +278,7 @@ export class ISdaProtocol {
    * Creates deposit addresses for the given route and destination, ready to receive per the protocol's activation
    * lifecycle — a protocol that activates addresses also activates the created address so it is monitored. Returns
    * one entry per distinct address: a protocol that issues a single address across a chain family returns one entry
-   * covering all of `sourceChains`, while a protocol that issues one address per source chain returns one entry each.
+   * covering all of `fromChains`, while a protocol that issues one address per source chain returns one entry each.
    *
    * @param {SdaCreateDepositAddressOptions} options - The address creation options.
    * @returns {Promise<SdaDepositAddress[]>} The created deposit addresses, one per distinct address.
@@ -352,7 +352,7 @@ export class ISdaProtocol {
    * Lists the deposits observed at a deposit address.
    *
    * @param {string} address - The deposit address to list transfers for.
-   * @param {SdaTransfersOptions} [options] - Optional pagination/filtering, plus `sourceChain` for protocols that key
+   * @param {SdaTransfersOptions} [options] - Optional pagination/filtering, plus `fromChain` for protocols that key
    *   addresses by (address, chain).
    * @returns {Promise<SdaTransfer[]>} The transfers for the address.
    * @throws {UnsupportedOperationError} If the protocol does not support this operation.
@@ -367,7 +367,7 @@ export class ISdaProtocol {
    * Lists transfers aggregated by recipient — every deposit routed to the given recipient across all of that
    * recipient's deposit addresses and source chains.
    *
-   * @param {Blockchain} destinationChain - The destination chain the transfers are delivered to.
+   * @param {Blockchain} toChain - The destination chain the transfers are delivered to.
    * @param {string} recipient - The recipient (destination) address to aggregate transfers for.
    * @param {SdaTransfersOptions} [options] - Optional pagination/filtering.
    * @returns {Promise<SdaTransfer[]>} The transfers routed to the recipient.
@@ -375,8 +375,8 @@ export class ISdaProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to fetch transfers.
    */
-  async getTransfersByRecipient (destinationChain, recipient, options) {
-    throw new NotImplementedError('getTransfersByRecipient(destinationChain, recipient, options)')
+  async getTransfersByRecipient (toChain, recipient, options) {
+    throw new NotImplementedError('getTransfersByRecipient(toChain, recipient, options)')
   }
 
   /**
@@ -481,8 +481,8 @@ export default class SdaProtocol {
 
   /**
    * Lists the conversion routes the protocol supports: source chains, accepted input tokens, output assets and
-   * per-route deposit limits. A protocol that discovers routes by blockchain pairs might require the `sourceChain`
-   * and `destinationChain` options to be set.
+   * per-route deposit limits. A protocol that discovers routes by blockchain pairs might require the `fromChain`
+   * and `toChain` options to be set.
    *
    * @abstract
    * @param {SdaRoutesOptions} [options] - Optional filters for route discovery.
@@ -516,7 +516,7 @@ export default class SdaProtocol {
    * Creates deposit addresses for the given route and destination, ready to receive per the protocol's activation
    * lifecycle — a protocol that activates addresses also activates the created address so it is monitored. Returns
    * one entry per distinct address: a protocol that issues a single address across a chain family returns one entry
-   * covering all of `sourceChains`, while a protocol that issues one address per source chain returns one entry each.
+   * covering all of `fromChains`, while a protocol that issues one address per source chain returns one entry each.
    *
    * @abstract
    * @param {SdaCreateDepositAddressOptions} options - The address creation options.
@@ -591,7 +591,7 @@ export default class SdaProtocol {
    * Lists the deposits observed at a deposit address.
    *
    * @param {string} address - The deposit address to list transfers for.
-   * @param {SdaTransfersOptions} [options] - Optional pagination/filtering, plus `sourceChain` for protocols that key
+   * @param {SdaTransfersOptions} [options] - Optional pagination/filtering, plus `fromChain` for protocols that key
    *   addresses by (address, chain).
    * @returns {Promise<SdaTransfer[]>} The transfers for the address.
    * @throws {UnsupportedOperationError} If the protocol does not support this operation.
@@ -606,7 +606,7 @@ export default class SdaProtocol {
    * Lists transfers aggregated by recipient — every deposit routed to the given recipient across all of that
    * recipient's deposit addresses and source chains.
    *
-   * @param {Blockchain} destinationChain - The destination chain the transfers are delivered to.
+   * @param {Blockchain} toChain - The destination chain the transfers are delivered to.
    * @param {string} recipient - The recipient (destination) address to aggregate transfers for.
    * @param {SdaTransfersOptions} [options] - Optional pagination/filtering.
    * @returns {Promise<SdaTransfer[]>} The transfers routed to the recipient.
@@ -614,8 +614,8 @@ export default class SdaProtocol {
    * @throws {ProviderRequiredError} If the method requires a provider.
    * @throws {ProviderError} If the provider fails to fetch transfers.
    */
-  async getTransfersByRecipient (destinationChain, recipient, options) {
-    throw new UnsupportedOperationError('getTransfersByRecipient(destinationChain, recipient, options)')
+  async getTransfersByRecipient (toChain, recipient, options) {
+    throw new UnsupportedOperationError('getTransfersByRecipient(toChain, recipient, options)')
   }
 
   /**
