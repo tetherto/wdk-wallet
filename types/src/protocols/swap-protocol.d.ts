@@ -131,15 +131,15 @@ export type SwapCommonOptions = {
     /**
      * - The address of the token to sell.
      */
-    tokenIn: string;
+    fromToken: string;
     /**
      * - The address of the token to buy.
      */
-    tokenOut: string;
+    toToken: string;
     /**
      * - The address that will receive the output tokens. If not set, the account itself will receive the funds.
      */
-    to?: string;
+    recipient?: string;
     /**
      * - The minimum acceptable amount of destination tokens to receive (in base unit).
      */
@@ -149,21 +149,21 @@ export type SwapBuyOptions = {
     /**
      * - The amount of input tokens to sell (in base unit).
      */
-    tokenInAmount?: never;
+    fromTokenAmount?: never;
     /**
      * - The amount of output tokens to buy (in base unit).
      */
-    tokenOutAmount: number | bigint;
+    toTokenAmount: number | bigint;
 };
 export type SwapSellOptions = {
     /**
      * - The amount of input tokens to sell (in base unit).
      */
-    tokenInAmount: number | bigint;
+    fromTokenAmount: number | bigint;
     /**
      * - The amount of output tokens to buy (in base unit).
      */
-    tokenOutAmount?: never;
+    toTokenAmount?: never;
 };
 export type SwapResult = {
     /**
@@ -177,9 +177,9 @@ export type SwapResult = {
     /**
      * - The amount of input tokens sold.
      */
-    tokenInAmount: bigint;
+    fromTokenAmount: bigint;
     /**
      * - The amount of output tokens bought.
      */
-    tokenOutAmount: bigint;
+    toTokenAmount: bigint;
 };

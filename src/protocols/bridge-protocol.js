@@ -36,10 +36,10 @@ import { NotImplementedError } from './errors.js'
 
 /**
  * @typedef {Object} BridgeOptions
- * @property {string} targetChain - The identifier of the destination blockchain (e.g., "arbitrum").
+ * @property {string} toChain - The identifier of the destination blockchain (e.g., "arbitrum").
  * @property {string} recipient - The address of the recipient.
- * @property {string} token - The address of the token to bridge.
- * @property {number | bigint} amount - The amount of tokenss to bridge to the destination chain (in base unit).
+ * @property {string} fromToken - The address of the token to bridge.
+ * @property {number | bigint} fromTokenAmount - The amount of tokens to bridge to the destination chain (in base unit).
  */
 
 /**

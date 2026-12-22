@@ -40,30 +40,30 @@ import { NotImplementedError } from './errors.js'
 
 /**
  * @typedef {Object} SwapCommonOptions
- * @property {string} tokenIn - The address of the token to sell.
- * @property {string} tokenOut - The address of the token to buy.
- * @property {string} [to] - The address that will receive the output tokens. If not set, the account itself will receive the funds.
+ * @property {string} fromToken - The address of the token to sell.
+ * @property {string} toToken - The address of the token to buy.
+ * @property {string} [recipient] - The address that will receive the output tokens. If not set, the account itself will receive the funds.
  * @property {number | bigint} [minAmountOut] - The minimum acceptable amount of destination tokens to receive (in base unit).
  */
 
 /**
  * @typedef {Object} SwapBuyOptions
- * @property {never} [tokenInAmount] - The amount of input tokens to sell (in base unit).
- * @property {number | bigint} tokenOutAmount - The amount of output tokens to buy (in base unit).
+ * @property {never} [fromTokenAmount] - The amount of input tokens to sell (in base unit).
+ * @property {number | bigint} toTokenAmount - The amount of output tokens to buy (in base unit).
  */
 
 /**
  * @typedef {Object} SwapSellOptions
- * @property {number | bigint} tokenInAmount - The amount of input tokens to sell (in base unit).
- * @property {never} [tokenOutAmount] - The amount of output tokens to buy (in base unit).
+ * @property {number | bigint} fromTokenAmount - The amount of input tokens to sell (in base unit).
+ * @property {never} [toTokenAmount] - The amount of output tokens to buy (in base unit).
  */
 
 /**
  * @typedef {Object} SwapResult
  * @property {string} hash - The hash of the swap operation.
  * @property {bigint} fee - The gas cost.
- * @property {bigint} tokenInAmount - The amount of input tokens sold.
- * @property {bigint} tokenOutAmount - The amount of output tokens bought.
+ * @property {bigint} fromTokenAmount - The amount of input tokens sold.
+ * @property {bigint} toTokenAmount - The amount of output tokens bought.
  */
 
 /** @interface */

@@ -35,7 +35,7 @@ const DUMMY_OTHER_FEES = [
   { type: 'other', amount: 50n, token: TOKEN_IN }
 ]
 
-const SWAP_OPTIONS = { tokenIn: TOKEN_IN, tokenOut: TOKEN_OUT, to: RECIPIENT, tokenInAmount: 1_000_000n }
+const SWAP_OPTIONS = { fromToken: TOKEN_IN, toToken: TOKEN_OUT, recipient: RECIPIENT, fromTokenAmount: 1_000_000n }
 
 const EXPECTED_SWAP_SWIDGE_OPTIONS = {
   fromToken: TOKEN_IN,
@@ -46,7 +46,7 @@ const EXPECTED_SWAP_SWIDGE_OPTIONS = {
   minAmountOut: undefined
 }
 
-const EXACT_OUT_SWAP_OPTIONS = { tokenIn: TOKEN_IN, tokenOut: TOKEN_OUT, to: RECIPIENT, tokenOutAmount: 990_000n, minAmountOut: 985_000n }
+const EXACT_OUT_SWAP_OPTIONS = { fromToken: TOKEN_IN, toToken: TOKEN_OUT, recipient: RECIPIENT, toTokenAmount: 990_000n, minAmountOut: 985_000n }
 
 const EXPECTED_EXACT_OUT_SWAP_SWIDGE_OPTIONS = {
   fromToken: TOKEN_IN,
@@ -57,7 +57,7 @@ const EXPECTED_EXACT_OUT_SWAP_SWIDGE_OPTIONS = {
   minAmountOut: 985_000n
 }
 
-const BRIDGE_OPTIONS = { targetChain: 'arbitrum', recipient: RECIPIENT, token: TOKEN_IN, amount: 1_000_000n }
+const BRIDGE_OPTIONS = { toChain: 'arbitrum', recipient: RECIPIENT, fromToken: TOKEN_IN, fromTokenAmount: 1_000_000n }
 
 const EXPECTED_BRIDGE_SWIDGE_OPTIONS = {
   fromToken: TOKEN_IN,
@@ -85,7 +85,7 @@ describe('SwidgeProtocol', () => {
       const result = await protocol.swap(SWAP_OPTIONS)
 
       expect(swidgeMock).toHaveBeenCalledWith(EXPECTED_SWAP_SWIDGE_OPTIONS)
-      expect(result).toEqual({ hash: DUMMY_SWIDGE_HASH, fee: 1_500n, tokenInAmount: 1_000_000n, tokenOutAmount: 990_000n })
+      expect(result).toEqual({ hash: DUMMY_SWIDGE_HASH, fee: 1_500n, fromTokenAmount: 1_000_000n, toTokenAmount: 990_000n })
     })
 
     test('should return the swidge id as hash if the swidge has no hash', async () => {
@@ -94,7 +94,7 @@ describe('SwidgeProtocol', () => {
       const result = await protocol.swap(SWAP_OPTIONS)
 
       expect(swidgeMock).toHaveBeenCalledWith(EXPECTED_SWAP_SWIDGE_OPTIONS)
-      expect(result).toEqual({ hash: DUMMY_SWIDGE_ID, fee: 1_500n, tokenInAmount: 1_000_000n, tokenOutAmount: 990_000n })
+      expect(result).toEqual({ hash: DUMMY_SWIDGE_ID, fee: 1_500n, fromTokenAmount: 1_000_000n, toTokenAmount: 990_000n })
     })
 
     test('should return a zero fee if the swidge has no network fees', async () => {
@@ -103,7 +103,7 @@ describe('SwidgeProtocol', () => {
       const result = await protocol.swap(SWAP_OPTIONS)
 
       expect(swidgeMock).toHaveBeenCalledWith(EXPECTED_SWAP_SWIDGE_OPTIONS)
-      expect(result).toEqual({ hash: DUMMY_SWIDGE_HASH, fee: 0n, tokenInAmount: 1_000_000n, tokenOutAmount: 990_000n })
+      expect(result).toEqual({ hash: DUMMY_SWIDGE_HASH, fee: 0n, fromTokenAmount: 1_000_000n, toTokenAmount: 990_000n })
     })
 
     test('should forward the exact-out amount and the min. amount out', async () => {
@@ -112,7 +112,7 @@ describe('SwidgeProtocol', () => {
       const result = await protocol.swap(EXACT_OUT_SWAP_OPTIONS)
 
       expect(swidgeMock).toHaveBeenCalledWith(EXPECTED_EXACT_OUT_SWAP_SWIDGE_OPTIONS)
-      expect(result).toEqual({ hash: DUMMY_SWIDGE_HASH, fee: 1_500n, tokenInAmount: 1_010_000n, tokenOutAmount: 990_000n })
+      expect(result).toEqual({ hash: DUMMY_SWIDGE_HASH, fee: 1_500n, fromTokenAmount: 1_010_000n, toTokenAmount: 990_000n })
     })
   })
 
@@ -128,7 +128,7 @@ describe('SwidgeProtocol', () => {
       const result = await protocol.quoteSwap(SWAP_OPTIONS)
 
       expect(quoteSwidgeMock).toHaveBeenCalledWith(EXPECTED_SWAP_SWIDGE_OPTIONS)
-      expect(result).toEqual({ fee: 1_500n, tokenInAmount: 1_000_000n, tokenOutAmount: 990_000n })
+      expect(result).toEqual({ fee: 1_500n, fromTokenAmount: 1_000_000n, toTokenAmount: 990_000n })
     })
 
     test('should forward the exact-out amount and the min. amount out', async () => {
@@ -137,7 +137,7 @@ describe('SwidgeProtocol', () => {
       const result = await protocol.quoteSwap(EXACT_OUT_SWAP_OPTIONS)
 
       expect(quoteSwidgeMock).toHaveBeenCalledWith(EXPECTED_EXACT_OUT_SWAP_SWIDGE_OPTIONS)
-      expect(result).toEqual({ fee: 1_500n, tokenInAmount: 1_010_000n, tokenOutAmount: 990_000n })
+      expect(result).toEqual({ fee: 1_500n, fromTokenAmount: 1_010_000n, toTokenAmount: 990_000n })
     })
   })
 
