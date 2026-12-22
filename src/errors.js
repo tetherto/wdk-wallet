@@ -16,7 +16,6 @@
 /**
  * @typedef {Object} ProviderErrorOptions
  * @property {ProviderErrorReason} reason - The error's reason.
- * @property {string} [hash] - The transaction's hash, if the error occurred after the transaction may have been broadcast.
  */
 
 /**
@@ -28,6 +27,7 @@
 /**
  * @typedef {Object} TransferErrorOptions
  * @property {TransferErrorReason} reason - The error's reason.
+ * @property {string} [hash] - The transaction's hash, if the error occurred after the transaction may have been broadcast.
  */
 
 /**
@@ -259,14 +259,6 @@ export class ProviderError extends WdkError {
      * @type {string}
      */
     this.reason = options.reason
-
-    /**
-     * The transaction's hash, if the error occurred after the transaction may have been broadcast.
-     * When set, the transaction may still be executed: check it before sending it again.
-     *
-     * @type {string | undefined}
-     */
-    this.hash = options.hash
   }
 }
 
@@ -323,6 +315,14 @@ export class TransferError extends WdkError {
      * @type {string}
      */
     this.reason = options.reason
+
+    /**
+     * The transaction's hash, if the error occurred after the transaction may have been broadcast.
+     * When set, the transaction may still be executed: check it before sending it again.
+     *
+     * @type {string | undefined}
+     */
+    this.hash = options.hash
   }
 }
 
