@@ -13,9 +13,9 @@
 // limitations under the License.
 'use strict'
 
-import { MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderRequiredError, TransactionError, TransactionErrorReason, ValueError, WdkError } from '../errors.js'
+import { ConfigurationError, MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, TransactionError, TransactionErrorReason, ValueError, WdkError } from '../errors.js'
 
-export { MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderRequiredError, TransactionError, TransactionErrorReason, ValueError, WdkError }
+export { ConfigurationError, MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, TransactionError, TransactionErrorReason, ValueError, WdkError }
 
 /**
  * @typedef {import('../errors.js').TransactionErrorOptions} TransactionErrorOptions

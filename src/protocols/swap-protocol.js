@@ -20,13 +20,15 @@ import { NotImplementedError } from './errors.js'
 /** @typedef {import('../wallet-account.js').IWalletAccount} IWalletAccount */
 
 /** @typedef {import('./errors.js').AccountRequiredError} AccountRequiredError */
+/** @typedef {import('./errors.js').ConfigurationError} ConfigurationError */
 /** @typedef {import('./errors.js').DisposalError} DisposalError */
 /** @typedef {import('./errors.js').InvalidTokenError} InvalidTokenError */
 /** @typedef {import('./errors.js').MaximumFeeExceededError} MaximumFeeExceededError */
 /** @typedef {import('./errors.js').ReadOnlyAccountRequiredError} ReadOnlyAccountRequiredError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
-/** @typedef {import('./errors.js').ProviderRequiredError} ProviderRequiredError */
+/** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
 /** @typedef {import('./errors.js').SwapError} SwapError */
+/** @typedef {import('./errors.js').SwapErrorReason} SwapErrorReason */
 /** @typedef {import('./errors.js').ValueError} ValueError */
 
 /**
@@ -76,10 +78,14 @@ export class ISwapOperations {
    * @throws {AccountRequiredError} If the protocol requires a full account to perform a swap.
    * @throws {DisposalError} If the account has been disposed.
    * @throws {ValueError} If the swap options are not valid.
-   * @throws {InvalidTokenError} If the input or output tokens are not valid ERC 20 token's addresses.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to perform the swap.
-   * @throws {SwapError} If the swap fails with an error.
+   * @throws {InvalidTokenError} If the input or output tokens don't match an existing token on the network.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it, before the swap reaches the network. See {@link ProviderErrorReason} for the list of possible
+   *   reasons.
+   * @throws {SwapError} If the swap fails at the network or protocol level, either because the blockchain or the
+   *   protocol rejects it or because its execution fails. See {@link SwapErrorReason} for the list of possible reasons.
    * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the swap max. fee option.
    */
   async swap (options) {
@@ -93,10 +99,14 @@ export class ISwapOperations {
    * @returns {Promise<Omit<SwapResult, 'hash'>>} The swap's quotes.
    * @throws {ReadOnlyAccountRequiredError} If the protocol requires a read-only or full account to quote the costs of a swap.
    * @throws {ValueError} If the swap options are not valid.
-   * @throws {InvalidTokenError} If the input or output tokens are not valid ERC 20 token's addresses.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to estimate the costs of the swap.
-   * @throws {SwapError} If the swap fails with an error.
+   * @throws {InvalidTokenError} If the input or output tokens don't match an existing token on the network.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {SwapError} If the swap would fail at the network or protocol level, either because the blockchain or the
+   *   protocol would reject it or because its execution would fail. See {@link SwapErrorReason} for the list of
+   *   possible reasons.
    */
   async quoteSwap (options) {
     throw new NotImplementedError('quoteSwap(options)')
@@ -171,10 +181,14 @@ export default class SwapProtocol {
    * @throws {AccountRequiredError} If the protocol requires a full account to perform a swap.
    * @throws {DisposalError} If the account has been disposed.
    * @throws {ValueError} If the swap options are not valid.
-   * @throws {InvalidTokenError} If the input or output tokens are not valid ERC 20 token's addresses.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to perform the swap.
-   * @throws {SwapError} If the swap fails with an error.
+   * @throws {InvalidTokenError} If the input or output tokens don't match an existing token on the network.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it, before the swap reaches the network. See {@link ProviderErrorReason} for the list of possible
+   *   reasons.
+   * @throws {SwapError} If the swap fails at the network or protocol level, either because the blockchain or the
+   *   protocol rejects it or because its execution fails. See {@link SwapErrorReason} for the list of possible reasons.
    * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the swap max. fee option.
    */
   async swap (options) {
@@ -188,10 +202,14 @@ export default class SwapProtocol {
    * @param {SwapOptions} options - The swap's options.
    * @returns {Promise<Omit<SwapResult, 'hash'>>} The swap's quotes.
    * @throws {ValueError} If the swap options are not valid.
-   * @throws {InvalidTokenError} If the input or output tokens are not valid ERC 20 token's addresses.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to estimate the costs of the swap.
-   * @throws {SwapError} If the swap fails with an error.
+   * @throws {InvalidTokenError} If the input or output tokens don't match an existing token on the network.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {SwapError} If the swap would fail at the network or protocol level, either because the blockchain or the
+   *   protocol would reject it or because its execution would fail. See {@link SwapErrorReason} for the list of
+   *   possible reasons.
    */
   async quoteSwap (options) {
     throw new NotImplementedError('quoteSwap(options)')

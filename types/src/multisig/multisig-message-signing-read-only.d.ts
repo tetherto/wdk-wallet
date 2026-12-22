@@ -11,8 +11,10 @@ export interface IMultisigMessageSigningReadOnly {
      * @returns {Promise<Record<string, MultisigMessageProposal | null>>} For each message hash, the message details or
      *   null if the message has not been found.
      * @throws {ValueError} If the list of message's identifiers contains an invalid id.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the messages.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getMessageProposals(messageIds: string[]): Promise<Record<string, MultisigMessageProposal | null>>;
     /**
@@ -21,13 +23,16 @@ export interface IMultisigMessageSigningReadOnly {
      * @param {string} messageId - The message's hash.
      * @returns {Promise<MultisigMessageProposal | null>} The message details, or null if it has not been found.
      * @throws {ValueError} If the message's identifier is not a valid id.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the message.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getMessageProposal(messageId: string): Promise<MultisigMessageProposal | null>;
 }
+export type ConfigurationError = import("./errors.js").ConfigurationError;
 export type ProviderError = import("./errors.js").ProviderError;
-export type ProviderRequiredError = import("./errors.js").ProviderRequiredError;
+export type ProviderErrorReason = import("./errors.js").ProviderErrorReason;
 export type ValueError = import("./errors.js").ValueError;
 export type MultisigMessageProposal = {
     /**

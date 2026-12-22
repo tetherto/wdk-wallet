@@ -24,8 +24,10 @@ export interface ISdaProtocol {
      * @returns {Promise<SdaRoute[]>} The supported routes.
      * @throws {ValueError} If the protocol discovers routes by blockchain pairs and the source or destination blockchain
      *   is not set.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the available routes.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getSupportedRoutes(options?: SdaRoutesOptions): Promise<SdaRoute[]>;
     /**
@@ -36,9 +38,13 @@ export interface ISdaProtocol {
      * @throws {UnsupportedOperationError} If the protocol does not support this operation.
      * @throws {ReadOnlyAccountRequiredError} If the protocol requires a read-only or full account to quote the costs of a deposit.
      * @throws {ValueError} If the deposit options are not valid.
-     * @throws {InvalidTokenError} If the input token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to estimate the costs of the deposit.
+     * @throws {InvalidTokenError} If the input token doesn't match an existing token on the source chain.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {SdaError} If the protocol would reject the deposit. See {@link SdaErrorReason} for the list of possible
+     *   reasons.
      */
     quoteDeposit(options: SdaDepositOptions): Promise<SdaDepositQuote>;
     /**
@@ -52,9 +58,12 @@ export interface ISdaProtocol {
      * @throws {AccountRequiredError} If the protocol requires a full account to create a new deposit address.
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the create deposit address options are not valid.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to create a new deposit address.
-     * @throws {SdaError} If the operation fails with an error.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
+     *   {@link SdaErrorReason} for the list of possible reasons.
      */
     createDepositAddress(options: SdaCreateDepositAddressOptions): Promise<SdaDepositAddress[]>;
     /**
@@ -69,9 +78,12 @@ export interface ISdaProtocol {
      * @throws {AccountRequiredError} If the protocol requires a full account to derive a deposit address.
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the create deposit address options are not valid.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to derive the deposit address.
-     * @throws {SdaError} If the operation fails with an error.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
+     *   {@link SdaErrorReason} for the list of possible reasons.
      */
     deriveDepositAddress(options: SdaCreateDepositAddressOptions): Promise<string>;
     /**
@@ -84,8 +96,10 @@ export interface ISdaProtocol {
      * @throws {UnsupportedOperationError} If the protocol does not support this operation.
      * @throws {ValueError} If the id is not valid.
      * @throws {NoSuchElementError} If no deposit address exists for the given id.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the deposit's address.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getDepositAddress(id: string): Promise<SdaDepositAddress>;
     /**
@@ -98,9 +112,12 @@ export interface ISdaProtocol {
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the id is not valid.
      * @throws {NoSuchElementError} If no deposit address exists for the given id.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to renew the deposit address.
-     * @throws {SdaError} If the operation fails with an error.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
+     *   {@link SdaErrorReason} for the list of possible reasons.
      */
     renewDepositAddress(id: string): Promise<SdaDepositAddress>;
     /**
@@ -111,8 +128,10 @@ export interface ISdaProtocol {
      *   addresses by (address, chain).
      * @returns {Promise<SdaTransfer[]>} The transfers for the address.
      * @throws {UnsupportedOperationError} If the protocol does not support this operation.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch transfers.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getTransfers(address: string, options?: SdaTransfersOptions): Promise<SdaTransfer[]>;
     /**
@@ -124,8 +143,10 @@ export interface ISdaProtocol {
      * @param {SdaTransfersOptions} [options] - Optional pagination/filtering.
      * @returns {Promise<SdaTransfer[]>} The transfers routed to the recipient.
      * @throws {UnsupportedOperationError} If the protocol does not support this operation.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch transfers.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getTransfersByRecipient(toChain: Blockchain, recipient: string, options?: SdaTransfersOptions): Promise<SdaTransfer[]>;
     /**
@@ -136,8 +157,10 @@ export interface ISdaProtocol {
      * @throws {UnsupportedOperationError} If the protocol does not support this operation.
      * @throws {ValueError} If the id is not valid.
      * @throws {NoSuchElementError} If no transfer exists for the given id.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the transfer.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getTransfer(id: string): Promise<SdaTransfer>;
     /**
@@ -150,9 +173,12 @@ export interface ISdaProtocol {
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the id is not valid.
      * @throws {NoSuchElementError} If no deposit address exists for the given id or address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to recover the deposit address.
-     * @throws {SdaError} If the operation fails with an error.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
+     *   {@link SdaErrorReason} for the list of possible reasons.
      */
     recoverDepositAddress(options: SdaRecoveryOptions): Promise<SdaRecoveryResult>;
     /**
@@ -166,9 +192,12 @@ export interface ISdaProtocol {
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the id is not valid.
      * @throws {NoSuchElementError} If no deposit address exists for the given id.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to disable the deposit address.
-     * @throws {SdaError} If the operation fails with an error.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {SdaError} If the protocol rejects the operation. See {@link SdaErrorReason} for the list of possible
+     *   reasons.
      */
     disableDepositAddress(id: string): Promise<void>;
 }
@@ -224,8 +253,10 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @returns {Promise<SdaRoute[]>} The supported routes.
      * @throws {ValueError} If the protocol discovers routes by blockchain pairs and the source or destination blockchain
      *   is not set.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the available routes.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     abstract getSupportedRoutes(options?: SdaRoutesOptions): Promise<SdaRoute[]>;
     /**
@@ -236,9 +267,13 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @throws {UnsupportedOperationError} If the protocol does not support this operation.
      * @throws {ReadOnlyAccountRequiredError} If the protocol requires a read-only or full account to quote the costs of a deposit.
      * @throws {ValueError} If the deposit options are not valid.
-     * @throws {InvalidTokenError} If the input token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to estimate the costs of the deposit.
+     * @throws {InvalidTokenError} If the input token doesn't match an existing token on the source chain.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {SdaError} If the protocol would reject the deposit. See {@link SdaErrorReason} for the list of possible
+     *   reasons.
      */
     quoteDeposit(options: SdaDepositOptions): Promise<SdaDepositQuote>;
     /**
@@ -253,9 +288,12 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @throws {AccountRequiredError} If the protocol requires a full account to create a new deposit address.
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the create deposit address options are not valid.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to create a new deposit address.
-     * @throws {SdaError} If the operation fails with an error.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
+     *   {@link SdaErrorReason} for the list of possible reasons.
      */
     abstract createDepositAddress(options: SdaCreateDepositAddressOptions): Promise<SdaDepositAddress[]>;
     /**
@@ -270,9 +308,12 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @throws {AccountRequiredError} If the protocol requires a full account to derive a deposit address.
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the create deposit address options are not valid.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to derive the deposit address.
-     * @throws {SdaError} If the operation fails with an error.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
+     *   {@link SdaErrorReason} for the list of possible reasons.
      */
     deriveDepositAddress(options: SdaCreateDepositAddressOptions): Promise<string>;
     /**
@@ -285,8 +326,10 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @throws {UnsupportedOperationError} If the protocol does not support this operation.
      * @throws {ValueError} If the id is not valid.
      * @throws {NoSuchElementError} If no deposit address exists for the given id.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the deposit's address.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getDepositAddress(id: string): Promise<SdaDepositAddress>;
     /**
@@ -299,9 +342,12 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the id is not valid.
      * @throws {NoSuchElementError} If no deposit address exists for the given id.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to renew the deposit address.
-     * @throws {SdaError} If the operation fails with an error.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
+     *   {@link SdaErrorReason} for the list of possible reasons.
      */
     renewDepositAddress(id: string): Promise<SdaDepositAddress>;
     /**
@@ -312,8 +358,10 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      *   addresses by (address, chain).
      * @returns {Promise<SdaTransfer[]>} The transfers for the address.
      * @throws {UnsupportedOperationError} If the protocol does not support this operation.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch transfers.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getTransfers(address: string, options?: SdaTransfersOptions): Promise<SdaTransfer[]>;
     /**
@@ -325,8 +373,10 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @param {SdaTransfersOptions} [options] - Optional pagination/filtering.
      * @returns {Promise<SdaTransfer[]>} The transfers routed to the recipient.
      * @throws {UnsupportedOperationError} If the protocol does not support this operation.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch transfers.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getTransfersByRecipient(toChain: Blockchain, recipient: string, options?: SdaTransfersOptions): Promise<SdaTransfer[]>;
     /**
@@ -337,8 +387,10 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @throws {UnsupportedOperationError} If the protocol does not support this operation.
      * @throws {ValueError} If the id is not valid.
      * @throws {NoSuchElementError} If no transfer exists for the given id.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the transfer.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getTransfer(id: string): Promise<SdaTransfer>;
     /**
@@ -351,9 +403,12 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the id is not valid.
      * @throws {NoSuchElementError} If no deposit address exists for the given id or address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to recover the deposit address.
-     * @throws {SdaError} If the operation fails with an error.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
+     *   {@link SdaErrorReason} for the list of possible reasons.
      */
     recoverDepositAddress(options: SdaRecoveryOptions): Promise<SdaRecoveryResult>;
     /**
@@ -367,22 +422,27 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the id is not valid.
      * @throws {NoSuchElementError} If no deposit address exists for the given id.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to disable the deposit address.
-     * @throws {SdaError} If the operation fails with an error.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {SdaError} If the protocol rejects the operation. See {@link SdaErrorReason} for the list of possible
+     *   reasons.
      */
     disableDepositAddress(id: string): Promise<void>;
 }
 export type IWalletAccountReadOnly = import("../wallet-account-read-only.js").IWalletAccountReadOnly;
 export type IWalletAccount = import("../wallet-account.js").IWalletAccount;
 export type AccountRequiredError = import("./errors.js").AccountRequiredError;
+export type ConfigurationError = import("./errors.js").ConfigurationError;
 export type DisposalError = import("./errors.js").DisposalError;
 export type InvalidTokenError = import("./errors.js").InvalidTokenError;
 export type NoSuchElementError = import("./errors.js").NoSuchElementError;
 export type ReadOnlyAccountRequiredError = import("./errors.js").ReadOnlyAccountRequiredError;
 export type ProviderError = import("./errors.js").ProviderError;
-export type ProviderRequiredError = import("./errors.js").ProviderRequiredError;
+export type ProviderErrorReason = import("./errors.js").ProviderErrorReason;
 export type SdaError = import("./errors.js").SdaError;
+export type SdaErrorReason = import("./errors.js").SdaErrorReason;
 export type ValueError = import("./errors.js").ValueError;
 /**
  * A blockchain identifier: a numeric chain id (e.g. `1`) or a protocol-specific chain name (e.g. `'ethereum'`).

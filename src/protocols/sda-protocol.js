@@ -20,13 +20,15 @@ import { NotImplementedError, UnsupportedOperationError } from './errors.js'
 /** @typedef {import('../wallet-account.js').IWalletAccount} IWalletAccount */
 
 /** @typedef {import('./errors.js').AccountRequiredError} AccountRequiredError */
+/** @typedef {import('./errors.js').ConfigurationError} ConfigurationError */
 /** @typedef {import('./errors.js').DisposalError} DisposalError */
 /** @typedef {import('./errors.js').InvalidTokenError} InvalidTokenError */
 /** @typedef {import('./errors.js').NoSuchElementError} NoSuchElementError */
 /** @typedef {import('./errors.js').ReadOnlyAccountRequiredError} ReadOnlyAccountRequiredError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
-/** @typedef {import('./errors.js').ProviderRequiredError} ProviderRequiredError */
+/** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
 /** @typedef {import('./errors.js').SdaError} SdaError */
+/** @typedef {import('./errors.js').SdaErrorReason} SdaErrorReason */
 /** @typedef {import('./errors.js').ValueError} ValueError */
 
 /**
@@ -251,8 +253,10 @@ export class ISdaProtocol {
    * @returns {Promise<SdaRoute[]>} The supported routes.
    * @throws {ValueError} If the protocol discovers routes by blockchain pairs and the source or destination blockchain
    *   is not set.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the available routes.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getSupportedRoutes (options) {
     throw new NotImplementedError('getSupportedRoutes(options)')
@@ -266,9 +270,13 @@ export class ISdaProtocol {
    * @throws {UnsupportedOperationError} If the protocol does not support this operation.
    * @throws {ReadOnlyAccountRequiredError} If the protocol requires a read-only or full account to quote the costs of a deposit.
    * @throws {ValueError} If the deposit options are not valid.
-   * @throws {InvalidTokenError} If the input token is not a valid ERC 20 token's address.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to estimate the costs of the deposit.
+   * @throws {InvalidTokenError} If the input token doesn't match an existing token on the source chain.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {SdaError} If the protocol would reject the deposit. See {@link SdaErrorReason} for the list of possible
+   *   reasons.
    */
   async quoteDeposit (options) {
     throw new NotImplementedError('quoteDeposit(options)')
@@ -285,9 +293,12 @@ export class ISdaProtocol {
    * @throws {AccountRequiredError} If the protocol requires a full account to create a new deposit address.
    * @throws {DisposalError} If the account has been disposed.
    * @throws {ValueError} If the create deposit address options are not valid.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to create a new deposit address.
-   * @throws {SdaError} If the operation fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
+   *   {@link SdaErrorReason} for the list of possible reasons.
    */
   async createDepositAddress (options) {
     throw new NotImplementedError('createDepositAddress(options)')
@@ -305,9 +316,12 @@ export class ISdaProtocol {
    * @throws {AccountRequiredError} If the protocol requires a full account to derive a deposit address.
    * @throws {DisposalError} If the account has been disposed.
    * @throws {ValueError} If the create deposit address options are not valid.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to derive the deposit address.
-   * @throws {SdaError} If the operation fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
+   *   {@link SdaErrorReason} for the list of possible reasons.
    */
   async deriveDepositAddress (options) {
     throw new NotImplementedError('deriveDepositAddress(options)')
@@ -323,8 +337,10 @@ export class ISdaProtocol {
    * @throws {UnsupportedOperationError} If the protocol does not support this operation.
    * @throws {ValueError} If the id is not valid.
    * @throws {NoSuchElementError} If no deposit address exists for the given id.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the deposit's address.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getDepositAddress (id) {
     throw new NotImplementedError('getDepositAddress(id)')
@@ -340,9 +356,12 @@ export class ISdaProtocol {
    * @throws {DisposalError} If the account has been disposed.
    * @throws {ValueError} If the id is not valid.
    * @throws {NoSuchElementError} If no deposit address exists for the given id.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to renew the deposit address.
-   * @throws {SdaError} If the operation fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
+   *   {@link SdaErrorReason} for the list of possible reasons.
    */
   async renewDepositAddress (id) {
     throw new NotImplementedError('renewDepositAddress(id)')
@@ -356,8 +375,10 @@ export class ISdaProtocol {
    *   addresses by (address, chain).
    * @returns {Promise<SdaTransfer[]>} The transfers for the address.
    * @throws {UnsupportedOperationError} If the protocol does not support this operation.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch transfers.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getTransfers (address, options) {
     throw new NotImplementedError('getTransfers(address, options)')
@@ -372,8 +393,10 @@ export class ISdaProtocol {
    * @param {SdaTransfersOptions} [options] - Optional pagination/filtering.
    * @returns {Promise<SdaTransfer[]>} The transfers routed to the recipient.
    * @throws {UnsupportedOperationError} If the protocol does not support this operation.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch transfers.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getTransfersByRecipient (toChain, recipient, options) {
     throw new NotImplementedError('getTransfersByRecipient(toChain, recipient, options)')
@@ -387,8 +410,10 @@ export class ISdaProtocol {
    * @throws {UnsupportedOperationError} If the protocol does not support this operation.
    * @throws {ValueError} If the id is not valid.
    * @throws {NoSuchElementError} If no transfer exists for the given id.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the transfer.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getTransfer (id) {
     throw new NotImplementedError('getTransfer(id)')
@@ -404,9 +429,12 @@ export class ISdaProtocol {
    * @throws {DisposalError} If the account has been disposed.
    * @throws {ValueError} If the id is not valid.
    * @throws {NoSuchElementError} If no deposit address exists for the given id or address.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to recover the deposit address.
-   * @throws {SdaError} If the operation fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
+   *   {@link SdaErrorReason} for the list of possible reasons.
    */
   async recoverDepositAddress (options) {
     throw new NotImplementedError('recoverDepositAddress(options)')
@@ -423,9 +451,12 @@ export class ISdaProtocol {
    * @throws {DisposalError} If the account has been disposed.
    * @throws {ValueError} If the id is not valid.
    * @throws {NoSuchElementError} If no deposit address exists for the given id.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to disable the deposit address.
-   * @throws {SdaError} If the operation fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {SdaError} If the protocol rejects the operation. See {@link SdaErrorReason} for the list of possible
+   *   reasons.
    */
   async disableDepositAddress (id) {
     throw new NotImplementedError('disableDepositAddress(id)')
@@ -489,8 +520,10 @@ export default class SdaProtocol {
    * @returns {Promise<SdaRoute[]>} The supported routes.
    * @throws {ValueError} If the protocol discovers routes by blockchain pairs and the source or destination blockchain
    *   is not set.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the available routes.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getSupportedRoutes (options) {
     throw new NotImplementedError('getSupportedRoutes(options)')
@@ -504,9 +537,13 @@ export default class SdaProtocol {
    * @throws {UnsupportedOperationError} If the protocol does not support this operation.
    * @throws {ReadOnlyAccountRequiredError} If the protocol requires a read-only or full account to quote the costs of a deposit.
    * @throws {ValueError} If the deposit options are not valid.
-   * @throws {InvalidTokenError} If the input token is not a valid ERC 20 token's address.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to estimate the costs of the deposit.
+   * @throws {InvalidTokenError} If the input token doesn't match an existing token on the source chain.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {SdaError} If the protocol would reject the deposit. See {@link SdaErrorReason} for the list of possible
+   *   reasons.
    */
   async quoteDeposit (options) {
     throw new UnsupportedOperationError('quoteDeposit(options)')
@@ -524,9 +561,12 @@ export default class SdaProtocol {
    * @throws {AccountRequiredError} If the protocol requires a full account to create a new deposit address.
    * @throws {DisposalError} If the account has been disposed.
    * @throws {ValueError} If the create deposit address options are not valid.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to create a new deposit address.
-   * @throws {SdaError} If the operation fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
+   *   {@link SdaErrorReason} for the list of possible reasons.
    */
   async createDepositAddress (options) {
     throw new NotImplementedError('createDepositAddress(options)')
@@ -544,9 +584,12 @@ export default class SdaProtocol {
    * @throws {AccountRequiredError} If the protocol requires a full account to derive a deposit address.
    * @throws {DisposalError} If the account has been disposed.
    * @throws {ValueError} If the create deposit address options are not valid.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to derive the deposit address.
-   * @throws {SdaError} If the operation fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
+   *   {@link SdaErrorReason} for the list of possible reasons.
    */
   async deriveDepositAddress (options) {
     throw new UnsupportedOperationError('deriveDepositAddress(options)')
@@ -562,8 +605,10 @@ export default class SdaProtocol {
    * @throws {UnsupportedOperationError} If the protocol does not support this operation.
    * @throws {ValueError} If the id is not valid.
    * @throws {NoSuchElementError} If no deposit address exists for the given id.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the deposit's address.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getDepositAddress (id) {
     throw new UnsupportedOperationError('getDepositAddress(id)')
@@ -579,9 +624,12 @@ export default class SdaProtocol {
    * @throws {DisposalError} If the account has been disposed.
    * @throws {ValueError} If the id is not valid.
    * @throws {NoSuchElementError} If no deposit address exists for the given id.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to renew the deposit address.
-   * @throws {SdaError} If the operation fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
+   *   {@link SdaErrorReason} for the list of possible reasons.
    */
   async renewDepositAddress (id) {
     throw new UnsupportedOperationError('renewDepositAddress(id)')
@@ -595,8 +643,10 @@ export default class SdaProtocol {
    *   addresses by (address, chain).
    * @returns {Promise<SdaTransfer[]>} The transfers for the address.
    * @throws {UnsupportedOperationError} If the protocol does not support this operation.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch transfers.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getTransfers (address, options) {
     throw new UnsupportedOperationError('getTransfers(address, options)')
@@ -611,8 +661,10 @@ export default class SdaProtocol {
    * @param {SdaTransfersOptions} [options] - Optional pagination/filtering.
    * @returns {Promise<SdaTransfer[]>} The transfers routed to the recipient.
    * @throws {UnsupportedOperationError} If the protocol does not support this operation.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch transfers.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getTransfersByRecipient (toChain, recipient, options) {
     throw new UnsupportedOperationError('getTransfersByRecipient(toChain, recipient, options)')
@@ -626,8 +678,10 @@ export default class SdaProtocol {
    * @throws {UnsupportedOperationError} If the protocol does not support this operation.
    * @throws {ValueError} If the id is not valid.
    * @throws {NoSuchElementError} If no transfer exists for the given id.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the transfer.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getTransfer (id) {
     throw new UnsupportedOperationError('getTransfer(id)')
@@ -643,9 +697,12 @@ export default class SdaProtocol {
    * @throws {DisposalError} If the account has been disposed.
    * @throws {ValueError} If the id is not valid.
    * @throws {NoSuchElementError} If no deposit address exists for the given id or address.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to recover the deposit address.
-   * @throws {SdaError} If the operation fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
+   *   {@link SdaErrorReason} for the list of possible reasons.
    */
   async recoverDepositAddress (options) {
     throw new UnsupportedOperationError('recoverDepositAddress(options)')
@@ -662,9 +719,12 @@ export default class SdaProtocol {
    * @throws {DisposalError} If the account has been disposed.
    * @throws {ValueError} If the id is not valid.
    * @throws {NoSuchElementError} If no deposit address exists for the given id.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to disable the deposit address.
-   * @throws {SdaError} If the operation fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {SdaError} If the protocol rejects the operation. See {@link SdaErrorReason} for the list of possible
+   *   reasons.
    */
   async disableDepositAddress (id) {
     throw new UnsupportedOperationError('disableDepositAddress(id)')

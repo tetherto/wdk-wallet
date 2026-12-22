@@ -12,4 +12,4 @@ export type MultisigMessageProposal = import("./multisig-message-signing-read-on
 export type MultisigSignature = import("./multisig-message-signing.js").MultisigSignature;
 export type MultisigOptions = import("./multisig-owner-management.js").MultisigOptions;
 export type TransactionErrorOptions = import("./errors.js").TransactionErrorOptions;
-export { AccountNotOwnerError, MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderRequiredError, TransactionError, TransactionErrorReason, ThresholdNotMetError, ValueError, WdkError } from "./errors.js";
+export { AccountNotOwnerError, ConfigurationError, MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, TransactionError, TransactionErrorReason, ThresholdNotMetError, ValueError, WdkError } from "./errors.js";

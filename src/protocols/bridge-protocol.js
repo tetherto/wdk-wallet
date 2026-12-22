@@ -20,13 +20,15 @@ import { NotImplementedError } from './errors.js'
 /** @typedef {import('../wallet-account.js').IWalletAccount} IWalletAccount */
 
 /** @typedef {import('./errors.js').AccountRequiredError} AccountRequiredError */
+/** @typedef {import('./errors.js').ConfigurationError} ConfigurationError */
 /** @typedef {import('./errors.js').DisposalError} DisposalError */
 /** @typedef {import('./errors.js').BridgeError} BridgeError */
+/** @typedef {import('./errors.js').BridgeErrorReason} BridgeErrorReason */
 /** @typedef {import('./errors.js').InvalidTokenError} InvalidTokenError */
 /** @typedef {import('./errors.js').MaximumFeeExceededError} MaximumFeeExceededError */
 /** @typedef {import('./errors.js').ReadOnlyAccountRequiredError} ReadOnlyAccountRequiredError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
-/** @typedef {import('./errors.js').ProviderRequiredError} ProviderRequiredError */
+/** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
 /** @typedef {import('./errors.js').ValueError} ValueError */
 
 /**
@@ -59,10 +61,15 @@ export class IBridgeOperations {
    * @throws {AccountRequiredError} If the protocol requires a full account to perform a bridge.
    * @throws {DisposalError} If the account has been disposed.
    * @throws {ValueError} If the bridge options are not valid.
-   * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to perform the bridge.
-   * @throws {BridgeError} If the bridge fails with an error.
+   * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it, before the bridge reaches the network. See {@link ProviderErrorReason} for the list of possible
+   *   reasons.
+   * @throws {BridgeError} If the bridge fails at the network or protocol level, either because the blockchain or the
+   *   protocol rejects it or because its execution fails. See {@link BridgeErrorReason} for the list of possible
+   *   reasons.
    * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the bridge max. fee option.
    */
   async bridge (options) {
@@ -76,10 +83,14 @@ export class IBridgeOperations {
    * @returns {Promise<Omit<BridgeResult, 'hash'>>} The bridge's quotes.
    * @throws {ReadOnlyAccountRequiredError} If the protocol requires a read-only or full account to quote the costs of a swap.
    * @throws {ValueError} If the bridge options are not valid.
-   * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to perform the bridge.
-   * @throws {BridgeError} If the bridge fails with an error.
+   * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {BridgeError} If the bridge would fail at the network or protocol level, either because the blockchain or
+   *   the protocol would reject it or because its execution would fail. See {@link BridgeErrorReason} for the list of
+   *   possible reasons.
    */
   async quoteBridge (options) {
     throw new NotImplementedError('quoteBridge(options)')
@@ -154,10 +165,15 @@ export default class BridgeProtocol {
    * @throws {AccountRequiredError} If the protocol requires a full account to perform a bridge.
    * @throws {DisposalError} If the account has been disposed.
    * @throws {ValueError} If the bridge options are not valid.
-   * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to perform the bridge.
-   * @throws {BridgeError} If the bridge fails with an error.
+   * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it, before the bridge reaches the network. See {@link ProviderErrorReason} for the list of possible
+   *   reasons.
+   * @throws {BridgeError} If the bridge fails at the network or protocol level, either because the blockchain or the
+   *   protocol rejects it or because its execution fails. See {@link BridgeErrorReason} for the list of possible
+   *   reasons.
    * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the bridge max. fee option.
    */
   async bridge (options) {
@@ -171,10 +187,14 @@ export default class BridgeProtocol {
    * @param {BridgeOptions} options - The bridge's options.
    * @returns {Promise<Omit<BridgeResult, 'hash'>>} The bridge's quotes.
    * @throws {ValueError} If the bridge options are not valid.
-   * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to perform the bridge.
-   * @throws {BridgeError} If the bridge fails with an error.
+   * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {BridgeError} If the bridge would fail at the network or protocol level, either because the blockchain or
+   *   the protocol would reject it or because its execution would fail. See {@link BridgeErrorReason} for the list of
+   *   possible reasons.
    */
   async quoteBridge (options) {
     throw new NotImplementedError('quoteBridge(options)')

@@ -14,10 +14,15 @@ export interface ILendingProtocol {
      * @throws {AccountRequiredError} If the protocol requires a full account to perform a supply.
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the supply options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to perform the supply.
-     * @throws {SupplyError} If the supply fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it, before the supply reaches the network. See {@link ProviderErrorReason} for the list of possible
+     *   reasons.
+     * @throws {SupplyError} If the supply fails at the network or protocol level, either because the blockchain or the
+     *   protocol rejects it or because its execution fails. See {@link SupplyErrorReason} for the list of possible
+     *   reasons.
      * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the supply max. fee option.
      */
     supply(options: SupplyOptions): Promise<SupplyResult>;
@@ -28,10 +33,14 @@ export interface ILendingProtocol {
      * @returns {Promise<Omit<SupplyResult, 'hash'>>} The supply's costs.
      * @throws {ReadOnlyAccountRequiredError} If the protocol requires a read-only or full account to quote the costs of a supply.
      * @throws {ValueError} If the supply options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to estimate the costs of the supply.
-     * @throws {SupplyError} If the supply fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {SupplyError} If the supply would fail at the network or protocol level, either because the blockchain or
+     *   the protocol would reject it or because its execution would fail. See {@link SupplyErrorReason} for the list of
+     *   possible reasons.
      */
     quoteSupply(options: SupplyOptions): Promise<Omit<SupplyResult, "hash">>;
     /**
@@ -42,10 +51,15 @@ export interface ILendingProtocol {
      * @throws {AccountRequiredError} If the protocol requires a full account to perform a withdraw.
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the withdraw options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to perform the withdraw.
-     * @throws {WithdrawError} If the withdraw fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it, before the withdraw reaches the network. See {@link ProviderErrorReason} for the list of possible
+     *   reasons.
+     * @throws {WithdrawError} If the withdraw fails at the network or protocol level, either because the blockchain or
+     *   the protocol rejects it or because its execution fails. See {@link WithdrawErrorReason} for the list of possible
+     *   reasons.
      * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the withdraw max. fee option.
      */
     withdraw(options: WithdrawOptions): Promise<WithdrawResult>;
@@ -56,10 +70,14 @@ export interface ILendingProtocol {
      * @returns {Promise<Omit<WithdrawResult, 'hash'>>} The withdraw's costs.
      * @throws {ReadOnlyAccountRequiredError} If the protocol requires a read-only or full account to quote the costs of a supply.
      * @throws {ValueError} If the withdraw options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to estimate the costs of the withdraw.
-     * @throws {WithdrawError} If the withdraw fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {WithdrawError} If the withdraw would fail at the network or protocol level, either because the blockchain
+     *   or the protocol would reject it or because its execution would fail. See {@link WithdrawErrorReason} for the list
+     *   of possible reasons.
      */
     quoteWithdraw(options: WithdrawOptions): Promise<Omit<WithdrawResult, "hash">>;
     /**
@@ -70,10 +88,15 @@ export interface ILendingProtocol {
      * @throws {AccountRequiredError} If the protocol requires a full account to perform a borrow.
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the borrow options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to perform the borrow.
-     * @throws {BorrowError} If the borrow fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it, before the borrow reaches the network. See {@link ProviderErrorReason} for the list of possible
+     *   reasons.
+     * @throws {BorrowError} If the borrow fails at the network or protocol level, either because the blockchain or the
+     *   protocol rejects it or because its execution fails. See {@link BorrowErrorReason} for the list of possible
+     *   reasons.
      * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the borrow max. fee option.
      */
     borrow(options: BorrowOptions): Promise<BorrowResult>;
@@ -84,10 +107,14 @@ export interface ILendingProtocol {
      * @returns {Promise<Omit<BorrowResult, 'hash'>>} The borrow's costs.
      * @throws {ReadOnlyAccountRequiredError} If the protocol requires a read-only or full account to quote the costs of a borrow.
      * @throws {ValueError} If the borrow options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to estimate the costs of the borrow.
-     * @throws {BorrowError} If the borrow fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {BorrowError} If the borrow would fail at the network or protocol level, either because the blockchain or
+     *   the protocol would reject it or because its execution would fail. See {@link BorrowErrorReason} for the list of
+     *   possible reasons.
      */
     quoteBorrow(options: BorrowOptions): Promise<Omit<BorrowResult, "hash">>;
     /**
@@ -98,10 +125,15 @@ export interface ILendingProtocol {
      * @throws {AccountRequiredError} If the protocol requires a full account to perform a repay.
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the repay options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to perform the repay.
-     * @throws {RepayError} If the repay fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it, before the repay reaches the network. See {@link ProviderErrorReason} for the list of possible
+     *   reasons.
+     * @throws {RepayError} If the repay fails at the network or protocol level, either because the blockchain or the
+     *   protocol rejects it or because its execution fails. See {@link RepayErrorReason} for the list of possible
+     *   reasons.
      * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the repay max. fee option.
      */
     repay(options: RepayOptions): Promise<RepayResult>;
@@ -112,10 +144,14 @@ export interface ILendingProtocol {
      * @returns {Promise<Omit<RepayResult, 'hash'>>} The repay's costs.
      * @throws {ReadOnlyAccountRequiredError} If the protocol requires a read-only or full account to quote the costs of a repay.
      * @throws {ValueError} If the repay options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to estimate the costs of the repay.
-     * @throws {RepayError} If the repay fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {RepayError} If the repay would fail at the network or protocol level, either because the blockchain or the
+     *   protocol would reject it or because its execution would fail. See {@link RepayErrorReason} for the list of
+     *   possible reasons.
      */
     quoteRepay(options: RepayOptions): Promise<Omit<RepayResult, "hash">>;
 }
@@ -160,10 +196,15 @@ export default abstract class LendingProtocol implements ILendingProtocol {
      * @throws {AccountRequiredError} If the protocol requires a full account to perform a supply.
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the supply options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to perform the supply.
-     * @throws {SupplyError} If the supply fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it, before the supply reaches the network. See {@link ProviderErrorReason} for the list of possible
+     *   reasons.
+     * @throws {SupplyError} If the supply fails at the network or protocol level, either because the blockchain or the
+     *   protocol rejects it or because its execution fails. See {@link SupplyErrorReason} for the list of possible
+     *   reasons.
      * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the supply max. fee option.
      */
     abstract supply(options: SupplyOptions): Promise<SupplyResult>;
@@ -174,10 +215,14 @@ export default abstract class LendingProtocol implements ILendingProtocol {
      * @param {SupplyOptions} options - The supply's options.
      * @returns {Promise<Omit<SupplyResult, 'hash'>>} The supply's costs.
      * @throws {ValueError} If the supply options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to estimate the costs of the supply.
-     * @throws {SupplyError} If the supply fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {SupplyError} If the supply would fail at the network or protocol level, either because the blockchain or
+     *   the protocol would reject it or because its execution would fail. See {@link SupplyErrorReason} for the list of
+     *   possible reasons.
      */
     abstract quoteSupply(options: SupplyOptions): Promise<Omit<SupplyResult, "hash">>;
     /**
@@ -189,10 +234,15 @@ export default abstract class LendingProtocol implements ILendingProtocol {
      * @throws {AccountRequiredError} If the protocol requires a full account to perform a withdraw.
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the withdraw options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to perform the withdraw.
-     * @throws {WithdrawError} If the withdraw fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it, before the withdraw reaches the network. See {@link ProviderErrorReason} for the list of possible
+     *   reasons.
+     * @throws {WithdrawError} If the withdraw fails at the network or protocol level, either because the blockchain or
+     *   the protocol rejects it or because its execution fails. See {@link WithdrawErrorReason} for the list of possible
+     *   reasons.
      * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the withdraw max. fee option.
      */
     abstract withdraw(options: WithdrawOptions): Promise<WithdrawResult>;
@@ -203,10 +253,14 @@ export default abstract class LendingProtocol implements ILendingProtocol {
      * @param {WithdrawOptions} options - The withdraw's options.
      * @returns {Promise<Omit<WithdrawResult, 'hash'>>} The withdraw's costs.
      * @throws {ValueError} If the withdraw options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to estimate the costs of the withdraw.
-     * @throws {WithdrawError} If the withdraw fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {WithdrawError} If the withdraw would fail at the network or protocol level, either because the blockchain
+     *   or the protocol would reject it or because its execution would fail. See {@link WithdrawErrorReason} for the list
+     *   of possible reasons.
      */
     abstract quoteWithdraw(options: WithdrawOptions): Promise<Omit<WithdrawResult, "hash">>;
     /**
@@ -218,10 +272,15 @@ export default abstract class LendingProtocol implements ILendingProtocol {
      * @throws {AccountRequiredError} If the protocol requires a full account to perform a borrow.
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the borrow options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to perform the borrow.
-     * @throws {BorrowError} If the borrow fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it, before the borrow reaches the network. See {@link ProviderErrorReason} for the list of possible
+     *   reasons.
+     * @throws {BorrowError} If the borrow fails at the network or protocol level, either because the blockchain or the
+     *   protocol rejects it or because its execution fails. See {@link BorrowErrorReason} for the list of possible
+     *   reasons.
      * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the borrow max. fee option.
      */
     abstract borrow(options: BorrowOptions): Promise<BorrowResult>;
@@ -232,10 +291,14 @@ export default abstract class LendingProtocol implements ILendingProtocol {
      * @param {BorrowOptions} options - The borrow's options.
      * @returns {Promise<Omit<BorrowResult, 'hash'>>} The borrow's costs.
      * @throws {ValueError} If the borrow options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to estimate the costs of the borrow.
-     * @throws {BorrowError} If the borrow fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {BorrowError} If the borrow would fail at the network or protocol level, either because the blockchain or
+     *   the protocol would reject it or because its execution would fail. See {@link BorrowErrorReason} for the list of
+     *   possible reasons.
      */
     abstract quoteBorrow(options: BorrowOptions): Promise<Omit<BorrowResult, "hash">>;
     /**
@@ -247,10 +310,15 @@ export default abstract class LendingProtocol implements ILendingProtocol {
      * @throws {AccountRequiredError} If the protocol requires a full account to perform a repay.
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the repay options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to perform the repay.
-     * @throws {RepayError} If the repay fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it, before the repay reaches the network. See {@link ProviderErrorReason} for the list of possible
+     *   reasons.
+     * @throws {RepayError} If the repay fails at the network or protocol level, either because the blockchain or the
+     *   protocol rejects it or because its execution fails. See {@link RepayErrorReason} for the list of possible
+     *   reasons.
      * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the repay max. fee option.
      */
     abstract repay(options: RepayOptions): Promise<RepayResult>;
@@ -261,27 +329,36 @@ export default abstract class LendingProtocol implements ILendingProtocol {
      * @param {RepayOptions} options - The repay's options.
      * @returns {Promise<Omit<RepayResult, 'hash'>>} The repay's costs.
      * @throws {ValueError} If the repay options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to estimate the costs of the repay.
-     * @throws {RepayError} If the repay fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {RepayError} If the repay would fail at the network or protocol level, either because the blockchain or the
+     *   protocol would reject it or because its execution would fail. See {@link RepayErrorReason} for the list of
+     *   possible reasons.
      */
     abstract quoteRepay(options: RepayOptions): Promise<Omit<RepayResult, "hash">>;
 }
 export type IWalletAccountReadOnly = import("../wallet-account-read-only.js").IWalletAccountReadOnly;
 export type IWalletAccount = import("../wallet-account.js").IWalletAccount;
 export type AccountRequiredError = import("./errors.js").AccountRequiredError;
+export type ConfigurationError = import("./errors.js").ConfigurationError;
 export type DisposalError = import("./errors.js").DisposalError;
 export type BorrowError = import("./errors.js").BorrowError;
+export type BorrowErrorReason = import("./errors.js").BorrowErrorReason;
 export type InvalidTokenError = import("./errors.js").InvalidTokenError;
 export type MaximumFeeExceededError = import("./errors.js").MaximumFeeExceededError;
 export type ReadOnlyAccountRequiredError = import("./errors.js").ReadOnlyAccountRequiredError;
 export type ProviderError = import("./errors.js").ProviderError;
-export type ProviderRequiredError = import("./errors.js").ProviderRequiredError;
+export type ProviderErrorReason = import("./errors.js").ProviderErrorReason;
 export type RepayError = import("./errors.js").RepayError;
+export type RepayErrorReason = import("./errors.js").RepayErrorReason;
 export type SupplyError = import("./errors.js").SupplyError;
+export type SupplyErrorReason = import("./errors.js").SupplyErrorReason;
 export type ValueError = import("./errors.js").ValueError;
 export type WithdrawError = import("./errors.js").WithdrawError;
+export type WithdrawErrorReason = import("./errors.js").WithdrawErrorReason;
 export type SupplyOptions = {
     /**
      * - The address of the token to supply.
