@@ -19,10 +19,14 @@ export interface ISwidgeProtocol extends ISwapOperations, IBridgeOperations {
      * @returns {Promise<SwidgeQuote>} The quoted swidge details.
      * @throws {ReadOnlyAccountRequiredError} If the protocol requires a read-only or full account to quote the costs of a swidge.
      * @throws {ValueError} If the swidge options are not valid.
-     * @throws {InvalidTokenError} If the from or to tokens are not valid ERC 20 token's addresses.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to perform the swidge.
-     * @throws {SwidgeError} If the swidge fails with an error.
+     * @throws {InvalidTokenError} If the from or to tokens don't match an existing token on their respective chains.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {SwidgeError} If the swidge would fail at the network or protocol level, either because the blockchain or
+     *   the protocol would reject it or because its execution would fail. See {@link SwidgeErrorReason} for the list of
+     *   possible reasons.
      */
     quoteSwidge(options: SwidgeOptions): Promise<SwidgeQuote>;
     /**
@@ -34,10 +38,15 @@ export interface ISwidgeProtocol extends ISwapOperations, IBridgeOperations {
      * @throws {AccountRequiredError} If the protocol requires a full account to perform a swidge.
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the swidge options are not valid.
-     * @throws {InvalidTokenError} If the from or to tokens are not valid ERC 20 token's addresses.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to perform the swidge.
-     * @throws {SwidgeError} If the swidge fails with an error.
+     * @throws {InvalidTokenError} If the from or to tokens don't match an existing token on their respective chains.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it, before the swidge reaches the network. See {@link ProviderErrorReason} for the list of possible
+     *   reasons.
+     * @throws {SwidgeError} If the swidge fails at the network or protocol level, either because the blockchain or the
+     *   protocol rejects it or because its execution fails. See {@link SwidgeErrorReason} for the list of possible
+     *   reasons.
      * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the max. network or protocol fee options.
      */
     swidge(options: SwidgeOptions, config?: SwidgeProtocolConfig): Promise<SwidgeResult>;
@@ -49,16 +58,20 @@ export interface ISwidgeProtocol extends ISwapOperations, IBridgeOperations {
      * @returns {Promise<SwidgeStatusResult>} The current swidge status.
      * @throws {ValueError} If the id is not valid.
      * @throws {NoSuchElementError} If no swidge exists for the given id.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the swidge's status.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getSwidgeStatus(id: string, options?: SwidgeStatusOptions): Promise<SwidgeStatusResult>;
     /**
      * Retrieves the chains supported by the provider for swidge operations.
      *
      * @returns {Promise<SwidgeSupportedChain[]>} The supported chains.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the available blockchains.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getSupportedChains(): Promise<SwidgeSupportedChain[]>;
     /**
@@ -66,8 +79,10 @@ export interface ISwidgeProtocol extends ISwapOperations, IBridgeOperations {
      *
      * @param {SwidgeSupportedTokensOptions} [options] - Optional filters for chain- or route-scoped token discovery.
      * @returns {Promise<SwidgeSupportedToken[]>} The supported tokens.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the available tokens.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getSupportedTokens(options?: SwidgeSupportedTokensOptions): Promise<SwidgeSupportedToken[]>;
 }
@@ -128,10 +143,14 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol {
      * @throws {AccountRequiredError} If the protocol requires a full account to perform a swap.
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the swap options are not valid.
-     * @throws {InvalidTokenError} If the input or output tokens are not valid ERC 20 token's addresses.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to perform the swap.
-     * @throws {SwapError} If the swap fails with an error.
+     * @throws {InvalidTokenError} If the input or output tokens don't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it, before the swap reaches the network. See {@link ProviderErrorReason} for the list of possible
+     *   reasons.
+     * @throws {SwapError} If the swap fails at the network or protocol level, either because the blockchain or the
+     *   protocol rejects it or because its execution fails. See {@link SwapErrorReason} for the list of possible reasons.
      * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the max. network or protocol fee options.
      */
     swap(options: SwapOptions): Promise<SwapResult>;
@@ -142,10 +161,14 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol {
      * @returns {Promise<Omit<SwapResult, 'hash'>>} The swap's quotes.
      * @throws {ReadOnlyAccountRequiredError} If the protocol requires a read-only or full account to quote the costs of a swap.
      * @throws {ValueError} If the swap options are not valid.
-     * @throws {InvalidTokenError} If the input or output tokens are not valid ERC 20 token's addresses.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to estimate the costs of the swap.
-     * @throws {SwapError} If the swap fails with an error.
+     * @throws {InvalidTokenError} If the input or output tokens don't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {SwapError} If the swap would fail at the network or protocol level, either because the blockchain or the
+     *   protocol would reject it or because its execution would fail. See {@link SwapErrorReason} for the list of
+     *   possible reasons.
      */
     quoteSwap(options: SwapOptions): Promise<Omit<SwapResult, "hash">>;
     /**
@@ -156,10 +179,15 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol {
      * @throws {AccountRequiredError} If the protocol requires a full account to perform a bridge.
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the bridge options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to perform the bridge.
-     * @throws {BridgeError} If the bridge fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it, before the bridge reaches the network. See {@link ProviderErrorReason} for the list of possible
+     *   reasons.
+     * @throws {BridgeError} If the bridge fails at the network or protocol level, either because the blockchain or the
+     *   protocol rejects it or because its execution fails. See {@link BridgeErrorReason} for the list of possible
+     *   reasons.
      * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the max. network or protocol fee options.
      */
     bridge(options: BridgeOptions): Promise<BridgeResult>;
@@ -168,12 +196,16 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol {
      *
      * @param {BridgeOptions} options - The bridge's options.
      * @returns {Promise<Omit<BridgeResult, 'hash'>>} The bridge's quotes.
-     * @throws {ReadOnlyAccountRequiredError} If the protocol requires a read-only or full account to quote the costs of a swap.
+     * @throws {ReadOnlyAccountRequiredError} If the protocol requires a read-only or full account to quote the costs of a bridge.
      * @throws {ValueError} If the bridge options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to perform the bridge.
-     * @throws {BridgeError} If the bridge fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {BridgeError} If the bridge would fail at the network or protocol level, either because the blockchain or
+     *   the protocol would reject it or because its execution would fail. See {@link BridgeErrorReason} for the list of
+     *   possible reasons.
      */
     quoteBridge(options: BridgeOptions): Promise<Omit<BridgeResult, "hash">>;
     /**
@@ -186,10 +218,14 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol {
      * @returns {Promise<SwidgeQuote>} The quoted swidge details.
      * @throws {ReadOnlyAccountRequiredError} If the protocol requires a read-only or full account to quote the costs of a swidge.
      * @throws {ValueError} If the swidge options are not valid.
-     * @throws {InvalidTokenError} If the from or to tokens are not valid ERC 20 token's addresses.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to perform the swidge.
-     * @throws {SwidgeError} If the swidge fails with an error.
+     * @throws {InvalidTokenError} If the from or to tokens don't match an existing token on their respective chains.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {SwidgeError} If the swidge would fail at the network or protocol level, either because the blockchain or
+     *   the protocol would reject it or because its execution would fail. See {@link SwidgeErrorReason} for the list of
+     *   possible reasons.
      */
     abstract quoteSwidge(options: SwidgeOptions): Promise<SwidgeQuote>;
     /**
@@ -202,10 +238,15 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol {
      * @throws {AccountRequiredError} If the protocol requires a full account to perform a swidge.
      * @throws {DisposalError} If the account has been disposed.
      * @throws {ValueError} If the swidge options are not valid.
-     * @throws {InvalidTokenError} If the from or to tokens are not valid ERC 20 token's addresses.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to perform the swidge.
-     * @throws {SwidgeError} If the swidge fails with an error.
+     * @throws {InvalidTokenError} If the from or to tokens don't match an existing token on their respective chains.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it, before the swidge reaches the network. See {@link ProviderErrorReason} for the list of possible
+     *   reasons.
+     * @throws {SwidgeError} If the swidge fails at the network or protocol level, either because the blockchain or the
+     *   protocol rejects it or because its execution fails. See {@link SwidgeErrorReason} for the list of possible
+     *   reasons.
      * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the max. network or protocol fee options.
      */
     abstract swidge(options: SwidgeOptions, config?: SwidgeProtocolConfig): Promise<SwidgeResult>;
@@ -218,8 +259,10 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol {
      * @returns {Promise<SwidgeStatusResult>} The current swidge status.
      * @throws {ValueError} If the id is not valid.
      * @throws {NoSuchElementError} If no swidge exists for the given id.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the swidge's status.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     abstract getSwidgeStatus(id: string, options?: SwidgeStatusOptions): Promise<SwidgeStatusResult>;
     /**
@@ -227,8 +270,10 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol {
      *
      * @abstract
      * @returns {Promise<SwidgeSupportedChain[]>} The supported chains.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the available blockchains.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     abstract getSupportedChains(): Promise<SwidgeSupportedChain[]>;
     /**
@@ -237,8 +282,10 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol {
      * @abstract
      * @param {SwidgeSupportedTokensOptions} [options] - Optional filters for chain- or route-scoped token discovery.
      * @returns {Promise<SwidgeSupportedToken[]>} The supported tokens.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the available tokens.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   configuration of the protocol or the account bound to it.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     abstract getSupportedTokens(options?: SwidgeSupportedTokensOptions): Promise<SwidgeSupportedToken[]>;
 }
@@ -251,13 +298,17 @@ export type IBridgeOperations = import("./bridge-protocol.js").IBridgeOperations
 export type BridgeOptions = import("./bridge-protocol.js").BridgeOptions;
 export type BridgeResult = import("./bridge-protocol.js").BridgeResult;
 export type AccountRequiredError = import("./errors.js").AccountRequiredError;
+export type BridgeErrorReason = import("./errors.js").BridgeErrorReason;
+export type ConfigurationError = import("./errors.js").ConfigurationError;
 export type DisposalError = import("./errors.js").DisposalError;
 export type InvalidTokenError = import("./errors.js").InvalidTokenError;
 export type MaximumFeeExceededError = import("./errors.js").MaximumFeeExceededError;
 export type NoSuchElementError = import("./errors.js").NoSuchElementError;
 export type ReadOnlyAccountRequiredError = import("./errors.js").ReadOnlyAccountRequiredError;
 export type ProviderError = import("./errors.js").ProviderError;
-export type ProviderRequiredError = import("./errors.js").ProviderRequiredError;
+export type ProviderErrorReason = import("./errors.js").ProviderErrorReason;
+export type SwapErrorReason = import("./errors.js").SwapErrorReason;
+export type SwidgeErrorReason = import("./errors.js").SwidgeErrorReason;
 export type ValueError = import("./errors.js").ValueError;
 export type SwidgeStatus = "pending" | "action-required" | "completed" | "failed" | "refund-pending" | "refunded" | "cancelled" | "expired" | "partial";
 export type SwidgeFeeType = "network" | "protocol" | "affiliate" | "other";

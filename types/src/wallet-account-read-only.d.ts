@@ -23,9 +23,13 @@ export interface IWalletAccountReadOnly extends IWalletAccountReadOnlySimple {
      * @param {Transaction} tx - The transaction.
      * @returns {Promise<Omit<TransactionResult, 'hash'>>} The transaction's quotes.
      * @throws {ValueError} If the transaction is not valid.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to estimate the costs of the transaction.
-     * @throws {TransactionError} If the transaction fails with an error.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {TransactionError} If the transaction would fail at the network level, either because the blockchain would
+     *   reject it or because its execution would fail. See {@link TransactionErrorReason} for the list of possible
+     *   reasons.
      */
     quoteSendTransaction(tx: Transaction): Promise<Omit<TransactionResult, "hash">>;
     /**
@@ -34,10 +38,13 @@ export interface IWalletAccountReadOnly extends IWalletAccountReadOnlySimple {
      * @param {TransferOptions} options - The transfer's options.
      * @returns {Promise<Omit<TransferResult, 'hash'>>} The transfer's quotes.
      * @throws {ValueError} If the transfer options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to estimate the costs of the transfer.
-     * @throws {TransferError} If the transfer fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {TransferError} If the transfer would fail at the network level, either because the blockchain would reject
+     *   it or because its execution would fail. See {@link TransferErrorReason} for the list of possible reasons.
      */
     quoteTransfer(options: TransferOptions): Promise<Omit<TransferResult, "hash">>;
 }
@@ -131,8 +138,10 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      *
      * @abstract
      * @returns {Promise<bigint>} The native token balance.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the account's balance.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     abstract getBalance(): Promise<bigint>;
     /**
@@ -142,9 +151,11 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      * @param {string} tokenAddress - The smart contract address of the token.
      * @returns {Promise<bigint>} The token balance.
      * @throws {ValueError} If the token's address is not valid.
-     * @throws {InvalidTokenError} If the token's address doesn't match an existing ERC 20 token.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the account's token balance.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     abstract getTokenBalance(tokenAddress: string): Promise<bigint>;
     /**
@@ -154,9 +165,13 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      * @param {Transaction} tx - The transaction.
      * @returns {Promise<Omit<TransactionResult, 'hash'>>} The transaction's quotes.
      * @throws {ValueError} If the transaction is not valid.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to estimate the costs of the transaction.
-     * @throws {TransactionError} If the transaction fails with an error.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {TransactionError} If the transaction would fail at the network level, either because the blockchain would
+     *   reject it or because its execution would fail. See {@link TransactionErrorReason} for the list of possible
+     *   reasons.
      */
     abstract quoteSendTransaction(tx: Transaction): Promise<Omit<TransactionResult, "hash">>;
     /**
@@ -166,10 +181,13 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      * @param {TransferOptions} options - The transfer's options.
      * @returns {Promise<Omit<TransferResult, 'hash'>>} The transfer's quotes.
      * @throws {ValueError} If the transfer options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to estimate the costs of the transfer.
-     * @throws {TransferError} If the transfer fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {TransferError} If the transfer would fail at the network level, either because the blockchain would reject
+     *   it or because its execution would fail. See {@link TransferErrorReason} for the list of possible reasons.
      */
     abstract quoteTransfer(options: TransferOptions): Promise<Omit<TransferResult, "hash">>;
     /**
@@ -180,8 +198,10 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      * @param {string} hash - The transaction's hash.
      * @returns {Promise<unknown | null>} The receipt, or null if the transaction has not been included in a block yet.
      * @throws {ValueError} If the hash is not valid.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the transaction's receipt.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     abstract getTransactionReceipt(hash: string): Promise<unknown | null>;
     /**
@@ -192,8 +212,10 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      * @returns {Promise<TransactionReceipt>} The normalized receipt.
      * @throws {ValueError} If the hash is not a valid identifier.
      * @throws {NoSuchElementError} If no transaction has been found for the given hash.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the transaction.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     abstract getTransaction(hash: string): Promise<TransactionReceipt>;
     /**
@@ -209,8 +231,10 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      * @param {WaitForTransactionOptions} [options] - The wait options.
      * @returns {Promise<TransactionReceipt>} The terminal receipt: the finality target reached (inspect `success` to tell success from revert), or `dropped`.
      * @throws {ValueError} If the hash is not a valid identifier.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the transaction.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {TimeoutError} If the operation times out.
      */
     waitForTransaction(hash: string, options?: WaitForTransactionOptions): Promise<TransactionReceipt>;
@@ -219,10 +243,13 @@ export type Finality = import("./wallet-account-read-only-simple.js").Finality;
 export type TransactionReceipt = import("./wallet-account-read-only-simple.js").TransactionReceipt;
 export type WaitForTransactionOptions = import("./wallet-account-read-only-simple.js").WaitForTransactionOptions;
 export type IWalletAccount = import("./wallet-account.js").IWalletAccount;
+export type ConfigurationError = import("./errors.js").ConfigurationError;
 export type InvalidTokenError = import("./errors.js").InvalidTokenError;
-export type ProviderRequiredError = import("./errors.js").ProviderRequiredError;
+export type ProviderErrorReason = import("./errors.js").ProviderErrorReason;
 export type TransactionError = import("./errors.js").TransactionError;
+export type TransactionErrorReason = import("./errors.js").TransactionErrorReason;
 export type TransferError = import("./errors.js").TransferError;
+export type TransferErrorReason = import("./errors.js").TransferErrorReason;
 export type ValueError = import("./errors.js").ValueError;
 export type Transaction = {
     /**

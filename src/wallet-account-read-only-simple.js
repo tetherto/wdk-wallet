@@ -19,10 +19,11 @@ import { NotImplementedError } from './errors.js'
 
 /** @typedef {import('./multisig/wallet-account-multisig.js').IWalletAccountMultisig} IWalletAccountMultisig */
 
+/** @typedef {import('./errors.js').ConfigurationError} ConfigurationError */
 /** @typedef {import('./errors.js').InvalidTokenError} InvalidTokenError */
 /** @typedef {import('./errors.js').NoSuchElementError} NoSuchElementError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
-/** @typedef {import('./errors.js').ProviderRequiredError} ProviderRequiredError */
+/** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
 /** @typedef {import('./errors.js').TimeoutError} TimeoutError */
 /** @typedef {import('./errors.js').ValueError} ValueError */
 /** @typedef {import('./errors.js').UnsupportedOperationError} UnsupportedOperationError */
@@ -136,8 +137,10 @@ export class IWalletAccountReadOnlySimple {
    * Returns the account's native token balance.
    *
    * @returns {Promise<bigint>} The native token balance.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the account's balance.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   account's configuration.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getBalance () {
     throw new NotImplementedError('getBalance()')
@@ -149,9 +152,11 @@ export class IWalletAccountReadOnlySimple {
    * @param {string} tokenAddress - The smart contract address of the token.
    * @returns {Promise<bigint>} The token balance.
    * @throws {ValueError} If the token's address is not valid.
-   * @throws {InvalidTokenError} If the token's address doesn't match an existing ERC 20 token.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the account's token balance.
+   * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   account's configuration.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getTokenBalance (tokenAddress) {
     throw new NotImplementedError('getTokenBalance(tokenAddress)')
@@ -164,8 +169,10 @@ export class IWalletAccountReadOnlySimple {
    * @param {string} hash - The transaction's hash.
    * @returns {Promise<unknown | null>} The receipt, or null if the transaction has not been included in a block yet.
    * @throws {ValueError} If the hash is not valid.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the transaction's receipt.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   account's configuration.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getTransactionReceipt (hash) {
     throw new NotImplementedError('getTransactionReceipt(hash)')
@@ -178,8 +185,10 @@ export class IWalletAccountReadOnlySimple {
    * @returns {Promise<TransactionReceipt>} The normalized receipt.
    * @throws {ValueError} If the hash is not a valid identifier.
    * @throws {NoSuchElementError} If no transaction has been found for the given hash.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the transaction.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   account's configuration.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getTransaction (hash) {
     throw new NotImplementedError('getTransaction(hash)')
@@ -192,8 +201,10 @@ export class IWalletAccountReadOnlySimple {
    * @param {WaitForTransactionOptions} [options] - The wait options.
    * @returns {Promise<TransactionReceipt>} The terminal receipt: the finality target reached (inspect `success` to tell success from revert), or `dropped`.
    * @throws {ValueError} If the hash is not a valid identifier.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the transaction.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   account's configuration.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {TimeoutError} If the operation times out.
    */
   async waitForTransaction (hash, options) {

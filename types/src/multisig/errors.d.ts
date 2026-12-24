@@ -21,13 +21,15 @@ export class ThresholdNotMetError extends WdkError {
     constructor(message: string);
 }
 export type TransactionErrorOptions = import("../errors.js").TransactionErrorOptions;
+import { ConfigurationError } from '../errors.js';
 import { MaximumFeeExceededError } from '../errors.js';
 import { NoSuchElementError } from '../errors.js';
 import { NotImplementedError } from '../errors.js';
 import { ProviderError } from '../errors.js';
+import { ProviderErrorReason } from '../errors.js';
 import { ProviderRequiredError } from '../errors.js';
 import { TransactionError } from '../errors.js';
 import { TransactionErrorReason } from '../errors.js';
 import { ValueError } from '../errors.js';
 import { WdkError } from '../errors.js';
-export { MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderRequiredError, TransactionError, TransactionErrorReason, ValueError, WdkError };
+export { ConfigurationError, MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, TransactionError, TransactionErrorReason, ValueError, WdkError };

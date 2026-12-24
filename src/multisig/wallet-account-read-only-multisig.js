@@ -21,10 +21,12 @@ import { NotImplementedError } from './errors.js'
 
 /** @typedef {import('./wallet-account-multisig.js').IWalletAccountMultisig} IWalletAccountMultisig */
 
+/** @typedef {import('./errors.js').ConfigurationError} ConfigurationError */
 /** @typedef {import('./errors.js').NoSuchElementError} NoSuchElementError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
-/** @typedef {import('./errors.js').ProviderRequiredError} ProviderRequiredError */
+/** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
 /** @typedef {import('./errors.js').TransactionError} TransactionError */
+/** @typedef {import('./errors.js').TransactionErrorReason} TransactionErrorReason */
 /** @typedef {import('./errors.js').ValueError} ValueError */
 
 /**
@@ -58,8 +60,10 @@ export class IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySimple
    * Returns the multisig wallet account info.
    *
    * @returns {Promise<MultisigInfo>} The info.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the multisig wallet's info.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   account's configuration.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
   */
   async getMultisigInfo () {
     throw new NotImplementedError('getMultisigInfo()')
@@ -72,8 +76,10 @@ export class IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySimple
    * @returns {Promise<Record<string, MultisigProposal | null>>} For each proposal id, the proposal details or
    *   null if the proposal has not been found.
    * @throws {ValueError} If the list of proposal's identifiers contains an invalid id.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the proposals.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   account's configuration.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getProposals (proposalIds) {
     throw new NotImplementedError('getProposals(proposalIds)')
@@ -85,8 +91,10 @@ export class IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySimple
    * @param {string} proposalId - The proposal's identifier.
    * @returns {Promise<MultisigProposal | null>} The proposal details, or null if it has not been found.
    * @throws {ValueError} If the proposal's identifier is not a valid id.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the proposal.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   account's configuration.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getProposal (proposalId) {
     throw new NotImplementedError('getProposal(proposalId)')
@@ -99,9 +107,13 @@ export class IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySimple
    * @returns {Promise<Omit<TransactionResult, 'hash'>>} The execution cost estimate.
    * @throws {ValueError} If the proposal's identifier is not a valid id.
    * @throws {NoSuchElementError} If no proposal exists for the given id.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to estimate the costs of the transaction.
-   * @throws {TransactionError} If the transaction fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   account's configuration.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {TransactionError} If the transaction would fail at the network level, either because the blockchain would
+   *   reject it or because its execution would fail. See {@link TransactionErrorReason} for the list of possible
+   *   reasons.
    */
   async quoteExecuteProposal (proposalId) {
     throw new NotImplementedError('quoteExecuteProposal(proposalId)')

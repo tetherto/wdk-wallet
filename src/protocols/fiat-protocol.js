@@ -20,14 +20,17 @@ import { NotImplementedError } from './errors.js'
 /** @typedef {import('../wallet-account.js').IWalletAccount} IWalletAccount */
 
 /** @typedef {import('./errors.js').AccountRequiredError} AccountRequiredError */
+/** @typedef {import('./errors.js').ConfigurationError} ConfigurationError */
 /** @typedef {import('./errors.js').DisposalError} DisposalError */
 /** @typedef {import('./errors.js').BuyError} BuyError */
+/** @typedef {import('./errors.js').BuyErrorReason} BuyErrorReason */
 /** @typedef {import('./errors.js').MaximumFeeExceededError} MaximumFeeExceededError */
 /** @typedef {import('./errors.js').NoSuchElementError} NoSuchElementError */
 /** @typedef {import('./errors.js').ReadOnlyAccountRequiredError} ReadOnlyAccountRequiredError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
-/** @typedef {import('./errors.js').ProviderRequiredError} ProviderRequiredError */
+/** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
 /** @typedef {import('./errors.js').SellError} SellError */
+/** @typedef {import('./errors.js').SellErrorReason} SellErrorReason */
 /** @typedef {import('./errors.js').ValueError} ValueError */
 
 /**
@@ -156,9 +159,12 @@ export class IFiatProtocol {
    * @returns {Promise<FiatQuote>} A quote for the transaction.
    * @throws {ReadOnlyAccountRequiredError} If the protocol requires a read-only or full account to quote the costs of a purchase.
    * @throws {ValueError} If the buy options are not valid.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to estimate the costs of the purchase.
-   * @throws {BuyError} If the purchase fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {BuyError} If the protocol rejects the purchase. See {@link BuyErrorReason} for the list of possible
+   *   reasons.
    */
   async quoteBuy (options) {
     throw new NotImplementedError('quoteBuy(options)')
@@ -172,9 +178,12 @@ export class IFiatProtocol {
    * @throws {AccountRequiredError} If the protocol requires a full account to perform a purchase.
    * @throws {DisposalError} If the account has been disposed.
    * @throws {ValueError} If the buy options are not valid.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to perform the purchase.
-   * @throws {BuyError} If the purchase fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {BuyError} If the protocol rejects the purchase. See {@link BuyErrorReason} for the list of possible
+   *   reasons.
    * @throws {MaximumFeeExceededError} If the costs of the purchase exceed the buy max. fee option.
    */
   async buy (options) {
@@ -188,9 +197,11 @@ export class IFiatProtocol {
    * @returns {Promise<FiatQuote>} A quote for the transaction.
    * @throws {ReadOnlyAccountRequiredError} If the protocol requires a read-only or full account to quote the costs of a sale.
    * @throws {ValueError} If the sell options are not valid.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to estimate the costs of the sale.
-   * @throws {SellError} If the sale fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {SellError} If the protocol rejects the sale. See {@link SellErrorReason} for the list of possible reasons.
    */
   async quoteSell (options) {
     throw new NotImplementedError('quoteSell(options)')
@@ -204,9 +215,11 @@ export class IFiatProtocol {
    * @throws {AccountRequiredError} If the protocol requires a full account to perform a sale.
    * @throws {DisposalError} If the account has been disposed.
    * @throws {ValueError} If the buy options are not valid.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to perform the sale.
-   * @throws {SellError} If the sale fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {SellError} If the protocol rejects the sale. See {@link SellErrorReason} for the list of possible reasons.
    * @throws {MaximumFeeExceededError} If the costs of the sale exceed the sell max. fee option.
    */
   async sell (options) {
@@ -220,8 +233,10 @@ export class IFiatProtocol {
    * @returns {Promise<FiatTransactionDetail>} The transaction details.
    * @throws {ValueError} If the transaction's id is not valid.
    * @throws {NoSuchElementError} If no transaction exists for the given id.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the transaction's details.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getTransactionDetail (txId) {
     throw new NotImplementedError('getTransactionDetail(txId)')
@@ -231,8 +246,10 @@ export class IFiatProtocol {
    * Retrieves a list of supported crypto assets from the provider.
    *
    * @returns {Promise<SupportedCryptoAsset[]>} An array of supported crypto assets.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the available crypto assets.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getSupportedCryptoAssets () {
     throw new NotImplementedError('getSupportedCryptoAssets()')
@@ -242,8 +259,10 @@ export class IFiatProtocol {
    * Retrieves a list of supported fiat currencies from the provider.
    *
    * @returns {Promise<SupportedFiatCurrency[]>} An array of supported fiat currencies.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the available fiat currencies.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getSupportedFiatCurrencies () {
     throw new NotImplementedError('getSupportedFiatCurrencies()')
@@ -253,8 +272,10 @@ export class IFiatProtocol {
    * Retrieves a list of supported countries from the provider.
    *
    * @returns {Promise<SupportedCountry[]>} An array of supported countries.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the available countries.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getSupportedCountries () {
     throw new NotImplementedError('getSupportedCountries()')
@@ -313,9 +334,12 @@ export default class FiatProtocol {
    * @returns {Promise<FiatQuote>} A quote for the transaction.
    * @throws {ReadOnlyAccountRequiredError} If the protocol requires a read-only or full account to quote the costs of a purchase.
    * @throws {ValueError} If the buy options are not valid.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to estimate the costs of the purchase.
-   * @throws {BuyError} If the purchase fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {BuyError} If the protocol rejects the purchase. See {@link BuyErrorReason} for the list of possible
+   *   reasons.
    */
   async quoteBuy (options) {
     throw new NotImplementedError('quoteBuy(options)')
@@ -330,9 +354,12 @@ export default class FiatProtocol {
    * @throws {AccountRequiredError} If the protocol requires a full account to perform a purchase.
    * @throws {DisposalError} If the account has been disposed.
    * @throws {ValueError} If the buy options are not valid.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to perform the purchase.
-   * @throws {BuyError} If the purchase fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {BuyError} If the protocol rejects the purchase. See {@link BuyErrorReason} for the list of possible
+   *   reasons.
    * @throws {MaximumFeeExceededError} If the costs of the purchase exceed the buy max. fee option.
    */
   async buy (options) {
@@ -347,9 +374,11 @@ export default class FiatProtocol {
    * @returns {Promise<FiatQuote>} A quote for the transaction.
    * @throws {ReadOnlyAccountRequiredError} If the protocol requires a read-only or full account to quote the costs of a sale.
    * @throws {ValueError} If the sell options are not valid.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to estimate the costs of the sale.
-   * @throws {SellError} If the sale fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {SellError} If the protocol rejects the sale. See {@link SellErrorReason} for the list of possible reasons.
    */
   async quoteSell (options) {
     throw new NotImplementedError('quoteSell(options)')
@@ -364,9 +393,11 @@ export default class FiatProtocol {
    * @throws {AccountRequiredError} If the protocol requires a full account to perform a sale.
    * @throws {DisposalError} If the account has been disposed.
    * @throws {ValueError} If the buy options are not valid.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to perform the sale.
-   * @throws {SellError} If the sale fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {SellError} If the protocol rejects the sale. See {@link SellErrorReason} for the list of possible reasons.
    * @throws {MaximumFeeExceededError} If the costs of the sale exceed the sell max. fee option.
    */
   async sell (options) {
@@ -381,8 +412,10 @@ export default class FiatProtocol {
    * @returns {Promise<FiatTransactionDetail>} The transaction details.
    * @throws {ValueError} If the transaction's id is not valid.
    * @throws {NoSuchElementError} If no transaction exists for the given id.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the transaction's details.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getTransactionDetail (txId) {
     throw new NotImplementedError('getTransactionDetail(txId)')
@@ -393,8 +426,10 @@ export default class FiatProtocol {
    *
    * @abstract
    * @returns {Promise<SupportedCryptoAsset[]>} An array of supported crypto assets.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the available crypto assets.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getSupportedCryptoAssets () {
     throw new NotImplementedError('getSupportedCryptoAssets()')
@@ -405,8 +440,10 @@ export default class FiatProtocol {
    *
    * @abstract
    * @returns {Promise<SupportedFiatCurrency[]>} An array of supported fiat currencies.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the available fiat currencies.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getSupportedFiatCurrencies () {
     throw new NotImplementedError('getSupportedFiatCurrencies()')
@@ -417,8 +454,10 @@ export default class FiatProtocol {
    *
    * @abstract
    * @returns {Promise<SupportedCountry[]>} An array of supported countries.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the available countries.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   configuration of the protocol or the account bound to it.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getSupportedCountries () {
     throw new NotImplementedError('getSupportedCountries()')

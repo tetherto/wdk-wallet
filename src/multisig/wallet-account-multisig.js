@@ -26,11 +26,13 @@ import { NotImplementedError } from './errors.js'
 /** @typedef {import('./wallet-account-read-only-multisig.js').MultisigProposal} MultisigProposal */
 
 /** @typedef {import('./errors.js').AccountNotOwnerError} AccountNotOwnerError */
+/** @typedef {import('./errors.js').ConfigurationError} ConfigurationError */
 /** @typedef {import('./errors.js').MaximumFeeExceededError} MaximumFeeExceededError */
 /** @typedef {import('./errors.js').NoSuchElementError} NoSuchElementError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
-/** @typedef {import('./errors.js').ProviderRequiredError} ProviderRequiredError */
+/** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
 /** @typedef {import('./errors.js').TransactionError} TransactionError */
+/** @typedef {import('./errors.js').TransactionErrorReason} TransactionErrorReason */
 /** @typedef {import('./errors.js').ThresholdNotMetError} ThresholdNotMetError */
 /** @typedef {import('./errors.js').ValueError} ValueError */
 
@@ -87,8 +89,10 @@ export class IWalletAccountMultisig extends IWalletAccountReadOnlyMultisig {
    * @param {MultisigTransactionOptions} [transactionOptions] - The multisig transaction's options.
    * @returns {Promise<MultisigProposal & MultisigInteractionResult>} The created proposal; its `status` is `'executed'` when `autoExecute` ran to completion, otherwise `'pending'`.
    * @throws {ValueError} If the transaction is not valid.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to propose the transaction.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   account's configuration.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {AccountNotOwnerError} If the account is not an owner of the multisig wallet.
    */
   async propose (tx, transactionOptions) {
@@ -128,9 +132,13 @@ export class IWalletAccountMultisig extends IWalletAccountReadOnlyMultisig {
    * @returns {Promise<TransactionResult>} The on-chain transaction's result.
    * @throws {ValueError} If the proposal's identifier is not a valid id.
    * @throws {NoSuchElementError} If no proposal exists for the given id.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to execute the proposal.
-   * @throws {TransactionError} If the transaction fails with an error.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   account's configuration.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it, before the transaction reaches the network. See {@link ProviderErrorReason} for the list of
+   *   possible reasons.
+   * @throws {TransactionError} If the transaction fails at the network level, either because the blockchain rejects it
+   *   or because its execution fails. See {@link TransactionErrorReason} for the list of possible reasons.
    * @throws {AccountNotOwnerError} If the account is not an owner of the multisig wallet.
    * @throws {ThresholdNotMetError} If the proposal's threshold has not been met yet.
    * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the transaction max. fee option.

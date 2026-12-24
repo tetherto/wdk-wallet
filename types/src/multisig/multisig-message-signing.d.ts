@@ -9,8 +9,10 @@ export interface IMultisigMessageSigning extends IMultisigMessageSigningReadOnly
      *
      * @param {string} message - The message to sign.
      * @returns {Promise<MultisigMessageProposal & MultisigSignature>} The multisig message proposal.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to propose the message.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {AccountNotOwnerError} If the account is not an owner of the multisig wallet.
      */
     proposeMessage(message: string): Promise<MultisigMessageProposal & MultisigSignature>;
@@ -27,9 +29,10 @@ export interface IMultisigMessageSigning extends IMultisigMessageSigningReadOnly
 }
 export type MultisigMessageProposal = import("./multisig-message-signing-read-only.js").MultisigMessageProposal;
 export type AccountNotOwnerError = import("./errors.js").AccountNotOwnerError;
+export type ConfigurationError = import("./errors.js").ConfigurationError;
 export type NoSuchElementError = import("./errors.js").NoSuchElementError;
 export type ProviderError = import("./errors.js").ProviderError;
-export type ProviderRequiredError = import("./errors.js").ProviderRequiredError;
+export type ProviderErrorReason = import("./errors.js").ProviderErrorReason;
 export type ValueError = import("./errors.js").ValueError;
 export type MultisigSignature = {
     /**

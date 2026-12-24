@@ -51,8 +51,10 @@ export interface IWalletAccountReadOnlySimple {
      * Returns the account's native token balance.
      *
      * @returns {Promise<bigint>} The native token balance.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the account's balance.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getBalance(): Promise<bigint>;
     /**
@@ -61,9 +63,11 @@ export interface IWalletAccountReadOnlySimple {
      * @param {string} tokenAddress - The smart contract address of the token.
      * @returns {Promise<bigint>} The token balance.
      * @throws {ValueError} If the token's address is not valid.
-     * @throws {InvalidTokenError} If the token's address doesn't match an existing ERC 20 token.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the account's token balance.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getTokenBalance(tokenAddress: string): Promise<bigint>;
     /**
@@ -73,8 +77,10 @@ export interface IWalletAccountReadOnlySimple {
      * @param {string} hash - The transaction's hash.
      * @returns {Promise<unknown | null>} The receipt, or null if the transaction has not been included in a block yet.
      * @throws {ValueError} If the hash is not valid.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the transaction's receipt.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getTransactionReceipt(hash: string): Promise<unknown | null>;
     /**
@@ -84,8 +90,10 @@ export interface IWalletAccountReadOnlySimple {
      * @returns {Promise<TransactionReceipt>} The normalized receipt.
      * @throws {ValueError} If the hash is not a valid identifier.
      * @throws {NoSuchElementError} If no transaction has been found for the given hash.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the transaction.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getTransaction(hash: string): Promise<TransactionReceipt>;
     /**
@@ -95,18 +103,21 @@ export interface IWalletAccountReadOnlySimple {
      * @param {WaitForTransactionOptions} [options] - The wait options.
      * @returns {Promise<TransactionReceipt>} The terminal receipt: the finality target reached (inspect `success` to tell success from revert), or `dropped`.
      * @throws {ValueError} If the hash is not a valid identifier.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the transaction.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {TimeoutError} If the operation times out.
      */
     waitForTransaction(hash: string, options?: WaitForTransactionOptions): Promise<TransactionReceipt>;
 }
 export type IWalletAccount = import("./wallet-account.js").IWalletAccount;
 export type IWalletAccountMultisig = import("./multisig/wallet-account-multisig.js").IWalletAccountMultisig;
+export type ConfigurationError = import("./errors.js").ConfigurationError;
 export type InvalidTokenError = import("./errors.js").InvalidTokenError;
 export type NoSuchElementError = import("./errors.js").NoSuchElementError;
 export type ProviderError = import("./errors.js").ProviderError;
-export type ProviderRequiredError = import("./errors.js").ProviderRequiredError;
+export type ProviderErrorReason = import("./errors.js").ProviderErrorReason;
 export type TimeoutError = import("./errors.js").TimeoutError;
 export type ValueError = import("./errors.js").ValueError;
 export type UnsupportedOperationError = import("./errors.js").UnsupportedOperationError;

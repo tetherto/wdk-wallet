@@ -160,8 +160,10 @@ export default abstract class WalletManager<TSigner extends ISigner = ISigner> i
      *
      * @abstract
      * @returns {Promise<FeeRates>} The fee rates (in base unit).
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch fee rates.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   wallet manager's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     abstract getFeeRates(): Promise<FeeRates>;
     /**
@@ -173,10 +175,11 @@ export default abstract class WalletManager<TSigner extends ISigner = ISigner> i
 }
 export type IWalletAccount = import("./wallet-account.js").IWalletAccount;
 export type ISigner = import("./signer.js").ISigner;
+export type ConfigurationError = import("./errors.js").ConfigurationError;
 export type DisposalError = import("./errors.js").DisposalError;
 export type InvalidSignerError = import("./errors.js").InvalidSignerError;
 export type ProviderError = import("./errors.js").ProviderError;
-export type ProviderRequiredError = import("./errors.js").ProviderRequiredError;
+export type ProviderErrorReason = import("./errors.js").ProviderErrorReason;
 export type WalletConfig = {
     /**
      * - The maximum fee amount for sending transactions.

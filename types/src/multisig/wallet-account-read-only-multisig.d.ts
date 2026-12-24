@@ -10,8 +10,10 @@ export interface IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySi
      * Returns the multisig wallet account info.
      *
      * @returns {Promise<MultisigInfo>} The info.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the multisig wallet's info.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
     */
     getMultisigInfo(): Promise<MultisigInfo>;
     /**
@@ -21,8 +23,10 @@ export interface IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySi
      * @returns {Promise<Record<string, MultisigProposal | null>>} For each proposal id, the proposal details or
      *   null if the proposal has not been found.
      * @throws {ValueError} If the list of proposal's identifiers contains an invalid id.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the proposals.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getProposals(proposalIds: string[]): Promise<Record<string, MultisigProposal | null>>;
     /**
@@ -31,8 +35,10 @@ export interface IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySi
      * @param {string} proposalId - The proposal's identifier.
      * @returns {Promise<MultisigProposal | null>} The proposal details, or null if it has not been found.
      * @throws {ValueError} If the proposal's identifier is not a valid id.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to fetch the proposal.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
     getProposal(proposalId: string): Promise<MultisigProposal | null>;
     /**
@@ -42,18 +48,24 @@ export interface IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySi
      * @returns {Promise<Omit<TransactionResult, 'hash'>>} The execution cost estimate.
      * @throws {ValueError} If the proposal's identifier is not a valid id.
      * @throws {NoSuchElementError} If no proposal exists for the given id.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to estimate the costs of the transaction.
-     * @throws {TransactionError} If the transaction fails with an error.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {TransactionError} If the transaction would fail at the network level, either because the blockchain would
+     *   reject it or because its execution would fail. See {@link TransactionErrorReason} for the list of possible
+     *   reasons.
      */
     quoteExecuteProposal(proposalId: string): Promise<Omit<TransactionResult, "hash">>;
 }
 export type TransactionResult = import("../wallet-account-read-only.js").TransactionResult;
 export type IWalletAccountMultisig = import("./wallet-account-multisig.js").IWalletAccountMultisig;
+export type ConfigurationError = import("./errors.js").ConfigurationError;
 export type NoSuchElementError = import("./errors.js").NoSuchElementError;
 export type ProviderError = import("./errors.js").ProviderError;
-export type ProviderRequiredError = import("./errors.js").ProviderRequiredError;
+export type ProviderErrorReason = import("./errors.js").ProviderErrorReason;
 export type TransactionError = import("./errors.js").TransactionError;
+export type TransactionErrorReason = import("./errors.js").TransactionErrorReason;
 export type ValueError = import("./errors.js").ValueError;
 export type MultisigInfo = {
     /**

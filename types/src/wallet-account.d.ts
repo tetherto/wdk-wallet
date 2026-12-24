@@ -50,9 +50,13 @@ export interface IWalletAccount<TSignedTransaction = unknown> extends IWalletAcc
      * @param {Transaction | TSignedTransaction} tx - The transaction.
      * @returns {Promise<TransactionResult>} The transaction's result.
      * @throws {ValueError} If the transaction is not valid.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to perform the transaction.
-     * @throws {TransactionError} If the transaction fails with an error.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it, before the transaction reaches the network. See {@link ProviderErrorReason} for the list of
+     *   possible reasons.
+     * @throws {TransactionError} If the transaction fails at the network level, either because the blockchain rejects it
+     *   or because its execution fails. See {@link TransactionErrorReason} for the list of possible reasons.
      * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the transaction max. fee option.
      * @throws {DisposalError} If the account has been disposed.
      */
@@ -63,9 +67,13 @@ export interface IWalletAccount<TSignedTransaction = unknown> extends IWalletAcc
      * @param {Transaction | TSignedTransaction} tx - The transaction.
      * @returns {Promise<Omit<TransactionResult, 'hash'>>} The transaction's quotes.
      * @throws {ValueError} If the transaction is not valid.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to estimate the costs of the transaction.
-     * @throws {TransactionError} If the transaction fails with an error.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+     * @throws {TransactionError} If the transaction would fail at the network level, either because the blockchain would
+     *   reject it or because its execution would fail. See {@link TransactionErrorReason} for the list of possible
+     *   reasons.
      */
     quoteSendTransaction(tx: Transaction | TSignedTransaction): Promise<Omit<TransactionResult, "hash">>;
     /**
@@ -74,10 +82,14 @@ export interface IWalletAccount<TSignedTransaction = unknown> extends IWalletAcc
      * @param {TransferOptions} options - The transfer's options.
      * @returns {Promise<TransferResult>} The transfer's result.
      * @throws {ValueError} If the transfer options are not valid.
-     * @throws {InvalidTokenError} If the token is not a valid ERC 20 token's address.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to perform the transfer.
-     * @throws {TransferError} If the transfer fails with an error.
+     * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it, before the transfer reaches the network. See {@link ProviderErrorReason} for the list of possible
+     *   reasons.
+     * @throws {TransferError} If the transfer fails at the network level, either because the blockchain rejects it or
+     *   because its execution fails. See {@link TransferErrorReason} for the list of possible reasons.
      * @throws {MaximumFeeExceededError} If the costs of the transfer exceed the transfer max. fee option.
      * @throws {DisposalError} If the account has been disposed.
      */
@@ -93,13 +105,16 @@ export type Transaction = import("./wallet-account-read-only.js").Transaction;
 export type TransactionResult = import("./wallet-account-read-only.js").TransactionResult;
 export type TransferOptions = import("./wallet-account-read-only.js").TransferOptions;
 export type TransferResult = import("./wallet-account-read-only.js").TransferResult;
+export type ConfigurationError = import("./errors.js").ConfigurationError;
 export type DisposalError = import("./errors.js").DisposalError;
 export type InvalidTokenError = import("./errors.js").InvalidTokenError;
 export type MaximumFeeExceededError = import("./errors.js").MaximumFeeExceededError;
 export type ProviderError = import("./errors.js").ProviderError;
-export type ProviderRequiredError = import("./errors.js").ProviderRequiredError;
+export type ProviderErrorReason = import("./errors.js").ProviderErrorReason;
 export type TransactionError = import("./errors.js").TransactionError;
+export type TransactionErrorReason = import("./errors.js").TransactionErrorReason;
 export type TransferError = import("./errors.js").TransferError;
+export type TransferErrorReason = import("./errors.js").TransferErrorReason;
 export type ValueError = import("./errors.js").ValueError;
 export type KeyPair = {
     /**
