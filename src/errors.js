@@ -52,8 +52,7 @@ export const ProviderErrorReason = /** @type {const} */ ({
   FORBIDDEN: 'FORBIDDEN',
   /**
    * Thrown when the provider doesn't complete a request within the time limit (e.g., the client's request timeout
-   * elapses, or the provider replies with a 408 http status code). If the request was sending a transaction, it may
-   * have reached the network anyway, so check its status before retrying.
+   * elapses, or the provider replies with a 408 http status code).
    */
   REQUEST_TIMEOUT: 'REQUEST_TIMEOUT',
   /**
@@ -140,7 +139,7 @@ export const TransferErrorReason = /** @type {const} */ ({
    */
   EXPIRED: 'EXPIRED',
   /**
-   * Thrown when the execution of the transfer's on-chain logic fails. (e.g., the token contract is paused).
+   * Thrown when the execution of the transfer's on-chain logic fails (e.g., the token contract is paused).
    */
   REVERT: 'REVERT',
   /**
@@ -273,7 +272,7 @@ export class InvalidTokenError extends WdkError {
    * Creates a new invalid token error.
    *
    * @param {string} message - The error's message.
-   * @param {ErrorOptions} options - The error's options.
+   * @param {ErrorOptions} [options] - The error's options.
    */
   constructor (message, options) {
     super(message, options)
@@ -291,9 +290,10 @@ export class ConfigurationError extends WdkError {
    * Creates a new configuration error.
    *
    * @param {string} message - The error's message.
+   * @param {ErrorOptions} [options] - The error's options.
    */
-  constructor (message) {
-    super(message)
+  constructor (message, options) {
+    super(message, options)
 
     this.name = 'ConfigurationError'
   }

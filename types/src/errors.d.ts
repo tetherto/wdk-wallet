@@ -20,8 +20,7 @@ export const ProviderErrorReason: {
     readonly FORBIDDEN: "FORBIDDEN";
     /**
      * Thrown when the provider doesn't complete a request within the time limit (e.g., the client's request timeout
-     * elapses, or the provider replies with a 408 http status code). If the request was sending a transaction, it may
-     * have reached the network anyway, so check its status before retrying.
+     * elapses, or the provider replies with a 408 http status code).
      */
     readonly REQUEST_TIMEOUT: "REQUEST_TIMEOUT";
     /**
@@ -104,7 +103,7 @@ export const TransferErrorReason: {
      */
     readonly EXPIRED: "EXPIRED";
     /**
-     * Thrown when the execution of the transfer's on-chain logic fails. (e.g., the token contract is paused).
+     * Thrown when the execution of the transfer's on-chain logic fails (e.g., the token contract is paused).
      */
     readonly REVERT: "REVERT";
     /**
@@ -202,9 +201,9 @@ export class InvalidTokenError extends WdkError {
      * Creates a new invalid token error.
      *
      * @param {string} message - The error's message.
-     * @param {ErrorOptions} options - The error's options.
+     * @param {ErrorOptions} [options] - The error's options.
      */
-    constructor(message: string, options: ErrorOptions);
+    constructor(message: string, options?: ErrorOptions);
 }
 /**
  * Thrown when an operation requires a setting that is either missing from or invalid in the configuration of the wallet
@@ -215,8 +214,9 @@ export class ConfigurationError extends WdkError {
      * Creates a new configuration error.
      *
      * @param {string} message - The error's message.
+     * @param {ErrorOptions} [options] - The error's options.
      */
-    constructor(message: string);
+    constructor(message: string, options?: ErrorOptions);
 }
 /**
  * Thrown when an operation requires a provider.
