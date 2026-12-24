@@ -27,6 +27,7 @@
 
 /** @typedef {import('./src/wallet-account.js').KeyPair} KeyPair */
 
+/** @typedef {import('./src/errors.js').CustomReason} CustomReason */
 /** @typedef {import('./src/errors.js').ProviderErrorOptions} ProviderErrorOptions */
 /** @typedef {import('./src/errors.js').TransactionErrorOptions} TransactionErrorOptions */
 /** @typedef {import('./src/errors.js').TransferErrorOptions} TransferErrorOptions */

@@ -69,10 +69,6 @@ export const TransactionErrorReason: {
      * require).
      */
     readonly REVERT: "REVERT";
-    /**
-     * Thrown when the network rejects the transaction for a cause that doesn't match any of the other reasons.
-     */
-    readonly REJECTED: "REJECTED";
 };
 export type TransactionErrorReason = (typeof TransactionErrorReason)[keyof typeof TransactionErrorReason];
 /**
@@ -106,10 +102,6 @@ export const TransferErrorReason: {
      * Thrown when the execution of the transfer's on-chain logic fails (e.g., the token contract is paused).
      */
     readonly REVERT: "REVERT";
-    /**
-     * Thrown when the network rejects the transfer for a cause that doesn't match any of the other reasons.
-     */
-    readonly REJECTED: "REJECTED";
 };
 export type TransferErrorReason = (typeof TransferErrorReason)[keyof typeof TransferErrorReason];
 /**
@@ -242,11 +234,12 @@ export class ProviderError extends WdkError {
      */
     constructor(message: string, options: ProviderErrorOptions & ErrorOptions);
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link ProviderErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      *
-     * @type {ProviderErrorReason}
+     * @type {ProviderErrorReason | CustomReason}
      */
-    reason: ProviderErrorReason;
+    reason: ProviderErrorReason | CustomReason;
 }
 /**
  * Thrown when a transaction fails at the network level, either because the blockchain rejects it, or because its
@@ -261,11 +254,12 @@ export class TransactionError extends WdkError {
      */
     constructor(message: string, options: TransactionErrorOptions & ErrorOptions);
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link TransactionErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      *
-     * @type {TransactionErrorReason}
+     * @type {TransactionErrorReason | CustomReason}
      */
-    reason: TransactionErrorReason;
+    reason: TransactionErrorReason | CustomReason;
     /**
      * The transaction's hash, if the error occurred after the transaction may have been broadcast.
      * When set, the transaction may still be executed: check it before sending it again.
@@ -287,11 +281,12 @@ export class TransferError extends WdkError {
      */
     constructor(message: string, options: TransferErrorOptions & ErrorOptions);
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link TransferErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      *
-     * @type {TransferErrorReason}
+     * @type {TransferErrorReason | CustomReason}
      */
-    reason: TransferErrorReason;
+    reason: TransferErrorReason | CustomReason;
     /**
      * The transaction's hash, if the error occurred after the transaction may have been broadcast.
      * When set, the transaction may still be executed: check it before sending it again.
@@ -334,17 +329,20 @@ export class DisposalError extends WdkError {
      */
     constructor(message: string);
 }
+export type CustomReason = `E-${string}`;
 export type ProviderErrorOptions = {
     /**
-     * - The error's reason.
+     * - The error's reason. It can be either one of the common reasons found in {@link ProviderErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      */
-    reason: ProviderErrorReason;
+    reason: ProviderErrorReason | CustomReason;
 };
 export type TransactionErrorOptions = {
     /**
-     * - The error's reason.
+     * - The error's reason. It can be either one of the common reasons found in {@link TransactionErrorReason}, or if
+     * no common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      */
-    reason: TransactionErrorReason;
+    reason: TransactionErrorReason | CustomReason;
     /**
      * - The transaction's hash, if the error occurred after the transaction may have been broadcast.
      */
@@ -352,9 +350,10 @@ export type TransactionErrorOptions = {
 };
 export type TransferErrorOptions = {
     /**
-     * - The error's reason.
+     * - The error's reason. It can be either one of the common reasons found in {@link TransferErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      */
-    reason: TransferErrorReason;
+    reason: TransferErrorReason | CustomReason;
     /**
      * - The transaction's hash, if the error occurred after the transaction may have been broadcast.
      */

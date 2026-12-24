@@ -13,20 +13,28 @@
 // limitations under the License.
 'use strict'
 
+/** @typedef {`E-${string}`} CustomReason */
+
 /**
  * @typedef {Object} ProviderErrorOptions
- * @property {ProviderErrorReason} reason - The error's reason.
+ * @property {ProviderErrorReason | CustomReason} reason - The error's reason. It can be either one of the common
+ *   reasons found in {@link ProviderErrorReason}, or if no common reason fits the exception, a custom reason with
+ *   E- prefix defined by the implementation itself.
  */
 
 /**
  * @typedef {Object} TransactionErrorOptions
- * @property {TransactionErrorReason} reason - The error's reason.
+ * @property {TransactionErrorReason | CustomReason} reason - The error's reason. It can be either one of the common
+ *   reasons found in {@link TransactionErrorReason}, or if no common reason fits the exception, a custom reason with
+ *   E- prefix defined by the implementation itself.
  * @property {string} [hash] - The transaction's hash, if the error occurred after the transaction may have been broadcast.
  */
 
 /**
  * @typedef {Object} TransferErrorOptions
- * @property {TransferErrorReason} reason - The error's reason.
+ * @property {TransferErrorReason | CustomReason} reason - The error's reason. It can be either one of the common
+ *   reasons found in {@link TransferErrorReason}, or if no common reason fits the exception, a custom reason with
+ *   E- prefix defined by the implementation itself.
  * @property {string} [hash] - The transaction's hash, if the error occurred after the transaction may have been broadcast.
  */
 
@@ -104,11 +112,7 @@ export const TransactionErrorReason = /** @type {const} */ ({
    * Thrown when the execution of the transaction's on-chain logic fails (e.g., a smart contract call hits a failed
    * require).
    */
-  REVERT: 'REVERT',
-  /**
-   * Thrown when the network rejects the transaction for a cause that doesn't match any of the other reasons.
-   */
-  REJECTED: 'REJECTED'
+  REVERT: 'REVERT'
 })
 
 /** @typedef {typeof TransferErrorReason[keyof typeof TransferErrorReason]} TransferErrorReason */
@@ -143,11 +147,7 @@ export const TransferErrorReason = /** @type {const} */ ({
   /**
    * Thrown when the execution of the transfer's on-chain logic fails (e.g., the token contract is paused).
    */
-  REVERT: 'REVERT',
-  /**
-   * Thrown when the network rejects the transfer for a cause that doesn't match any of the other reasons.
-   */
-  REJECTED: 'REJECTED'
+  REVERT: 'REVERT'
 })
 
 /**
@@ -334,9 +334,10 @@ export class ProviderError extends WdkError {
     this.name = 'ProviderError'
 
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link ProviderErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      *
-     * @type {ProviderErrorReason}
+     * @type {ProviderErrorReason | CustomReason}
      */
     this.reason = options.reason
   }
@@ -359,9 +360,10 @@ export class TransactionError extends WdkError {
     this.name = 'TransactionError'
 
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link TransactionErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      *
-     * @type {TransactionErrorReason}
+     * @type {TransactionErrorReason | CustomReason}
      */
     this.reason = options.reason
 
@@ -392,9 +394,10 @@ export class TransferError extends WdkError {
     this.name = 'TransferError'
 
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link TransferErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      *
-     * @type {TransferErrorReason}
+     * @type {TransferErrorReason | CustomReason}
      */
     this.reason = options.reason
 

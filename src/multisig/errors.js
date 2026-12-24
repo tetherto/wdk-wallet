@@ -17,9 +17,9 @@ import { ConfigurationError, MaximumFeeExceededError, NoSuchElementError, NotImp
 
 export { ConfigurationError, MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, TransactionError, TransactionErrorReason, ValueError, WdkError }
 
-/**
- * @typedef {import('../errors.js').TransactionErrorOptions} TransactionErrorOptions
- */
+/** @typedef {import('../errors.js').CustomReason} CustomReason */
+
+/** @typedef {import('../errors.js').TransactionErrorOptions} TransactionErrorOptions */
 
 /**
  * Thrown when the account is not an owner of the multisig wallet.

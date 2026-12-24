@@ -27,6 +27,7 @@
 
 /** @typedef {import('./multisig-owner-management.js').MultisigOptions} MultisigOptions */
 
+/** @typedef {import('./errors.js').CustomReason} CustomReason */
 /** @typedef {import('./errors.js').TransactionErrorOptions} TransactionErrorOptions */
 
 export { IWalletAccountReadOnlyMultisig } from './wallet-account-read-only-multisig.js'

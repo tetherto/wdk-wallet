@@ -49,10 +49,6 @@ export const SwapErrorReason: {
      * tokens).
      */
     readonly REVERT: "REVERT";
-    /**
-     * Thrown when the network or the protocol rejects the swap for a cause that doesn't match any of the other reasons.
-     */
-    readonly REJECTED: "REJECTED";
 };
 export type SwapErrorReason = (typeof SwapErrorReason)[keyof typeof SwapErrorReason];
 /**
@@ -97,10 +93,6 @@ export const BridgeErrorReason: {
      * allowed to spend the tokens to bridge).
      */
     readonly REVERT: "REVERT";
-    /**
-     * Thrown when the network or the protocol rejects the bridge for a cause that doesn't match any of the other reasons.
-     */
-    readonly REJECTED: "REJECTED";
 };
 export type BridgeErrorReason = (typeof BridgeErrorReason)[keyof typeof BridgeErrorReason];
 /**
@@ -148,10 +140,6 @@ export const SupplyErrorReason: {
      * tokens to supply).
      */
     readonly REVERT: "REVERT";
-    /**
-     * Thrown when the network or the protocol rejects the supply for a cause that doesn't match any of the other reasons.
-     */
-    readonly REJECTED: "REJECTED";
 };
 export type SupplyErrorReason = (typeof SupplyErrorReason)[keyof typeof SupplyErrorReason];
 /**
@@ -205,11 +193,6 @@ export const WithdrawErrorReason: {
      * Thrown when the execution of the withdraw's on-chain logic fails (e.g., the recipient can't receive the tokens).
      */
     readonly REVERT: "REVERT";
-    /**
-     * Thrown when the network or the protocol rejects the withdraw for a cause that doesn't match any of the other
-     * reasons.
-     */
-    readonly REJECTED: "REJECTED";
 };
 export type WithdrawErrorReason = (typeof WithdrawErrorReason)[keyof typeof WithdrawErrorReason];
 /**
@@ -262,10 +245,6 @@ export const BorrowErrorReason: {
      * behalf of the given address).
      */
     readonly REVERT: "REVERT";
-    /**
-     * Thrown when the network or the protocol rejects the borrow for a cause that doesn't match any of the other reasons.
-     */
-    readonly REJECTED: "REJECTED";
 };
 export type BorrowErrorReason = (typeof BorrowErrorReason)[keyof typeof BorrowErrorReason];
 /**
@@ -313,10 +292,6 @@ export const RepayErrorReason: {
      * tokens to repay).
      */
     readonly REVERT: "REVERT";
-    /**
-     * Thrown when the network or the protocol rejects the repay for a cause that doesn't match any of the other reasons.
-     */
-    readonly REJECTED: "REJECTED";
 };
 export type RepayErrorReason = (typeof RepayErrorReason)[keyof typeof RepayErrorReason];
 /**
@@ -347,10 +322,6 @@ export const BuyErrorReason: {
      * Thrown when the protocol doesn't allow the purchase in the user's country or region.
      */
     readonly REGION_NOT_SUPPORTED: "REGION_NOT_SUPPORTED";
-    /**
-     * Thrown when the protocol rejects the purchase for a cause that doesn't match any of the other reasons.
-     */
-    readonly REJECTED: "REJECTED";
 };
 export type BuyErrorReason = (typeof BuyErrorReason)[keyof typeof BuyErrorReason];
 /**
@@ -381,10 +352,6 @@ export const SellErrorReason: {
      * Thrown when the protocol doesn't allow the sale in the user's country or region.
      */
     readonly REGION_NOT_SUPPORTED: "REGION_NOT_SUPPORTED";
-    /**
-     * Thrown when the protocol rejects the sale for a cause that doesn't match any of the other reasons.
-     */
-    readonly REJECTED: "REJECTED";
 };
 export type SellErrorReason = (typeof SellErrorReason)[keyof typeof SellErrorReason];
 /**
@@ -438,10 +405,6 @@ export const SwidgeErrorReason: {
      * allowed to spend the source tokens).
      */
     readonly REVERT: "REVERT";
-    /**
-     * Thrown when the network or the protocol rejects the swidge for a cause that doesn't match any of the other reasons.
-     */
-    readonly REJECTED: "REJECTED";
 };
 export type SwidgeErrorReason = (typeof SwidgeErrorReason)[keyof typeof SwidgeErrorReason];
 /**
@@ -466,10 +429,6 @@ export const SdaErrorReason: {
      * address returned by the protocol doesn't match the one derived by the client).
      */
     readonly ADDRESS_VERIFICATION_FAILED: "ADDRESS_VERIFICATION_FAILED";
-    /**
-     * Thrown when the protocol rejects the operation for a cause that doesn't match any of the other reasons.
-     */
-    readonly REJECTED: "REJECTED";
 };
 export type SdaErrorReason = (typeof SdaErrorReason)[keyof typeof SdaErrorReason];
 /**
@@ -507,11 +466,12 @@ export class SwapError extends WdkError {
      */
     constructor(message: string, options: SwapErrorOptions & ErrorOptions);
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link SwapErrorReason}, or if no common
+     * reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      *
-     * @type {SwapErrorReason}
+     * @type {SwapErrorReason | CustomReason}
      */
-    reason: SwapErrorReason;
+    reason: SwapErrorReason | CustomReason;
 }
 /**
  * Thrown when a bridge fails at the network or protocol level, either because the blockchain or the protocol rejects
@@ -526,11 +486,12 @@ export class BridgeError extends WdkError {
      */
     constructor(message: string, options: BridgeErrorOptions & ErrorOptions);
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link BridgeErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      *
-     * @type {BridgeErrorReason}
+     * @type {BridgeErrorReason | CustomReason}
      */
-    reason: BridgeErrorReason;
+    reason: BridgeErrorReason | CustomReason;
 }
 /**
  * Thrown when a supply fails at the network or protocol level, either because the blockchain or the protocol rejects
@@ -545,11 +506,12 @@ export class SupplyError extends WdkError {
      */
     constructor(message: string, options: SupplyErrorOptions & ErrorOptions);
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link SupplyErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      *
-     * @type {SupplyErrorReason}
+     * @type {SupplyErrorReason | CustomReason}
      */
-    reason: SupplyErrorReason;
+    reason: SupplyErrorReason | CustomReason;
 }
 /**
  * Thrown when a withdraw fails at the network or protocol level, either because the blockchain or the protocol rejects
@@ -564,11 +526,12 @@ export class WithdrawError extends WdkError {
      */
     constructor(message: string, options: WithdrawErrorOptions & ErrorOptions);
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link WithdrawErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      *
-     * @type {WithdrawErrorReason}
+     * @type {WithdrawErrorReason | CustomReason}
      */
-    reason: WithdrawErrorReason;
+    reason: WithdrawErrorReason | CustomReason;
 }
 /**
  * Thrown when a borrow fails at the network or protocol level, either because the blockchain or the protocol rejects
@@ -583,11 +546,12 @@ export class BorrowError extends WdkError {
      */
     constructor(message: string, options: BorrowErrorOptions & ErrorOptions);
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link BorrowErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      *
-     * @type {BorrowErrorReason}
+     * @type {BorrowErrorReason | CustomReason}
      */
-    reason: BorrowErrorReason;
+    reason: BorrowErrorReason | CustomReason;
 }
 /**
  * Thrown when a repay fails at the network or protocol level, either because the blockchain or the protocol rejects it,
@@ -602,11 +566,12 @@ export class RepayError extends WdkError {
      */
     constructor(message: string, options: RepayErrorOptions & ErrorOptions);
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link RepayErrorReason}, or if no common
+     * reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      *
-     * @type {RepayErrorReason}
+     * @type {RepayErrorReason | CustomReason}
      */
-    reason: RepayErrorReason;
+    reason: RepayErrorReason | CustomReason;
 }
 /**
  * Thrown when the protocol rejects a purchase.
@@ -620,11 +585,12 @@ export class BuyError extends WdkError {
      */
     constructor(message: string, options: BuyErrorOptions & ErrorOptions);
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link BuyErrorReason}, or if no common
+     * reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      *
-     * @type {BuyErrorReason}
+     * @type {BuyErrorReason | CustomReason}
      */
-    reason: BuyErrorReason;
+    reason: BuyErrorReason | CustomReason;
 }
 /**
  * Thrown when the protocol rejects a sale.
@@ -638,11 +604,12 @@ export class SellError extends WdkError {
      */
     constructor(message: string, options: SellErrorOptions & ErrorOptions);
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link SellErrorReason}, or if no common
+     * reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      *
-     * @type {SellErrorReason}
+     * @type {SellErrorReason | CustomReason}
      */
-    reason: SellErrorReason;
+    reason: SellErrorReason | CustomReason;
 }
 /**
  * Thrown when a swidge fails at the network or protocol level, either because the blockchain or the protocol rejects
@@ -657,11 +624,12 @@ export class SwidgeError extends WdkError {
      */
     constructor(message: string, options: SwidgeErrorOptions & ErrorOptions);
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link SwidgeErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      *
-     * @type {SwidgeErrorReason}
+     * @type {SwidgeErrorReason | CustomReason}
      */
-    reason: SwidgeErrorReason;
+    reason: SwidgeErrorReason | CustomReason;
 }
 /**
  * Thrown when the protocol rejects an operation on a deposit address, or the deposit address can't be verified.
@@ -675,71 +643,83 @@ export class SdaError extends WdkError {
      */
     constructor(message: string, options: SdaErrorOptions & ErrorOptions);
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link SdaErrorReason}, or if no common
+     * reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      *
-     * @type {SdaErrorReason}
+     * @type {SdaErrorReason | CustomReason}
      */
-    reason: SdaErrorReason;
+    reason: SdaErrorReason | CustomReason;
 }
+export type CustomReason = import("../errors.js").CustomReason;
 export type SwapErrorOptions = {
     /**
-     * - The error's reason.
+     * - The error's reason. It can be either one of the common reasons found in {@link SwapErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      */
-    reason: SwapErrorReason;
+    reason: SwapErrorReason | CustomReason;
 };
 export type BridgeErrorOptions = {
     /**
-     * - The error's reason.
+     * - The error's reason. It can be either one of the common reasons found in {@link BridgeErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      */
-    reason: BridgeErrorReason;
+    reason: BridgeErrorReason | CustomReason;
 };
 export type SupplyErrorOptions = {
     /**
-     * - The error's reason.
+     * - The error's reason. It can be either one of the common reasons found in {@link SupplyErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      */
-    reason: SupplyErrorReason;
+    reason: SupplyErrorReason | CustomReason;
 };
 export type WithdrawErrorOptions = {
     /**
-     * - The error's reason.
+     * - The error's reason. It can be either one of the common reasons found in {@link WithdrawErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      */
-    reason: WithdrawErrorReason;
+    reason: WithdrawErrorReason | CustomReason;
 };
 export type BorrowErrorOptions = {
     /**
-     * - The error's reason.
+     * - The error's reason. It can be either one of the common reasons found in {@link BorrowErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      */
-    reason: BorrowErrorReason;
+    reason: BorrowErrorReason | CustomReason;
 };
 export type RepayErrorOptions = {
     /**
-     * - The error's reason.
+     * - The error's reason. It can be either one of the common reasons found in {@link RepayErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      */
-    reason: RepayErrorReason;
+    reason: RepayErrorReason | CustomReason;
 };
 export type BuyErrorOptions = {
     /**
-     * - The error's reason.
+     * - The error's reason. It can be either one of the common reasons found in {@link BuyErrorReason}, or if no common
+     * reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      */
-    reason: BuyErrorReason;
+    reason: BuyErrorReason | CustomReason;
 };
 export type SellErrorOptions = {
     /**
-     * - The error's reason.
+     * - The error's reason. It can be either one of the common reasons found in {@link SellErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      */
-    reason: SellErrorReason;
+    reason: SellErrorReason | CustomReason;
 };
 export type SwidgeErrorOptions = {
     /**
-     * - The error's reason.
+     * - The error's reason. It can be either one of the common reasons found in {@link SwidgeErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      */
-    reason: SwidgeErrorReason;
+    reason: SwidgeErrorReason | CustomReason;
 };
 export type SdaErrorOptions = {
     /**
-     * - The error's reason.
+     * - The error's reason. It can be either one of the common reasons found in {@link SdaErrorReason}, or if no common
+     * reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      */
-    reason: SdaErrorReason;
+    reason: SdaErrorReason | CustomReason;
 };
 import { ConfigurationError } from '../errors.js';
 import { DisposalError } from '../errors.js';
