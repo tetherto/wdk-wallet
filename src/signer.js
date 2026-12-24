@@ -20,6 +20,7 @@ import { IDisposable } from './disposable.js'
 /** @typedef {import('./wallet-account.js').KeyPair} KeyPair */
 /** @typedef {import('./errors.js').DisposalError} DisposalError */
 /** @typedef {import('./errors.js').UnsupportedOperationError} UnsupportedOperationError */
+/** @typedef {import('./errors.js').UserRejectedError} UserRejectedError */
 /** @typedef {import('./errors.js').ValueError} ValueError */
 
 /**
@@ -84,6 +85,7 @@ export class ISigner extends IDisposable {
    *
    * @param {string} message - The message to sign.
    * @returns {Promise<string>} The message's signature.
+   * @throws {UserRejectedError} If the person behind the signer declines to sign.
    * @throws {DisposalError} If the signer has been disposed.
    */
   async sign (message) {

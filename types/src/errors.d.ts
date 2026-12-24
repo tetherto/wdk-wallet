@@ -107,6 +107,18 @@ export class InvalidSignerError extends WdkError {
     constructor(message: string, options?: ErrorOptions);
 }
 /**
+ * Thrown when the person behind a signer declines to sign.
+ */
+export class UserRejectedError extends WdkError {
+    /**
+     * Creates a new user rejected error.
+     *
+     * @param {string} message - The error's message.
+     * @param {ErrorOptions} [options] - The error's options.
+     */
+    constructor(message: string, options?: ErrorOptions);
+}
+/**
  * Thrown when an address doesn't match an existing token.
  */
 export class InvalidTokenError extends WdkError {
