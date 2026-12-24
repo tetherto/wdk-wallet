@@ -234,8 +234,8 @@ export class ProviderError extends WdkError {
      */
     constructor(message: string, options: ProviderErrorOptions & ErrorOptions);
     /**
-     * The error's reason. It can be either one of the common reasons found in {@link ProviderErrorReason}, or a custom
-     * reason with X- prefix defined by the implementation itself.
+     * The error's reason. It can be either one of the common reasons found in {@link ProviderErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      *
      * @type {ProviderErrorReason | CustomReason}
      */
@@ -254,8 +254,8 @@ export class TransactionError extends WdkError {
      */
     constructor(message: string, options: TransactionErrorOptions & ErrorOptions);
     /**
-     * The error's reason. It can be either one of the common reasons found in {@link TransactionErrorReason}, or a
-     * custom reason with X- prefix defined by the implementation itself.
+     * The error's reason. It can be either one of the common reasons found in {@link TransactionErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      *
      * @type {TransactionErrorReason | CustomReason}
      */
@@ -281,8 +281,8 @@ export class TransferError extends WdkError {
      */
     constructor(message: string, options: TransferErrorOptions & ErrorOptions);
     /**
-     * The error's reason. It can be either one of the common reasons found in {@link TransferErrorReason}, or a custom
-     * reason with X- prefix defined by the implementation itself.
+     * The error's reason. It can be either one of the common reasons found in {@link TransferErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      *
      * @type {TransferErrorReason | CustomReason}
      */
@@ -329,18 +329,18 @@ export class DisposalError extends WdkError {
      */
     constructor(message: string);
 }
-export type CustomReason = `X-${string}`;
+export type CustomReason = `E-${string}`;
 export type ProviderErrorOptions = {
     /**
-     * - The error's reason. It can be either one of the common reasons found in {@link ProviderErrorReason}, or a
-     * custom reason with X- prefix defined by the implementation itself.
+     * - The error's reason. It can be either one of the common reasons found in {@link ProviderErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      */
     reason: ProviderErrorReason | CustomReason;
 };
 export type TransactionErrorOptions = {
     /**
-     * - The error's reason. It can be either one of the common reasons found in {@link TransactionErrorReason}, or a
-     * custom reason with X- prefix defined by the implementation itself.
+     * - The error's reason. It can be either one of the common reasons found in {@link TransactionErrorReason}, or if
+     * no common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      */
     reason: TransactionErrorReason | CustomReason;
     /**
@@ -350,8 +350,8 @@ export type TransactionErrorOptions = {
 };
 export type TransferErrorOptions = {
     /**
-     * - The error's reason. It can be either one of the common reasons found in {@link TransferErrorReason}, or a
-     * custom reason with X- prefix defined by the implementation itself.
+     * - The error's reason. It can be either one of the common reasons found in {@link TransferErrorReason}, or if no
+     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
      */
     reason: TransferErrorReason | CustomReason;
     /**
