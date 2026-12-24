@@ -20,6 +20,7 @@ export class ThresholdNotMetError extends WdkError {
      */
     constructor(message: string);
 }
+export type CustomReason = import("../errors.js").CustomReason;
 export type TransactionErrorOptions = import("../errors.js").TransactionErrorOptions;
 import { ConfigurationError } from '../errors.js';
 import { MaximumFeeExceededError } from '../errors.js';

@@ -65,6 +65,7 @@ export type SdaRecoverById = import("./sda-protocol.js").SdaRecoverById;
 export type SdaRecoverByAddress = import("./sda-protocol.js").SdaRecoverByAddress;
 export type SdaRecoveryOptions = import("./sda-protocol.js").SdaRecoveryOptions;
 export type SdaRecoveryResult = import("./sda-protocol.js").SdaRecoveryResult;
+export type CustomReason = import("./errors.js").CustomReason;
 export type SwapErrorOptions = import("./errors.js").SwapErrorOptions;
 export type BridgeErrorOptions = import("./errors.js").BridgeErrorOptions;
 export type SupplyErrorOptions = import("./errors.js").SupplyErrorOptions;
