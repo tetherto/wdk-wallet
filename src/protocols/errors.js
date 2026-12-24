@@ -129,7 +129,7 @@ export const SwapErrorReason = /** @type {const} */ ({
    */
   EXPIRED: 'EXPIRED',
   /**
-   * Thrown when the execution of the swap's on-chain logic fails  (e.g., the protocol is not allowed to spend the input
+   * Thrown when the execution of the swap's on-chain logic fails (e.g., the protocol is not allowed to spend the input
    * tokens).
    */
   REVERT: 'REVERT'

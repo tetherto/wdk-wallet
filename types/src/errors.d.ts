@@ -20,8 +20,7 @@ export const ProviderErrorReason: {
     readonly FORBIDDEN: "FORBIDDEN";
     /**
      * Thrown when the provider doesn't complete a request within the time limit (e.g., the client's request timeout
-     * elapses, or the provider replies with a 408 http status code). If the request was sending a transaction, it may
-     * have reached the network anyway, so check its status before retrying.
+     * elapses, or the provider replies with a 408 http status code).
      */
     readonly REQUEST_TIMEOUT: "REQUEST_TIMEOUT";
     /**
@@ -100,7 +99,7 @@ export const TransferErrorReason: {
      */
     readonly EXPIRED: "EXPIRED";
     /**
-     * Thrown when the execution of the transfer's on-chain logic fails. (e.g., the token contract is paused).
+     * Thrown when the execution of the transfer's on-chain logic fails (e.g., the token contract is paused).
      */
     readonly REVERT: "REVERT";
 };
@@ -194,9 +193,9 @@ export class InvalidTokenError extends WdkError {
      * Creates a new invalid token error.
      *
      * @param {string} message - The error's message.
-     * @param {ErrorOptions} options - The error's options.
+     * @param {ErrorOptions} [options] - The error's options.
      */
-    constructor(message: string, options: ErrorOptions);
+    constructor(message: string, options?: ErrorOptions);
 }
 /**
  * Thrown when an operation requires a setting that is either missing from or invalid in the configuration of the wallet
@@ -207,8 +206,9 @@ export class ConfigurationError extends WdkError {
      * Creates a new configuration error.
      *
      * @param {string} message - The error's message.
+     * @param {ErrorOptions} [options] - The error's options.
      */
-    constructor(message: string);
+    constructor(message: string, options?: ErrorOptions);
 }
 /**
  * Thrown when an operation requires a provider.
@@ -260,6 +260,13 @@ export class TransactionError extends WdkError {
      * @type {TransactionErrorReason | CustomReason}
      */
     reason: TransactionErrorReason | CustomReason;
+    /**
+     * The transaction's hash, if the error occurred after the transaction may have been broadcast.
+     * When set, the transaction may still be executed: check it before sending it again.
+     *
+     * @type {string | undefined}
+     */
+    hash: string | undefined;
 }
 /**
  * Thrown when a transfer fails at the network level, either because the blockchain rejects it, or because its execution
@@ -267,7 +274,7 @@ export class TransactionError extends WdkError {
  */
 export class TransferError extends WdkError {
     /**
-     * Creates a new transaction error.
+     * Creates a new transfer error.
      *
      * @param {string} message - The error's message.
      * @param {TransferErrorOptions & ErrorOptions} options - The error's options.
@@ -280,6 +287,13 @@ export class TransferError extends WdkError {
      * @type {TransferErrorReason | CustomReason}
      */
     reason: TransferErrorReason | CustomReason;
+    /**
+     * The transaction's hash, if the error occurred after the transaction may have been broadcast.
+     * When set, the transaction may still be executed: check it before sending it again.
+     *
+     * @type {string | undefined}
+     */
+    hash: string | undefined;
 }
 /**
  * Thrown when an operation exceeds its maximum fee threshold.
@@ -329,6 +343,10 @@ export type TransactionErrorOptions = {
      * custom reason with X- prefix defined by the implementation itself.
      */
     reason: TransactionErrorReason | CustomReason;
+    /**
+     * - The transaction's hash, if the error occurred after the transaction may have been broadcast.
+     */
+    hash?: string;
 };
 export type TransferErrorOptions = {
     /**
@@ -336,4 +354,8 @@ export type TransferErrorOptions = {
      * custom reason with X- prefix defined by the implementation itself.
      */
     reason: TransferErrorReason | CustomReason;
+    /**
+     * - The transaction's hash, if the error occurred after the transaction may have been broadcast.
+     */
+    hash?: string;
 };

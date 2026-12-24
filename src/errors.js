@@ -27,6 +27,7 @@
  * @property {TransactionErrorReason | CustomReason} reason - The error's reason. It can be either one of the common
  *   reasons found in {@link TransactionErrorReason}, or a custom reason with X- prefix defined by the implementation
  *   itself.
+ * @property {string} [hash] - The transaction's hash, if the error occurred after the transaction may have been broadcast.
  */
 
 /**
@@ -34,6 +35,7 @@
  * @property {TransferErrorReason | CustomReason} reason - The error's reason. It can be either one of the common
  *   reasons found in {@link TransferErrorReason}, or a custom reason with X- prefix defined by the implementation
  *   itself.
+ * @property {string} [hash] - The transaction's hash, if the error occurred after the transaction may have been broadcast.
  */
 
 /** @typedef {typeof ProviderErrorReason[keyof typeof ProviderErrorReason]} ProviderErrorReason */
@@ -60,8 +62,7 @@ export const ProviderErrorReason = /** @type {const} */ ({
   FORBIDDEN: 'FORBIDDEN',
   /**
    * Thrown when the provider doesn't complete a request within the time limit (e.g., the client's request timeout
-   * elapses, or the provider replies with a 408 http status code). If the request was sending a transaction, it may
-   * have reached the network anyway, so check its status before retrying.
+   * elapses, or the provider replies with a 408 http status code).
    */
   REQUEST_TIMEOUT: 'REQUEST_TIMEOUT',
   /**
@@ -144,7 +145,7 @@ export const TransferErrorReason = /** @type {const} */ ({
    */
   EXPIRED: 'EXPIRED',
   /**
-   * Thrown when the execution of the transfer's on-chain logic fails. (e.g., the token contract is paused).
+   * Thrown when the execution of the transfer's on-chain logic fails (e.g., the token contract is paused).
    */
   REVERT: 'REVERT'
 })
@@ -273,7 +274,7 @@ export class InvalidTokenError extends WdkError {
    * Creates a new invalid token error.
    *
    * @param {string} message - The error's message.
-   * @param {ErrorOptions} options - The error's options.
+   * @param {ErrorOptions} [options] - The error's options.
    */
   constructor (message, options) {
     super(message, options)
@@ -291,9 +292,10 @@ export class ConfigurationError extends WdkError {
    * Creates a new configuration error.
    *
    * @param {string} message - The error's message.
+   * @param {ErrorOptions} [options] - The error's options.
    */
-  constructor (message) {
-    super(message)
+  constructor (message, options) {
+    super(message, options)
 
     this.name = 'ConfigurationError'
   }
@@ -364,6 +366,14 @@ export class TransactionError extends WdkError {
      * @type {TransactionErrorReason | CustomReason}
      */
     this.reason = options.reason
+
+    /**
+     * The transaction's hash, if the error occurred after the transaction may have been broadcast.
+     * When set, the transaction may still be executed: check it before sending it again.
+     *
+     * @type {string | undefined}
+     */
+    this.hash = options.hash
   }
 }
 
@@ -373,7 +383,7 @@ export class TransactionError extends WdkError {
  */
 export class TransferError extends WdkError {
   /**
-   * Creates a new transaction error.
+   * Creates a new transfer error.
    *
    * @param {string} message - The error's message.
    * @param {TransferErrorOptions & ErrorOptions} options - The error's options.
@@ -390,6 +400,14 @@ export class TransferError extends WdkError {
      * @type {TransferErrorReason | CustomReason}
      */
     this.reason = options.reason
+
+    /**
+     * The transaction's hash, if the error occurred after the transaction may have been broadcast.
+     * When set, the transaction may still be executed: check it before sending it again.
+     *
+     * @type {string | undefined}
+     */
+    this.hash = options.hash
   }
 }
 
