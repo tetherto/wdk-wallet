@@ -266,6 +266,13 @@ export class TransactionError extends WdkError {
      * @type {TransactionErrorReason}
      */
     reason: TransactionErrorReason;
+    /**
+     * The transaction's hash, if the error occurred after the transaction may have been broadcast.
+     * When set, the transaction may still be executed: check it before sending it again.
+     *
+     * @type {string | undefined}
+     */
+    hash: string | undefined;
 }
 /**
  * Thrown when a transfer fails at the network level, either because the blockchain rejects it, or because its execution
@@ -285,6 +292,13 @@ export class TransferError extends WdkError {
      * @type {TransferErrorReason}
      */
     reason: TransferErrorReason;
+    /**
+     * The transaction's hash, if the error occurred after the transaction may have been broadcast.
+     * When set, the transaction may still be executed: check it before sending it again.
+     *
+     * @type {string | undefined}
+     */
+    hash: string | undefined;
 }
 /**
  * Thrown when an operation exceeds its maximum fee threshold.
@@ -331,10 +345,18 @@ export type TransactionErrorOptions = {
      * - The error's reason.
      */
     reason: TransactionErrorReason;
+    /**
+     * - The transaction's hash, if the error occurred after the transaction may have been broadcast.
+     */
+    hash?: string;
 };
 export type TransferErrorOptions = {
     /**
      * - The error's reason.
      */
     reason: TransferErrorReason;
+    /**
+     * - The transaction's hash, if the error occurred after the transaction may have been broadcast.
+     */
+    hash?: string;
 };
