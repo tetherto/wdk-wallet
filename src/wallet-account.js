@@ -156,6 +156,7 @@ export class IWalletAccount {
    * @param {TransferOptions} options - The transfer's options.
    * @returns {Promise<TransferResult>} The transfer's result.
    * @throws {ValueError} If the transfer options are not valid.
+   * @throws {UnsupportedOperationError} If the wallet account class doesn't support token transfers.
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
