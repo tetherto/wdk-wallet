@@ -273,7 +273,7 @@ export class TransactionError extends WdkError {
  */
 export class TransferError extends WdkError {
     /**
-     * Creates a new transaction error.
+     * Creates a new transfer error.
      *
      * @param {string} message - The error's message.
      * @param {TransferErrorOptions & ErrorOptions} options - The error's options.
