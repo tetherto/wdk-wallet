@@ -13,20 +13,20 @@
 // limitations under the License.
 'use strict'
 
-/** @typedef {`E-${string}`} CustomReason */
+/** @typedef {`E_${string}`} CustomReason */
 
 /**
  * @typedef {Object} ProviderErrorOptions
  * @property {ProviderErrorReason | CustomReason} reason - The error's reason. It can be either one of the common
  *   reasons found in {@link ProviderErrorReason}, or if no common reason fits the exception, a custom reason with
- *   E- prefix defined by the implementation itself.
+ *   E_ prefix defined by the implementation itself.
  */
 
 /**
  * @typedef {Object} TransactionErrorOptions
  * @property {TransactionErrorReason | CustomReason} reason - The error's reason. It can be either one of the common
  *   reasons found in {@link TransactionErrorReason}, or if no common reason fits the exception, a custom reason with
- *   E- prefix defined by the implementation itself.
+ *   E_ prefix defined by the implementation itself.
  * @property {string} [hash] - The transaction's hash, if the error occurred after the transaction may have been broadcast.
  */
 
@@ -34,7 +34,7 @@
  * @typedef {Object} TransferErrorOptions
  * @property {TransferErrorReason | CustomReason} reason - The error's reason. It can be either one of the common
  *   reasons found in {@link TransferErrorReason}, or if no common reason fits the exception, a custom reason with
- *   E- prefix defined by the implementation itself.
+ *   E_ prefix defined by the implementation itself.
  * @property {string} [hash] - The transaction's hash, if the error occurred after the transaction may have been broadcast.
  */
 
@@ -335,7 +335,7 @@ export class ProviderError extends WdkError {
 
     /**
      * The error's reason. It can be either one of the common reasons found in {@link ProviderErrorReason}, or if no
-     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
+     * common reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
      *
      * @type {ProviderErrorReason | CustomReason}
      */
@@ -361,7 +361,7 @@ export class TransactionError extends WdkError {
 
     /**
      * The error's reason. It can be either one of the common reasons found in {@link TransactionErrorReason}, or if no
-     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
+     * common reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
      *
      * @type {TransactionErrorReason | CustomReason}
      */
@@ -395,7 +395,7 @@ export class TransferError extends WdkError {
 
     /**
      * The error's reason. It can be either one of the common reasons found in {@link TransferErrorReason}, or if no
-     * common reason fits the exception, a custom reason with E- prefix defined by the implementation itself.
+     * common reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
      *
      * @type {TransferErrorReason | CustomReason}
      */
