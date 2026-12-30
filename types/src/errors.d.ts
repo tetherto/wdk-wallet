@@ -3,9 +3,13 @@
  */
 export const ProviderErrorReason: {
     /**
+     * Thrown when something goes wrong and the provider doesn't expose enough information to determine the actual cause
+     * of the error.
+     */
+    readonly UNKNOWN: "UNKNOWN";
+    /**
      * Thrown when a connection error occurs while interacting with the provider (e.g., the host is unreachable, the dns
-     * lookup fails, or the connection is refused or dropped before a response is received). If the request was sending a
-     * transaction, it may have reached the network anyway, so check its status before retrying.
+     * lookup fails, or the connection is refused or dropped before a response is received).
      */
     readonly NETWORK_ERROR: "NETWORK_ERROR";
     /**
