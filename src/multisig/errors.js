@@ -17,6 +17,8 @@ import { ConfigurationError, MaximumFeeExceededError, NoSuchElementError, NotImp
 
 export { ConfigurationError, MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, TransactionError, TransactionErrorReason, ValueError, WdkError }
 
+/** @typedef {import('../errors.js').ModuleId} ModuleId */
+/** @typedef {import('../errors.js').Reason} Reason */
 /** @typedef {import('../errors.js').CustomReason} CustomReason */
 
 /** @typedef {import('../errors.js').TransactionErrorOptions} TransactionErrorOptions */

@@ -17,76 +17,78 @@ import { ConfigurationError, DisposalError, InvalidTokenError, MaximumFeeExceede
 
 export { ConfigurationError, DisposalError, InvalidTokenError, MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, UnsupportedOperationError, ValueError, WdkError }
 
+/** @typedef {import('../errors.js').ModuleId} ModuleId */
+/** @typedef {import('../errors.js').Reason} Reason */
 /** @typedef {import('../errors.js').CustomReason} CustomReason */
 
 /**
  * @typedef {Object} SwapErrorOptions
  * @property {SwapErrorReason | CustomReason} reason - The error's reason. It can be either one of the common reasons
- *   found in {@link SwapErrorReason}, or if no common reason fits the exception, a custom reason with E_ prefix defined
- *   by the implementation itself.
+ *   found in {@link SwapErrorReason}, or if no common reason fits the exception, a custom reason defined by the
+ *   implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} BridgeErrorOptions
  * @property {BridgeErrorReason | CustomReason} reason - The error's reason. It can be either one of the common reasons
- *   found in {@link BridgeErrorReason}, or if no common reason fits the exception, a custom reason with E_ prefix
- *   defined by the implementation itself.
+ *   found in {@link BridgeErrorReason}, or if no common reason fits the exception, a custom reason defined by the
+ *   implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} SupplyErrorOptions
  * @property {SupplyErrorReason | CustomReason} reason - The error's reason. It can be either one of the common reasons
- *   found in {@link SupplyErrorReason}, or if no common reason fits the exception, a custom reason with E_ prefix
- *   defined by the implementation itself.
+ *   found in {@link SupplyErrorReason}, or if no common reason fits the exception, a custom reason defined by the
+ *   implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} WithdrawErrorOptions
  * @property {WithdrawErrorReason | CustomReason} reason - The error's reason. It can be either one of the common
- *   reasons found in {@link WithdrawErrorReason}, or if no common reason fits the exception, a custom reason with
- *   E_ prefix defined by the implementation itself.
+ *   reasons found in {@link WithdrawErrorReason}, or if no common reason fits the exception, a custom reason defined by
+ *   the implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} BorrowErrorOptions
  * @property {BorrowErrorReason | CustomReason} reason - The error's reason. It can be either one of the common reasons
- *   found in {@link BorrowErrorReason}, or if no common reason fits the exception, a custom reason with E_ prefix
- *   defined by the implementation itself.
+ *   found in {@link BorrowErrorReason}, or if no common reason fits the exception, a custom reason defined by the
+ *   implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} RepayErrorOptions
  * @property {RepayErrorReason | CustomReason} reason - The error's reason. It can be either one of the common reasons
- *   found in {@link RepayErrorReason}, or if no common reason fits the exception, a custom reason with E_ prefix
- *   defined by the implementation itself.
+ *   found in {@link RepayErrorReason}, or if no common reason fits the exception, a custom reason defined by the
+ *   implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} BuyErrorOptions
  * @property {BuyErrorReason | CustomReason} reason - The error's reason. It can be either one of the common reasons
- *   found in {@link BuyErrorReason}, or if no common reason fits the exception, a custom reason with E_ prefix defined
- *   by the implementation itself.
+ *   found in {@link BuyErrorReason}, or if no common reason fits the exception, a custom reason defined by the
+ *   implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} SellErrorOptions
  * @property {SellErrorReason | CustomReason} reason - The error's reason. It can be either one of the common reasons
- *   found in {@link SellErrorReason}, or if no common reason fits the exception, a custom reason with E_ prefix defined
- *   by the implementation itself.
+ *   found in {@link SellErrorReason}, or if no common reason fits the exception, a custom reason defined by the
+ *   implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} SwidgeErrorOptions
  * @property {SwidgeErrorReason | CustomReason} reason - The error's reason. It can be either one of the common reasons
- *   found in {@link SwidgeErrorReason}, or if no common reason fits the exception, a custom reason with E_ prefix
- *   defined by the implementation itself.
+ *   found in {@link SwidgeErrorReason}, or if no common reason fits the exception, a custom reason defined by the
+ *   implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} SdaErrorOptions
  * @property {SdaErrorReason | CustomReason} reason - The error's reason. It can be either one of the common reasons
- *   found in {@link SdaErrorReason}, or if no common reason fits the exception, a custom reason with E_ prefix defined
- *   by the implementation itself.
+ *   found in {@link SdaErrorReason}, or if no common reason fits the exception, a custom reason defined by the
+ *   implementation itself (see {@link CustomReason}).
  */
 
 /** @typedef {typeof SwapErrorReason[keyof typeof SwapErrorReason]} SwapErrorReason */
@@ -592,7 +594,7 @@ export class SwapError extends WdkError {
 
     /**
      * The error's reason. It can be either one of the common reasons found in {@link SwapErrorReason}, or if no common
-     * reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
+     * reason fits the exception, a custom reason defined by the implementation itself (see {@link CustomReason}).
      *
      * @type {SwapErrorReason | CustomReason}
      */
@@ -618,7 +620,8 @@ export class BridgeError extends WdkError {
 
     /**
      * The error's reason. It can be either one of the common reasons found in {@link BridgeErrorReason}, or if no
-     * common reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      *
      * @type {BridgeErrorReason | CustomReason}
      */
@@ -644,7 +647,8 @@ export class SupplyError extends WdkError {
 
     /**
      * The error's reason. It can be either one of the common reasons found in {@link SupplyErrorReason}, or if no
-     * common reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      *
      * @type {SupplyErrorReason | CustomReason}
      */
@@ -670,7 +674,8 @@ export class WithdrawError extends WdkError {
 
     /**
      * The error's reason. It can be either one of the common reasons found in {@link WithdrawErrorReason}, or if no
-     * common reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      *
      * @type {WithdrawErrorReason | CustomReason}
      */
@@ -696,7 +701,8 @@ export class BorrowError extends WdkError {
 
     /**
      * The error's reason. It can be either one of the common reasons found in {@link BorrowErrorReason}, or if no
-     * common reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      *
      * @type {BorrowErrorReason | CustomReason}
      */
@@ -722,7 +728,7 @@ export class RepayError extends WdkError {
 
     /**
      * The error's reason. It can be either one of the common reasons found in {@link RepayErrorReason}, or if no common
-     * reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
+     * reason fits the exception, a custom reason defined by the implementation itself (see {@link CustomReason}).
      *
      * @type {RepayErrorReason | CustomReason}
      */
@@ -747,7 +753,7 @@ export class BuyError extends WdkError {
 
     /**
      * The error's reason. It can be either one of the common reasons found in {@link BuyErrorReason}, or if no common
-     * reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
+     * reason fits the exception, a custom reason defined by the implementation itself (see {@link CustomReason}).
      *
      * @type {BuyErrorReason | CustomReason}
      */
@@ -772,7 +778,7 @@ export class SellError extends WdkError {
 
     /**
      * The error's reason. It can be either one of the common reasons found in {@link SellErrorReason}, or if no common
-     * reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
+     * reason fits the exception, a custom reason defined by the implementation itself (see {@link CustomReason}).
      *
      * @type {SellErrorReason | CustomReason}
      */
@@ -798,7 +804,8 @@ export class SwidgeError extends WdkError {
 
     /**
      * The error's reason. It can be either one of the common reasons found in {@link SwidgeErrorReason}, or if no
-     * common reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      *
      * @type {SwidgeErrorReason | CustomReason}
      */
@@ -823,7 +830,7 @@ export class SdaError extends WdkError {
 
     /**
      * The error's reason. It can be either one of the common reasons found in {@link SdaErrorReason}, or if no common
-     * reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
+     * reason fits the exception, a custom reason defined by the implementation itself (see {@link CustomReason}).
      *
      * @type {SdaErrorReason | CustomReason}
      */

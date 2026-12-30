@@ -99,6 +99,8 @@ import SdaProtocol, { ISdaProtocol } from './sda-protocol.js'
 /** @typedef {import('./sda-protocol.js').SdaRecoveryOptions} SdaRecoveryOptions */
 /** @typedef {import('./sda-protocol.js').SdaRecoveryResult} SdaRecoveryResult */
 
+/** @typedef {import('./errors.js').ModuleId} ModuleId */
+/** @typedef {import('./errors.js').Reason} Reason */
 /** @typedef {import('./errors.js').CustomReason} CustomReason */
 /** @typedef {import('./errors.js').SwapErrorOptions} SwapErrorOptions */
 /** @typedef {import('./errors.js').BridgeErrorOptions} BridgeErrorOptions */

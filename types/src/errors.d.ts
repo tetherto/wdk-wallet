@@ -235,7 +235,8 @@ export class ProviderError extends WdkError {
     constructor(message: string, options: ProviderErrorOptions & ErrorOptions);
     /**
      * The error's reason. It can be either one of the common reasons found in {@link ProviderErrorReason}, or if no
-     * common reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      *
      * @type {ProviderErrorReason | CustomReason}
      */
@@ -255,7 +256,8 @@ export class TransactionError extends WdkError {
     constructor(message: string, options: TransactionErrorOptions & ErrorOptions);
     /**
      * The error's reason. It can be either one of the common reasons found in {@link TransactionErrorReason}, or if no
-     * common reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      *
      * @type {TransactionErrorReason | CustomReason}
      */
@@ -282,7 +284,8 @@ export class TransferError extends WdkError {
     constructor(message: string, options: TransferErrorOptions & ErrorOptions);
     /**
      * The error's reason. It can be either one of the common reasons found in {@link TransferErrorReason}, or if no
-     * common reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      *
      * @type {TransferErrorReason | CustomReason}
      */
@@ -329,18 +332,27 @@ export class DisposalError extends WdkError {
      */
     constructor(message: string);
 }
-export type CustomReason = `E_${string}`;
+export type ModuleId = string;
+export type Reason = string;
+/**
+ * A custom reason should always begin with the name of the module that defines it, followed by a colon separator and
+ * a unique, meaningful identifier. Preferably, the entire string should be in constant case, e.g.,
+ * `PACKAGE_NAME:CUSTOM_REASON_IDENTIFIER`.
+ */
+export type CustomReason = `${ModuleId}:${Reason}`;
 export type ProviderErrorOptions = {
     /**
      * - The error's reason. It can be either one of the common reasons found in {@link ProviderErrorReason}, or if no
-     * common reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      */
     reason: ProviderErrorReason | CustomReason;
 };
 export type TransactionErrorOptions = {
     /**
      * - The error's reason. It can be either one of the common reasons found in {@link TransactionErrorReason}, or if
-     * no common reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
+     * no common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      */
     reason: TransactionErrorReason | CustomReason;
     /**
@@ -351,7 +363,8 @@ export type TransactionErrorOptions = {
 export type TransferErrorOptions = {
     /**
      * - The error's reason. It can be either one of the common reasons found in {@link TransferErrorReason}, or if no
-     * common reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      */
     reason: TransferErrorReason | CustomReason;
     /**

@@ -14,6 +14,8 @@ export type WaitForTransactionOptions = import("./src/wallet-account-read-only-s
 export type KeyPair = import("./src/wallet-account.js").KeyPair;
 export { IDisposable } from "./src/disposable.js";
 export { assertAmount } from "./src/assertions.js";
+export type ModuleId = import("./src/errors.js").ModuleId;
+export type Reason = import("./src/errors.js").Reason;
 export type CustomReason = import("./src/errors.js").CustomReason;
 export type ProviderErrorOptions = import("./src/errors.js").ProviderErrorOptions;
 export type TransactionErrorOptions = import("./src/errors.js").TransactionErrorOptions;

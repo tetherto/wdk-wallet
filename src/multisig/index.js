@@ -27,6 +27,8 @@
 
 /** @typedef {import('./multisig-owner-management.js').MultisigOptions} MultisigOptions */
 
+/** @typedef {import('./errors.js').ModuleId} ModuleId */
+/** @typedef {import('./errors.js').Reason} Reason */
 /** @typedef {import('./errors.js').CustomReason} CustomReason */
 /** @typedef {import('./errors.js').TransactionErrorOptions} TransactionErrorOptions */
 

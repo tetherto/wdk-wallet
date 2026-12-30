@@ -13,28 +13,38 @@
 // limitations under the License.
 'use strict'
 
-/** @typedef {`E_${string}`} CustomReason */
+/** @typedef {string} ModuleId */
+
+/** @typedef {string} Reason */
+
+/**
+ * A custom reason should always begin with the name of the module that defines it, followed by a colon separator and
+ * a unique, meaningful identifier. Preferably, the entire string should be in constant case, e.g.,
+ * `PACKAGE_NAME:CUSTOM_REASON_IDENTIFIER`.
+ *
+ * @typedef {`${ModuleId}:${Reason}`} CustomReason
+ */
 
 /**
  * @typedef {Object} ProviderErrorOptions
  * @property {ProviderErrorReason | CustomReason} reason - The error's reason. It can be either one of the common
- *   reasons found in {@link ProviderErrorReason}, or if no common reason fits the exception, a custom reason with
- *   E_ prefix defined by the implementation itself.
+ *   reasons found in {@link ProviderErrorReason}, or if no common reason fits the exception, a custom reason defined by
+ *   the implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} TransactionErrorOptions
  * @property {TransactionErrorReason | CustomReason} reason - The error's reason. It can be either one of the common
- *   reasons found in {@link TransactionErrorReason}, or if no common reason fits the exception, a custom reason with
- *   E_ prefix defined by the implementation itself.
+ *   reasons found in {@link TransactionErrorReason}, or if no common reason fits the exception, a custom reason defined
+ *   by the implementation itself (see {@link CustomReason}).
  * @property {string} [hash] - The transaction's hash, if the error occurred after the transaction may have been broadcast.
  */
 
 /**
  * @typedef {Object} TransferErrorOptions
  * @property {TransferErrorReason | CustomReason} reason - The error's reason. It can be either one of the common
- *   reasons found in {@link TransferErrorReason}, or if no common reason fits the exception, a custom reason with
- *   E_ prefix defined by the implementation itself.
+ *   reasons found in {@link TransferErrorReason}, or if no common reason fits the exception, a custom reason defined by
+ *   the implementation itself (see {@link CustomReason}).
  * @property {string} [hash] - The transaction's hash, if the error occurred after the transaction may have been broadcast.
  */
 
@@ -335,7 +345,8 @@ export class ProviderError extends WdkError {
 
     /**
      * The error's reason. It can be either one of the common reasons found in {@link ProviderErrorReason}, or if no
-     * common reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      *
      * @type {ProviderErrorReason | CustomReason}
      */
@@ -361,7 +372,8 @@ export class TransactionError extends WdkError {
 
     /**
      * The error's reason. It can be either one of the common reasons found in {@link TransactionErrorReason}, or if no
-     * common reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      *
      * @type {TransactionErrorReason | CustomReason}
      */
@@ -395,7 +407,8 @@ export class TransferError extends WdkError {
 
     /**
      * The error's reason. It can be either one of the common reasons found in {@link TransferErrorReason}, or if no
-     * common reason fits the exception, a custom reason with E_ prefix defined by the implementation itself.
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      *
      * @type {TransferErrorReason | CustomReason}
      */
