@@ -105,7 +105,11 @@ export class IWalletAccountMultisig extends IWalletAccountReadOnlyMultisig {
    * @param {string} proposalId - The proposal's id.
    * @returns {Promise<MultisigProposal & MultisigInteractionResult>} The multisig proposal.
    * @throws {ValueError} If the proposal's identifier is not a valid id.
-   * @throws {NoSuchElementError} If no message exists for the given id.
+   * @throws {NoSuchElementError} If no proposal exists for the given id.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   account's configuration.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {AccountNotOwnerError} If the account is not an owner of the multisig wallet.
    */
   async approveProposal (proposalId) {
@@ -118,7 +122,11 @@ export class IWalletAccountMultisig extends IWalletAccountReadOnlyMultisig {
    * @param {string} proposalId - The proposal's id.
    * @returns {Promise<MultisigProposal>} The multisig proposal.
    * @throws {ValueError} If the proposal's identifier is not a valid id.
-   * @throws {NoSuchElementError} If no message exists for the given id.
+   * @throws {NoSuchElementError} If no proposal exists for the given id.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   account's configuration.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {AccountNotOwnerError} If the account is not an owner of the multisig wallet.
    */
   async rejectProposal (proposalId) {
