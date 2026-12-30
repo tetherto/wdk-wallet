@@ -24,6 +24,7 @@ import { NotImplementedError } from './errors.js'
 /** @typedef {import('./errors.js').DisposalError} DisposalError */
 /** @typedef {import('./errors.js').InvalidTokenError} InvalidTokenError */
 /** @typedef {import('./errors.js').MaximumFeeExceededError} MaximumFeeExceededError */
+/** @typedef {import('./errors.js').NetworkError} NetworkError */
 /** @typedef {import('./errors.js').ReadOnlyAccountRequiredError} ReadOnlyAccountRequiredError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
 /** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
@@ -81,6 +82,7 @@ export class ISwapOperations {
    * @throws {InvalidTokenError} If the input or output tokens don't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it, before the swap reaches the network. See {@link ProviderErrorReason} for the list of possible
    *   reasons.
@@ -102,6 +104,7 @@ export class ISwapOperations {
    * @throws {InvalidTokenError} If the input or output tokens don't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {SwapError} If the swap would fail at the network or protocol level, either because the blockchain or the
@@ -184,6 +187,7 @@ export default class SwapProtocol {
    * @throws {InvalidTokenError} If the input or output tokens don't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it, before the swap reaches the network. See {@link ProviderErrorReason} for the list of possible
    *   reasons.
@@ -205,6 +209,7 @@ export default class SwapProtocol {
    * @throws {InvalidTokenError} If the input or output tokens don't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {SwapError} If the swap would fail at the network or protocol level, either because the blockchain or the

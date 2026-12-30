@@ -21,6 +21,7 @@ import { NotImplementedError } from './errors.js'
 
 /** @typedef {import('./errors.js').AccountNotOwnerError} AccountNotOwnerError */
 /** @typedef {import('./errors.js').ConfigurationError} ConfigurationError */
+/** @typedef {import('./errors.js').NetworkError} NetworkError */
 /** @typedef {import('./errors.js').NoSuchElementError} NoSuchElementError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
 /** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
@@ -44,6 +45,7 @@ export class IMultisigMessageSigning extends IMultisigMessageSigningReadOnly {
    * @returns {Promise<MultisigMessageProposal & MultisigSignature>} The multisig message proposal.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {AccountNotOwnerError} If the account is not an owner of the multisig wallet.

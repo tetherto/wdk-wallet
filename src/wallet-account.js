@@ -26,6 +26,7 @@ import { NotImplementedError } from './errors.js'
 /** @typedef {import('./errors.js').DisposalError} DisposalError */
 /** @typedef {import('./errors.js').InvalidTokenError} InvalidTokenError */
 /** @typedef {import('./errors.js').MaximumFeeExceededError} MaximumFeeExceededError */
+/** @typedef {import('./errors.js').NetworkError} NetworkError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
 /** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
 /** @typedef {import('./errors.js').TransactionError} TransactionError */
@@ -111,6 +112,7 @@ export class IWalletAccount {
    * @throws {ValueError} If the transaction is not valid.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it, before the transaction reaches the network. See {@link ProviderErrorReason} for the list of
    *   possible reasons.
@@ -131,6 +133,7 @@ export class IWalletAccount {
    * @throws {ValueError} If the transaction is not valid.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {TransactionError} If the transaction would fail at the network level, either because the blockchain would
@@ -150,6 +153,7 @@ export class IWalletAccount {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it, before the transfer reaches the network. See {@link ProviderErrorReason} for the list of possible
    *   reasons.

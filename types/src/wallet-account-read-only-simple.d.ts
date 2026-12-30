@@ -53,6 +53,7 @@ export interface IWalletAccountReadOnlySimple {
      * @returns {Promise<bigint>} The native token balance.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -66,6 +67,7 @@ export interface IWalletAccountReadOnlySimple {
      * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -79,6 +81,7 @@ export interface IWalletAccountReadOnlySimple {
      * @throws {ValueError} If the hash is not valid.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -92,6 +95,7 @@ export interface IWalletAccountReadOnlySimple {
      * @throws {NoSuchElementError} If no transaction has been found for the given hash.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -105,6 +109,7 @@ export interface IWalletAccountReadOnlySimple {
      * @throws {ValueError} If the hash is not a valid identifier.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {TimeoutError} If the operation times out.
@@ -115,6 +120,7 @@ export type IWalletAccount = import("./wallet-account.js").IWalletAccount;
 export type IWalletAccountMultisig = import("./multisig/wallet-account-multisig.js").IWalletAccountMultisig;
 export type ConfigurationError = import("./errors.js").ConfigurationError;
 export type InvalidTokenError = import("./errors.js").InvalidTokenError;
+export type NetworkError = import("./errors.js").NetworkError;
 export type NoSuchElementError = import("./errors.js").NoSuchElementError;
 export type ProviderError = import("./errors.js").ProviderError;
 export type ProviderErrorReason = import("./errors.js").ProviderErrorReason;

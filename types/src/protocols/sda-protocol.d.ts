@@ -26,6 +26,7 @@ export interface ISdaProtocol {
      *   is not set.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -41,6 +42,7 @@ export interface ISdaProtocol {
      * @throws {InvalidTokenError} If the input token doesn't match an existing token on the source chain.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {SdaError} If the protocol would reject the deposit. See {@link SdaErrorReason} for the list of possible
@@ -60,6 +62,7 @@ export interface ISdaProtocol {
      * @throws {ValueError} If the create deposit address options are not valid.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
@@ -80,6 +83,7 @@ export interface ISdaProtocol {
      * @throws {ValueError} If the create deposit address options are not valid.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
@@ -98,6 +102,7 @@ export interface ISdaProtocol {
      * @throws {NoSuchElementError} If no deposit address exists for the given id.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -114,6 +119,7 @@ export interface ISdaProtocol {
      * @throws {NoSuchElementError} If no deposit address exists for the given id.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
@@ -130,6 +136,7 @@ export interface ISdaProtocol {
      * @throws {UnsupportedOperationError} If the protocol does not support this operation.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -145,6 +152,7 @@ export interface ISdaProtocol {
      * @throws {UnsupportedOperationError} If the protocol does not support this operation.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -159,6 +167,7 @@ export interface ISdaProtocol {
      * @throws {NoSuchElementError} If no transfer exists for the given id.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -175,6 +184,7 @@ export interface ISdaProtocol {
      * @throws {NoSuchElementError} If no deposit address exists for the given id or address.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
@@ -194,6 +204,7 @@ export interface ISdaProtocol {
      * @throws {NoSuchElementError} If no deposit address exists for the given id.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {SdaError} If the protocol rejects the operation. See {@link SdaErrorReason} for the list of possible
@@ -255,6 +266,7 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      *   is not set.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -270,6 +282,7 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @throws {InvalidTokenError} If the input token doesn't match an existing token on the source chain.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {SdaError} If the protocol would reject the deposit. See {@link SdaErrorReason} for the list of possible
@@ -290,6 +303,7 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @throws {ValueError} If the create deposit address options are not valid.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
@@ -310,6 +324,7 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @throws {ValueError} If the create deposit address options are not valid.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
@@ -328,6 +343,7 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @throws {NoSuchElementError} If no deposit address exists for the given id.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -344,6 +360,7 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @throws {NoSuchElementError} If no deposit address exists for the given id.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
@@ -360,6 +377,7 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @throws {UnsupportedOperationError} If the protocol does not support this operation.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -375,6 +393,7 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @throws {UnsupportedOperationError} If the protocol does not support this operation.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -389,6 +408,7 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @throws {NoSuchElementError} If no transfer exists for the given id.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -405,6 +425,7 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @throws {NoSuchElementError} If no deposit address exists for the given id or address.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
@@ -424,6 +445,7 @@ export default abstract class SdaProtocol implements ISdaProtocol {
      * @throws {NoSuchElementError} If no deposit address exists for the given id.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {SdaError} If the protocol rejects the operation. See {@link SdaErrorReason} for the list of possible
@@ -437,6 +459,7 @@ export type AccountRequiredError = import("./errors.js").AccountRequiredError;
 export type ConfigurationError = import("./errors.js").ConfigurationError;
 export type DisposalError = import("./errors.js").DisposalError;
 export type InvalidTokenError = import("./errors.js").InvalidTokenError;
+export type NetworkError = import("./errors.js").NetworkError;
 export type NoSuchElementError = import("./errors.js").NoSuchElementError;
 export type ReadOnlyAccountRequiredError = import("./errors.js").ReadOnlyAccountRequiredError;
 export type ProviderError = import("./errors.js").ProviderError;

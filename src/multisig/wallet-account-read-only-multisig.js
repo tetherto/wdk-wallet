@@ -22,6 +22,7 @@ import { NotImplementedError } from './errors.js'
 /** @typedef {import('./wallet-account-multisig.js').IWalletAccountMultisig} IWalletAccountMultisig */
 
 /** @typedef {import('./errors.js').ConfigurationError} ConfigurationError */
+/** @typedef {import('./errors.js').NetworkError} NetworkError */
 /** @typedef {import('./errors.js').NoSuchElementError} NoSuchElementError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
 /** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
@@ -62,6 +63,7 @@ export class IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySimple
    * @returns {Promise<MultisigInfo>} The info.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
   */
@@ -78,6 +80,7 @@ export class IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySimple
    * @throws {ValueError} If the list of proposal's identifiers contains an invalid id.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -93,6 +96,7 @@ export class IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySimple
    * @throws {ValueError} If the proposal's identifier is not a valid id.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -109,6 +113,7 @@ export class IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySimple
    * @throws {NoSuchElementError} If no proposal exists for the given id.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {TransactionError} If the transaction would fail at the network level, either because the blockchain would

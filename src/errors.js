@@ -55,15 +55,10 @@
  */
 export const ProviderErrorReason = /** @type {const} */ ({
   /**
-   * Thrown when something goes wrong and the provider doesn't expose enough information to determine the actual cause
-   * of the error.
+   * Thrown when the request fails and the provider doesn't expose enough information to determine the actual cause of
+   * the error.
    */
   UNKNOWN: 'UNKNOWN',
-  /**
-   * Thrown when a connection error occurs while interacting with the provider (e.g., the host is unreachable, the dns
-   * lookup fails, or the connection is refused or dropped before a response is received).
-   */
-  NETWORK_ERROR: 'NETWORK_ERROR',
   /**
    * Thrown when the provider can't authenticate the client (e.g., the api key is missing, invalid or expired, or the
    * provider replies with a 401 http status code).
@@ -328,6 +323,25 @@ export class ProviderRequiredError extends ConfigurationError {
     super(message)
 
     this.name = 'ProviderRequiredError'
+  }
+}
+
+/**
+ * Thrown when a connection error occurs during the interaction with an external service. If a non-idempotent operation
+ * throws a network error, clients should always verify that the request didn't actually reach the service before
+ * retrying.
+ */
+export class NetworkError extends WdkError {
+  /**
+   * Creates a new network error.
+   *
+   * @param {string} message - The error's message.
+   * @param {ErrorOptions} options - The error's options.
+   */
+  constructor (message, options) {
+    super(message, options)
+
+    this.name = 'NetworkError'
   }
 }
 

@@ -26,6 +26,7 @@ import { NotImplementedError } from './errors.js'
 /** @typedef {import('./errors.js').BorrowErrorReason} BorrowErrorReason */
 /** @typedef {import('./errors.js').InvalidTokenError} InvalidTokenError */
 /** @typedef {import('./errors.js').MaximumFeeExceededError} MaximumFeeExceededError */
+/** @typedef {import('./errors.js').NetworkError} NetworkError */
 /** @typedef {import('./errors.js').ReadOnlyAccountRequiredError} ReadOnlyAccountRequiredError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
 /** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
@@ -111,6 +112,7 @@ export class ILendingProtocol {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it, before the supply reaches the network. See {@link ProviderErrorReason} for the list of possible
    *   reasons.
@@ -133,6 +135,7 @@ export class ILendingProtocol {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {SupplyError} If the supply would fail at the network or protocol level, either because the blockchain or
@@ -154,6 +157,7 @@ export class ILendingProtocol {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it, before the withdraw reaches the network. See {@link ProviderErrorReason} for the list of possible
    *   reasons.
@@ -176,6 +180,7 @@ export class ILendingProtocol {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {WithdrawError} If the withdraw would fail at the network or protocol level, either because the blockchain
@@ -197,6 +202,7 @@ export class ILendingProtocol {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it, before the borrow reaches the network. See {@link ProviderErrorReason} for the list of possible
    *   reasons.
@@ -219,6 +225,7 @@ export class ILendingProtocol {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {BorrowError} If the borrow would fail at the network or protocol level, either because the blockchain or
@@ -240,6 +247,7 @@ export class ILendingProtocol {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it, before the repay reaches the network. See {@link ProviderErrorReason} for the list of possible
    *   reasons.
@@ -262,6 +270,7 @@ export class ILendingProtocol {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {RepayError} If the repay would fail at the network or protocol level, either because the blockchain or the
@@ -322,6 +331,7 @@ export default class LendingProtocol {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it, before the supply reaches the network. See {@link ProviderErrorReason} for the list of possible
    *   reasons.
@@ -344,6 +354,7 @@ export default class LendingProtocol {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {SupplyError} If the supply would fail at the network or protocol level, either because the blockchain or
@@ -366,6 +377,7 @@ export default class LendingProtocol {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it, before the withdraw reaches the network. See {@link ProviderErrorReason} for the list of possible
    *   reasons.
@@ -388,6 +400,7 @@ export default class LendingProtocol {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {WithdrawError} If the withdraw would fail at the network or protocol level, either because the blockchain
@@ -410,6 +423,7 @@ export default class LendingProtocol {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it, before the borrow reaches the network. See {@link ProviderErrorReason} for the list of possible
    *   reasons.
@@ -432,6 +446,7 @@ export default class LendingProtocol {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {BorrowError} If the borrow would fail at the network or protocol level, either because the blockchain or
@@ -454,6 +469,7 @@ export default class LendingProtocol {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it, before the repay reaches the network. See {@link ProviderErrorReason} for the list of possible
    *   reasons.
@@ -476,6 +492,7 @@ export default class LendingProtocol {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {RepayError} If the repay would fail at the network or protocol level, either because the blockchain or the

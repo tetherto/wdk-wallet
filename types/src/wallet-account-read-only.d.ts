@@ -25,6 +25,7 @@ export interface IWalletAccountReadOnly extends IWalletAccountReadOnlySimple {
      * @throws {ValueError} If the transaction is not valid.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {TransactionError} If the transaction would fail at the network level, either because the blockchain would
@@ -41,6 +42,7 @@ export interface IWalletAccountReadOnly extends IWalletAccountReadOnlySimple {
      * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {TransferError} If the transfer would fail at the network level, either because the blockchain would reject
@@ -140,6 +142,7 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      * @returns {Promise<bigint>} The native token balance.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -154,6 +157,7 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -167,6 +171,7 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      * @throws {ValueError} If the transaction is not valid.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {TransactionError} If the transaction would fail at the network level, either because the blockchain would
@@ -184,6 +189,7 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {TransferError} If the transfer would fail at the network level, either because the blockchain would reject
@@ -200,6 +206,7 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      * @throws {ValueError} If the hash is not valid.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -214,6 +221,7 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      * @throws {NoSuchElementError} If no transaction has been found for the given hash.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -233,6 +241,7 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      * @throws {ValueError} If the hash is not a valid identifier.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {TimeoutError} If the operation times out.

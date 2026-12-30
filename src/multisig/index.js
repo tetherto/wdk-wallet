@@ -42,4 +42,4 @@ export { IMultisigMessageSigningReadOnly } from './multisig-message-signing-read
 
 export { IMultisigMessageSigning } from './multisig-message-signing.js'
 
-export { AccountNotOwnerError, ConfigurationError, MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, TransactionError, TransactionErrorReason, ThresholdNotMetError, ValueError, WdkError } from './errors.js'
+export { AccountNotOwnerError, ConfigurationError, MaximumFeeExceededError, NetworkError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, TransactionError, TransactionErrorReason, ThresholdNotMetError, ValueError, WdkError } from './errors.js'

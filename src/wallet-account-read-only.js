@@ -15,7 +15,7 @@
 
 import { IWalletAccountReadOnlySimple } from './wallet-account-read-only-simple.js'
 
-import { AssertionError, NoSuchElementError, NotImplementedError, ProviderError, TimeoutError, UnsupportedOperationError } from './errors.js'
+import { AssertionError, NetworkError, NoSuchElementError, NotImplementedError, ProviderError, TimeoutError, UnsupportedOperationError } from './errors.js'
 
 /** @typedef {import('./wallet-account-read-only-simple.js').Finality} Finality */
 /** @typedef {import('./wallet-account-read-only-simple.js').TransactionReceipt} TransactionReceipt */
@@ -100,6 +100,7 @@ export class IWalletAccountReadOnly extends IWalletAccountReadOnlySimple {
    * @throws {ValueError} If the transaction is not valid.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {TransactionError} If the transaction would fail at the network level, either because the blockchain would
@@ -119,6 +120,7 @@ export class IWalletAccountReadOnly extends IWalletAccountReadOnlySimple {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {TransferError} If the transfer would fail at the network level, either because the blockchain would reject
@@ -255,6 +257,7 @@ export default class WalletAccountReadOnly {
    * @returns {Promise<bigint>} The native token balance.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -272,6 +275,7 @@ export default class WalletAccountReadOnly {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -288,6 +292,7 @@ export default class WalletAccountReadOnly {
    * @throws {ValueError} If the transaction is not valid.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {TransactionError} If the transaction would fail at the network level, either because the blockchain would
@@ -308,6 +313,7 @@ export default class WalletAccountReadOnly {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {TransferError} If the transfer would fail at the network level, either because the blockchain would reject
@@ -327,6 +333,7 @@ export default class WalletAccountReadOnly {
    * @throws {ValueError} If the hash is not valid.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -344,6 +351,7 @@ export default class WalletAccountReadOnly {
    * @throws {NoSuchElementError} If no transaction has been found for the given hash.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -366,6 +374,7 @@ export default class WalletAccountReadOnly {
    * @throws {ValueError} If the hash is not a valid identifier.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {TimeoutError} If the operation times out.
@@ -391,7 +400,7 @@ export default class WalletAccountReadOnly {
       } catch (error) {
         if (error instanceof NoSuchElementError) {
           errorStreak = 0
-        } else if (error instanceof ProviderError) {
+        } else if (error instanceof NetworkError || error instanceof ProviderError) {
           if (++errorStreak > maxPollErrors) {
             throw error
           }
