@@ -98,6 +98,11 @@ export { ConfigurationError, DisposalError, InvalidTokenError, MaximumFeeExceede
  */
 export const SwapErrorReason = /** @type {const} */ ({
   /**
+   * Thrown when the swap fails and the network or the protocol doesn't expose enough information to determine the
+   * actual cause of the error.
+   */
+  UNKNOWN: 'UNKNOWN',
+  /**
    * Thrown when the account doesn't have enough native tokens to cover the costs of the swap.
    */
   INSUFFICIENT_BALANCE: 'INSUFFICIENT_BALANCE',
@@ -153,6 +158,11 @@ export const SwapErrorReason = /** @type {const} */ ({
  */
 export const BridgeErrorReason = /** @type {const} */ ({
   /**
+   * Thrown when the bridge fails and the network or the protocol doesn't expose enough information to determine the
+   * actual cause of the error.
+   */
+  UNKNOWN: 'UNKNOWN',
+  /**
    * Thrown when the account doesn't have enough native tokens to cover the costs of the bridge.
    */
   INSUFFICIENT_BALANCE: 'INSUFFICIENT_BALANCE',
@@ -198,6 +208,11 @@ export const BridgeErrorReason = /** @type {const} */ ({
  * Enum for supply error reasons.
  */
 export const SupplyErrorReason = /** @type {const} */ ({
+  /**
+   * Thrown when the supply fails and the network or the protocol doesn't expose enough information to determine the
+   * actual cause of the error.
+   */
+  UNKNOWN: 'UNKNOWN',
   /**
    * Thrown when the account doesn't have enough native tokens to cover the costs of the supply.
    */
@@ -247,6 +262,11 @@ export const SupplyErrorReason = /** @type {const} */ ({
  * Enum for withdraw error reasons.
  */
 export const WithdrawErrorReason = /** @type {const} */ ({
+  /**
+   * Thrown when the withdraw fails and the network or the protocol doesn't expose enough information to determine the
+   * actual cause of the error.
+   */
+  UNKNOWN: 'UNKNOWN',
   /**
    * Thrown when the account doesn't have enough native tokens to cover the costs of the withdraw.
    */
@@ -303,6 +323,11 @@ export const WithdrawErrorReason = /** @type {const} */ ({
  */
 export const BorrowErrorReason = /** @type {const} */ ({
   /**
+   * Thrown when the borrow fails and the network or the protocol doesn't expose enough information to determine the
+   * actual cause of the error.
+   */
+  UNKNOWN: 'UNKNOWN',
+  /**
    * Thrown when the account doesn't have enough native tokens to cover the costs of the borrow.
    */
   INSUFFICIENT_BALANCE: 'INSUFFICIENT_BALANCE',
@@ -357,6 +382,11 @@ export const BorrowErrorReason = /** @type {const} */ ({
  */
 export const RepayErrorReason = /** @type {const} */ ({
   /**
+   * Thrown when the repay fails and the network or the protocol doesn't expose enough information to determine the
+   * actual cause of the error.
+   */
+  UNKNOWN: 'UNKNOWN',
+  /**
    * Thrown when the account doesn't have enough native tokens to cover the costs of the repay.
    */
   INSUFFICIENT_BALANCE: 'INSUFFICIENT_BALANCE',
@@ -406,6 +436,11 @@ export const RepayErrorReason = /** @type {const} */ ({
  */
 export const BuyErrorReason = /** @type {const} */ ({
   /**
+   * Thrown when the purchase fails and the protocol doesn't expose enough information to determine the actual cause of
+   * the error.
+   */
+  UNKNOWN: 'UNKNOWN',
+  /**
    * Thrown when the amount to buy is lower than the minimum currently accepted by the protocol for the given pair of
    * crypto asset and fiat currency.
    */
@@ -438,6 +473,11 @@ export const BuyErrorReason = /** @type {const} */ ({
  */
 export const SellErrorReason = /** @type {const} */ ({
   /**
+   * Thrown when the sale fails and the protocol doesn't expose enough information to determine the actual cause of the
+   * error.
+   */
+  UNKNOWN: 'UNKNOWN',
+  /**
    * Thrown when the amount to sell is lower than the minimum currently accepted by the protocol for the given pair of
    * crypto asset and fiat currency.
    */
@@ -469,6 +509,11 @@ export const SellErrorReason = /** @type {const} */ ({
  * Enum for swidge error reasons.
  */
 export const SwidgeErrorReason = /** @type {const} */ ({
+  /**
+   * Thrown when the swidge fails and the network or the protocol doesn't expose enough information to determine the
+   * actual cause of the error.
+   */
+  UNKNOWN: 'UNKNOWN',
   /**
    * Thrown when the account doesn't have enough native tokens to cover the costs of the swidge.
    */
@@ -524,6 +569,11 @@ export const SwidgeErrorReason = /** @type {const} */ ({
  * Enum for SDA error reasons.
  */
 export const SdaErrorReason = /** @type {const} */ ({
+  /**
+   * Thrown when the operation fails and the protocol doesn't expose enough information to determine the actual cause of
+   * the error.
+   */
+  UNKNOWN: 'UNKNOWN',
   /**
    * Thrown when the amount to deposit is lower than the minimum the protocol currently allows for the route.
    */

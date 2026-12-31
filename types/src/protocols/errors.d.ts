@@ -3,6 +3,11 @@
  */
 export const SwapErrorReason: {
     /**
+     * Thrown when the swap fails and the network or the protocol doesn't expose enough information to determine the
+     * actual cause of the error.
+     */
+    readonly UNKNOWN: "UNKNOWN";
+    /**
      * Thrown when the account doesn't have enough native tokens to cover the costs of the swap.
      */
     readonly INSUFFICIENT_BALANCE: "INSUFFICIENT_BALANCE";
@@ -56,6 +61,11 @@ export type SwapErrorReason = (typeof SwapErrorReason)[keyof typeof SwapErrorRea
  */
 export const BridgeErrorReason: {
     /**
+     * Thrown when the bridge fails and the network or the protocol doesn't expose enough information to determine the
+     * actual cause of the error.
+     */
+    readonly UNKNOWN: "UNKNOWN";
+    /**
      * Thrown when the account doesn't have enough native tokens to cover the costs of the bridge.
      */
     readonly INSUFFICIENT_BALANCE: "INSUFFICIENT_BALANCE";
@@ -99,6 +109,11 @@ export type BridgeErrorReason = (typeof BridgeErrorReason)[keyof typeof BridgeEr
  * Enum for supply error reasons.
  */
 export const SupplyErrorReason: {
+    /**
+     * Thrown when the supply fails and the network or the protocol doesn't expose enough information to determine the
+     * actual cause of the error.
+     */
+    readonly UNKNOWN: "UNKNOWN";
     /**
      * Thrown when the account doesn't have enough native tokens to cover the costs of the supply.
      */
@@ -146,6 +161,11 @@ export type SupplyErrorReason = (typeof SupplyErrorReason)[keyof typeof SupplyEr
  * Enum for withdraw error reasons.
  */
 export const WithdrawErrorReason: {
+    /**
+     * Thrown when the withdraw fails and the network or the protocol doesn't expose enough information to determine the
+     * actual cause of the error.
+     */
+    readonly UNKNOWN: "UNKNOWN";
     /**
      * Thrown when the account doesn't have enough native tokens to cover the costs of the withdraw.
      */
@@ -200,6 +220,11 @@ export type WithdrawErrorReason = (typeof WithdrawErrorReason)[keyof typeof With
  */
 export const BorrowErrorReason: {
     /**
+     * Thrown when the borrow fails and the network or the protocol doesn't expose enough information to determine the
+     * actual cause of the error.
+     */
+    readonly UNKNOWN: "UNKNOWN";
+    /**
      * Thrown when the account doesn't have enough native tokens to cover the costs of the borrow.
      */
     readonly INSUFFICIENT_BALANCE: "INSUFFICIENT_BALANCE";
@@ -252,6 +277,11 @@ export type BorrowErrorReason = (typeof BorrowErrorReason)[keyof typeof BorrowEr
  */
 export const RepayErrorReason: {
     /**
+     * Thrown when the repay fails and the network or the protocol doesn't expose enough information to determine the
+     * actual cause of the error.
+     */
+    readonly UNKNOWN: "UNKNOWN";
+    /**
      * Thrown when the account doesn't have enough native tokens to cover the costs of the repay.
      */
     readonly INSUFFICIENT_BALANCE: "INSUFFICIENT_BALANCE";
@@ -299,6 +329,11 @@ export type RepayErrorReason = (typeof RepayErrorReason)[keyof typeof RepayError
  */
 export const BuyErrorReason: {
     /**
+     * Thrown when the purchase fails and the protocol doesn't expose enough information to determine the actual cause of
+     * the error.
+     */
+    readonly UNKNOWN: "UNKNOWN";
+    /**
      * Thrown when the amount to buy is lower than the minimum currently accepted by the protocol for the given pair of
      * crypto asset and fiat currency.
      */
@@ -329,6 +364,11 @@ export type BuyErrorReason = (typeof BuyErrorReason)[keyof typeof BuyErrorReason
  */
 export const SellErrorReason: {
     /**
+     * Thrown when the sale fails and the protocol doesn't expose enough information to determine the actual cause of the
+     * error.
+     */
+    readonly UNKNOWN: "UNKNOWN";
+    /**
      * Thrown when the amount to sell is lower than the minimum currently accepted by the protocol for the given pair of
      * crypto asset and fiat currency.
      */
@@ -358,6 +398,11 @@ export type SellErrorReason = (typeof SellErrorReason)[keyof typeof SellErrorRea
  * Enum for swidge error reasons.
  */
 export const SwidgeErrorReason: {
+    /**
+     * Thrown when the swidge fails and the network or the protocol doesn't expose enough information to determine the
+     * actual cause of the error.
+     */
+    readonly UNKNOWN: "UNKNOWN";
     /**
      * Thrown when the account doesn't have enough native tokens to cover the costs of the swidge.
      */
@@ -411,6 +456,11 @@ export type SwidgeErrorReason = (typeof SwidgeErrorReason)[keyof typeof SwidgeEr
  * Enum for SDA error reasons.
  */
 export const SdaErrorReason: {
+    /**
+     * Thrown when the operation fails and the protocol doesn't expose enough information to determine the actual cause of
+     * the error.
+     */
+    readonly UNKNOWN: "UNKNOWN";
     /**
      * Thrown when the amount to deposit is lower than the minimum the protocol currently allows for the route.
      */

@@ -98,6 +98,11 @@ export const ProviderErrorReason = /** @type {const} */ ({
  */
 export const TransactionErrorReason = /** @type {const} */ ({
   /**
+   * Thrown when the transaction fails and the network doesn't expose enough information to determine the actual cause
+   * of the error.
+   */
+  UNKNOWN: 'UNKNOWN',
+  /**
    * Thrown when the account doesn't have enough native tokens to cover the costs of the transaction, including both
    * value and fees.
    */
@@ -130,6 +135,11 @@ export const TransactionErrorReason = /** @type {const} */ ({
  * Enum for transfer error reasons.
  */
 export const TransferErrorReason = /** @type {const} */ ({
+  /**
+   * Thrown when the transfer fails and the network doesn't expose enough information to determine the actual cause of
+   * the error.
+   */
+  UNKNOWN: 'UNKNOWN',
   /**
    * Thrown when the account doesn't have enough native tokens to cover the costs of the transfer.
    */
