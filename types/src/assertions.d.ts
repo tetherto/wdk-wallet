@@ -15,3 +15,4 @@ export function assertAmount(amount: number | bigint, name: string, options?: {
     positive?: boolean;
     integer?: boolean;
 }): void;
+export type ValueError = import("./errors.js").ValueError;

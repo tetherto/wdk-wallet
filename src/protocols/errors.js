@@ -13,9 +13,9 @@
 // limitations under the License.
 'use strict'
 
-import { ConfigurationError, DisposalError, InvalidTokenError, MaximumFeeExceededError, NetworkError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, UnsupportedOperationError, ValueError, WdkError } from '../errors.js'
+import { ConfigurationError, DisposalError, InvalidTokenError, MaximumFeeExceededError, NetworkError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, TimeoutError, UnsupportedOperationError, ValueError, WdkError } from '../errors.js'
 
-export { ConfigurationError, DisposalError, InvalidTokenError, MaximumFeeExceededError, NetworkError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, UnsupportedOperationError, ValueError, WdkError }
+export { ConfigurationError, DisposalError, InvalidTokenError, MaximumFeeExceededError, NetworkError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, TimeoutError, UnsupportedOperationError, ValueError, WdkError }
 
 /** @typedef {import('../errors.js').ModuleId} ModuleId */
 /** @typedef {import('../errors.js').Reason} Reason */

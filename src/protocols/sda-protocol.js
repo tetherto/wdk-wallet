@@ -30,6 +30,7 @@ import { NotImplementedError, UnsupportedOperationError } from './errors.js'
 /** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
 /** @typedef {import('./errors.js').SdaError} SdaError */
 /** @typedef {import('./errors.js').SdaErrorReason} SdaErrorReason */
+/** @typedef {import('./errors.js').TimeoutError} TimeoutError */
 /** @typedef {import('./errors.js').ValueError} ValueError */
 
 /**
@@ -257,6 +258,7 @@ export class ISdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -276,6 +278,7 @@ export class ISdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {SdaError} If the protocol would reject the deposit. See {@link SdaErrorReason} for the list of possible
@@ -299,6 +302,7 @@ export class ISdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
@@ -323,6 +327,7 @@ export class ISdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
@@ -345,6 +350,7 @@ export class ISdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -365,6 +371,7 @@ export class ISdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
@@ -385,6 +392,7 @@ export class ISdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -404,6 +412,7 @@ export class ISdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -422,6 +431,7 @@ export class ISdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -442,6 +452,7 @@ export class ISdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
@@ -465,6 +476,7 @@ export class ISdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {SdaError} If the protocol rejects the operation. See {@link SdaErrorReason} for the list of possible
@@ -535,6 +547,7 @@ export default class SdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -554,6 +567,7 @@ export default class SdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {SdaError} If the protocol would reject the deposit. See {@link SdaErrorReason} for the list of possible
@@ -578,6 +592,7 @@ export default class SdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
@@ -602,6 +617,7 @@ export default class SdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
@@ -624,6 +640,7 @@ export default class SdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -644,6 +661,7 @@ export default class SdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
@@ -664,6 +682,7 @@ export default class SdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -683,6 +702,7 @@ export default class SdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -701,6 +721,7 @@ export default class SdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -721,6 +742,7 @@ export default class SdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {SdaError} If the protocol rejects the operation, or the deposit address can't be verified. See
@@ -744,6 +766,7 @@ export default class SdaProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {SdaError} If the protocol rejects the operation. See {@link SdaErrorReason} for the list of possible

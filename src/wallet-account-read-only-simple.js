@@ -141,6 +141,7 @@ export class IWalletAccountReadOnlySimple {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -158,6 +159,7 @@ export class IWalletAccountReadOnlySimple {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -175,6 +177,7 @@ export class IWalletAccountReadOnlySimple {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -192,6 +195,7 @@ export class IWalletAccountReadOnlySimple {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -209,9 +213,9 @@ export class IWalletAccountReadOnlySimple {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
-   * @throws {TimeoutError} If the operation times out.
    */
   async waitForTransaction (hash, options) {
     throw new NotImplementedError('waitForTransaction(hash, options)')

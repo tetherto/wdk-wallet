@@ -26,6 +26,7 @@ import { NotImplementedError } from './errors.js'
 /** @typedef {import('./errors.js').NoSuchElementError} NoSuchElementError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
 /** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
+/** @typedef {import('./errors.js').TimeoutError} TimeoutError */
 /** @typedef {import('./errors.js').TransactionError} TransactionError */
 /** @typedef {import('./errors.js').TransactionErrorReason} TransactionErrorReason */
 /** @typedef {import('./errors.js').ValueError} ValueError */
@@ -64,6 +65,7 @@ export class IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySimple
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
   */
@@ -81,6 +83,7 @@ export class IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySimple
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -97,6 +100,7 @@ export class IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySimple
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -114,6 +118,7 @@ export class IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySimple
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {TransactionError} If the transaction would fail at the network level, either because the blockchain would

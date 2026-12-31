@@ -26,6 +26,7 @@ import { DisposalError, InvalidSignerError, NoSuchElementError, NotImplementedEr
 /** @typedef {import('./errors.js').NetworkError} NetworkError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
 /** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
+/** @typedef {import('./errors.js').TimeoutError} TimeoutError */
 
 /**
  * @typedef {Object} WalletConfig
@@ -276,6 +277,7 @@ export default class WalletManager {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   wallet manager's configuration.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */

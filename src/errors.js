@@ -70,8 +70,8 @@ export const ProviderErrorReason = /** @type {const} */ ({
    */
   FORBIDDEN: 'FORBIDDEN',
   /**
-   * Thrown when the provider doesn't complete a request within the time limit (e.g., the client's request timeout
-   * elapses, or the provider replies with a 408 http status code).
+   * Thrown when the request fails due to a server-side timeout (e.g., the provider replies with a 408 http status
+   * code).
    */
   REQUEST_TIMEOUT: 'REQUEST_TIMEOUT',
   /**
@@ -460,7 +460,8 @@ export class MaximumFeeExceededError extends WdkError {
 }
 
 /**
- * Thrown when an operation times out.
+ * Thrown when a request to an external service fails due to a client-side timeout. If a non-idempotent operation throws
+ * a timeout error, clients should always verify that the request didn't actually reach the service before retrying.
  */
 export class TimeoutError extends WdkError {
   /**

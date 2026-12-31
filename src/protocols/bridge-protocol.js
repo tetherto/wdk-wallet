@@ -30,6 +30,7 @@ import { NotImplementedError } from './errors.js'
 /** @typedef {import('./errors.js').ReadOnlyAccountRequiredError} ReadOnlyAccountRequiredError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
 /** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
+/** @typedef {import('./errors.js').TimeoutError} TimeoutError */
 /** @typedef {import('./errors.js').ValueError} ValueError */
 
 /**
@@ -66,6 +67,7 @@ export class IBridgeOperations {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it, before the bridge reaches the network. See {@link ProviderErrorReason} for the list of possible
    *   reasons.
@@ -89,6 +91,7 @@ export class IBridgeOperations {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {BridgeError} If the bridge would fail at the network or protocol level, either because the blockchain or
@@ -172,6 +175,7 @@ export default class BridgeProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it, before the bridge reaches the network. See {@link ProviderErrorReason} for the list of possible
    *   reasons.
@@ -195,6 +199,7 @@ export default class BridgeProtocol {
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {BridgeError} If the bridge would fail at the network or protocol level, either because the blockchain or

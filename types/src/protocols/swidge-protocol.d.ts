@@ -23,6 +23,7 @@ export interface ISwidgeProtocol extends ISwapOperations, IBridgeOperations {
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
      * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {SwidgeError} If the swidge would fail at the network or protocol level, either because the blockchain or
@@ -43,6 +44,7 @@ export interface ISwidgeProtocol extends ISwapOperations, IBridgeOperations {
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
      * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it, before the swidge reaches the network. See {@link ProviderErrorReason} for the list of possible
      *   reasons.
@@ -63,6 +65,7 @@ export interface ISwidgeProtocol extends ISwapOperations, IBridgeOperations {
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
      * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -74,6 +77,7 @@ export interface ISwidgeProtocol extends ISwapOperations, IBridgeOperations {
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
      * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -86,6 +90,7 @@ export interface ISwidgeProtocol extends ISwapOperations, IBridgeOperations {
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
      * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -152,6 +157,7 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol {
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
      * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it, before the swap reaches the network. See {@link ProviderErrorReason} for the list of possible
      *   reasons.
@@ -171,6 +177,7 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol {
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
      * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {SwapError} If the swap would fail at the network or protocol level, either because the blockchain or the
@@ -190,6 +197,7 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol {
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
      * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it, before the bridge reaches the network. See {@link ProviderErrorReason} for the list of possible
      *   reasons.
@@ -210,6 +218,7 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol {
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
      * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {BridgeError} If the bridge would fail at the network or protocol level, either because the blockchain or
@@ -231,6 +240,7 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol {
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
      * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {SwidgeError} If the swidge would fail at the network or protocol level, either because the blockchain or
@@ -252,6 +262,7 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol {
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
      * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it, before the swidge reaches the network. See {@link ProviderErrorReason} for the list of possible
      *   reasons.
@@ -273,6 +284,7 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol {
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
      * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -285,6 +297,7 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol {
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
      * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -298,6 +311,7 @@ export default abstract class SwidgeProtocol implements ISwidgeProtocol {
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
      * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -312,6 +326,7 @@ export type IBridgeOperations = import("./bridge-protocol.js").IBridgeOperations
 export type BridgeOptions = import("./bridge-protocol.js").BridgeOptions;
 export type BridgeResult = import("./bridge-protocol.js").BridgeResult;
 export type AccountRequiredError = import("./errors.js").AccountRequiredError;
+export type BridgeError = import("./errors.js").BridgeError;
 export type BridgeErrorReason = import("./errors.js").BridgeErrorReason;
 export type ConfigurationError = import("./errors.js").ConfigurationError;
 export type DisposalError = import("./errors.js").DisposalError;
@@ -322,8 +337,11 @@ export type NoSuchElementError = import("./errors.js").NoSuchElementError;
 export type ReadOnlyAccountRequiredError = import("./errors.js").ReadOnlyAccountRequiredError;
 export type ProviderError = import("./errors.js").ProviderError;
 export type ProviderErrorReason = import("./errors.js").ProviderErrorReason;
+export type SwapError = import("./errors.js").SwapError;
 export type SwapErrorReason = import("./errors.js").SwapErrorReason;
+export type SwidgeError = import("./errors.js").SwidgeError;
 export type SwidgeErrorReason = import("./errors.js").SwidgeErrorReason;
+export type TimeoutError = import("./errors.js").TimeoutError;
 export type ValueError = import("./errors.js").ValueError;
 export type SwidgeStatus = "pending" | "action-required" | "completed" | "failed" | "refund-pending" | "refunded" | "cancelled" | "expired" | "partial";
 export type SwidgeFeeType = "network" | "protocol" | "affiliate" | "other";
