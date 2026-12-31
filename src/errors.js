@@ -346,7 +346,7 @@ export class NetworkError extends WdkError {
    * Creates a new network error.
    *
    * @param {string} message - The error's message.
-   * @param {ErrorOptions} options - The error's options.
+   * @param {ErrorOptions} [options] - The error's options.
    */
   constructor (message, options) {
     super(message, options)
@@ -460,7 +460,7 @@ export class MaximumFeeExceededError extends WdkError {
    * Creates a new maximum fee exceeded error.
    *
    * @param {string} message - The error's message.
-   * @param {ErrorOptions} options - The error's options.
+   * @param {ErrorOptions} [options] - The error's options.
    */
   constructor (message, options) {
     super(message, options)
@@ -478,9 +478,10 @@ export class TimeoutError extends WdkError {
    * Create a new timeout error.
    *
    * @param {string} message - The error's message.
+   * @param {ErrorOptions} [options] - The error's options.
    */
-  constructor (message) {
-    super(message)
+  constructor (message, options) {
+    super(message, options)
 
     this.name = 'TimeoutError'
   }

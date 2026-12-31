@@ -240,9 +240,9 @@ export class NetworkError extends WdkError {
      * Creates a new network error.
      *
      * @param {string} message - The error's message.
-     * @param {ErrorOptions} options - The error's options.
+     * @param {ErrorOptions} [options] - The error's options.
      */
-    constructor(message: string, options: ErrorOptions);
+    constructor(message: string, options?: ErrorOptions);
 }
 /**
  * Thrown when an error occurs while sending a request to a provider, or the provider itself fails to handle it, before
@@ -329,9 +329,9 @@ export class MaximumFeeExceededError extends WdkError {
      * Creates a new maximum fee exceeded error.
      *
      * @param {string} message - The error's message.
-     * @param {ErrorOptions} options - The error's options.
+     * @param {ErrorOptions} [options] - The error's options.
      */
-    constructor(message: string, options: ErrorOptions);
+    constructor(message: string, options?: ErrorOptions);
 }
 /**
  * Thrown when a request to an external service fails due to a client-side timeout. If a non-idempotent operation throws
@@ -342,8 +342,9 @@ export class TimeoutError extends WdkError {
      * Create a new timeout error.
      *
      * @param {string} message - The error's message.
+     * @param {ErrorOptions} [options] - The error's options.
      */
-    constructor(message: string);
+    constructor(message: string, options?: ErrorOptions);
 }
 /**
  * Thrown when an operation is attempted on an object that has been disposed.
