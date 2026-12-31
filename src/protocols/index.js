@@ -99,6 +99,9 @@ import SdaProtocol, { ISdaProtocol } from './sda-protocol.js'
 /** @typedef {import('./sda-protocol.js').SdaRecoveryOptions} SdaRecoveryOptions */
 /** @typedef {import('./sda-protocol.js').SdaRecoveryResult} SdaRecoveryResult */
 
+/** @typedef {import('./errors.js').ModuleId} ModuleId */
+/** @typedef {import('./errors.js').Reason} Reason */
+/** @typedef {import('./errors.js').CustomReason} CustomReason */
 /** @typedef {import('./errors.js').SwapErrorOptions} SwapErrorOptions */
 /** @typedef {import('./errors.js').BridgeErrorOptions} BridgeErrorOptions */
 /** @typedef {import('./errors.js').SupplyErrorOptions} SupplyErrorOptions */
@@ -112,4 +115,4 @@ import SdaProtocol, { ISdaProtocol } from './sda-protocol.js'
 
 export { SwapProtocol, ISwapProtocol, BridgeProtocol, IBridgeProtocol, LendingProtocol, ILendingProtocol, FiatProtocol, IFiatProtocol, SwidgeProtocol, ISwidgeProtocol, SdaProtocol, ISdaProtocol }
 
-export { AccountRequiredError, BorrowError, BorrowErrorReason, BridgeError, BridgeErrorReason, BuyError, BuyErrorReason, ConfigurationError, DisposalError, InvalidTokenError, MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, ReadOnlyAccountRequiredError, RepayError, RepayErrorReason, SdaError, SdaErrorReason, SellError, SellErrorReason, SupplyError, SupplyErrorReason, SwapError, SwapErrorReason, SwidgeError, SwidgeErrorReason, UnsupportedOperationError, ValueError, WdkError, WithdrawError, WithdrawErrorReason } from './errors.js'
+export { AccountRequiredError, BorrowError, BorrowErrorReason, BridgeError, BridgeErrorReason, BuyError, BuyErrorReason, ConfigurationError, DisposalError, InvalidTokenError, MaximumFeeExceededError, NetworkError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, ReadOnlyAccountRequiredError, RepayError, RepayErrorReason, SdaError, SdaErrorReason, SellError, SellErrorReason, SupplyError, SupplyErrorReason, SwapError, SwapErrorReason, SwidgeError, SwidgeErrorReason, TimeoutError, UnsupportedOperationError, ValueError, WdkError, WithdrawError, WithdrawErrorReason } from './errors.js'

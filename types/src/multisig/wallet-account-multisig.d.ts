@@ -34,6 +34,8 @@ export interface IWalletAccountMultisig extends IWalletAccountReadOnlyMultisig, 
      * @throws {ValueError} If the transaction is not valid.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {AccountNotOwnerError} If the account is not an owner of the multisig wallet.
@@ -76,6 +78,8 @@ export interface IWalletAccountMultisig extends IWalletAccountReadOnlyMultisig, 
      * @throws {NoSuchElementError} If no proposal exists for the given id.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it, before the transaction reaches the network. See {@link ProviderErrorReason} for the list of
      *   possible reasons.
@@ -95,9 +99,11 @@ export type MultisigProposal = import("./wallet-account-read-only-multisig.js").
 export type AccountNotOwnerError = import("./errors.js").AccountNotOwnerError;
 export type ConfigurationError = import("./errors.js").ConfigurationError;
 export type MaximumFeeExceededError = import("./errors.js").MaximumFeeExceededError;
+export type NetworkError = import("./errors.js").NetworkError;
 export type NoSuchElementError = import("./errors.js").NoSuchElementError;
 export type ProviderError = import("./errors.js").ProviderError;
 export type ProviderErrorReason = import("./errors.js").ProviderErrorReason;
+export type TimeoutError = import("./errors.js").TimeoutError;
 export type TransactionError = import("./errors.js").TransactionError;
 export type TransactionErrorReason = import("./errors.js").TransactionErrorReason;
 export type ThresholdNotMetError = import("./errors.js").ThresholdNotMetError;

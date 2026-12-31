@@ -19,8 +19,10 @@ import { NotImplementedError } from './errors.js'
 
 /** @typedef {import('./errors.js').AccountNotOwnerError} AccountNotOwnerError */
 /** @typedef {import('./errors.js').ConfigurationError} ConfigurationError */
+/** @typedef {import('./errors.js').NetworkError} NetworkError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
 /** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
+/** @typedef {import('./errors.js').TimeoutError} TimeoutError */
 /** @typedef {import('./errors.js').ValueError} ValueError */
 
 /**
@@ -43,6 +45,8 @@ export class IMultisigOwnerManagement {
    * @throws {ValueError} If the address or options are not valid.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {AccountNotOwnerError} If the account is not an owner of the multisig wallet.
@@ -60,6 +64,8 @@ export class IMultisigOwnerManagement {
    * @throws {ValueError} If the address or options are not valid.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {AccountNotOwnerError} If the account is not an owner of the multisig wallet.
@@ -77,6 +83,8 @@ export class IMultisigOwnerManagement {
    * @throws {ValueError} If the addresses are not valid.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {AccountNotOwnerError} If the account is not an owner of the multisig wallet.
@@ -93,6 +101,8 @@ export class IMultisigOwnerManagement {
    * @throws {ValueError} If the threshold is not valid.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {AccountNotOwnerError} If the account is not an owner of the multisig wallet.

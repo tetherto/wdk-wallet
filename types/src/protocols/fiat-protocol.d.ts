@@ -15,6 +15,8 @@ export interface IFiatProtocol {
      * @throws {ValueError} If the buy options are not valid.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {BuyError} If the protocol rejects the purchase. See {@link BuyErrorReason} for the list of possible
@@ -31,6 +33,8 @@ export interface IFiatProtocol {
      * @throws {ValueError} If the buy options are not valid.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {BuyError} If the protocol rejects the purchase. See {@link BuyErrorReason} for the list of possible
@@ -47,6 +51,8 @@ export interface IFiatProtocol {
      * @throws {ValueError} If the sell options are not valid.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {SellError} If the protocol rejects the sale. See {@link SellErrorReason} for the list of possible reasons.
@@ -62,6 +68,8 @@ export interface IFiatProtocol {
      * @throws {ValueError} If the buy options are not valid.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {SellError} If the protocol rejects the sale. See {@link SellErrorReason} for the list of possible reasons.
@@ -77,6 +85,8 @@ export interface IFiatProtocol {
      * @throws {NoSuchElementError} If no transaction exists for the given id.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -87,6 +97,8 @@ export interface IFiatProtocol {
      * @returns {Promise<SupportedCryptoAsset[]>} An array of supported crypto assets.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -97,6 +109,8 @@ export interface IFiatProtocol {
      * @returns {Promise<SupportedFiatCurrency[]>} An array of supported fiat currencies.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -107,6 +121,8 @@ export interface IFiatProtocol {
      * @returns {Promise<SupportedCountry[]>} An array of supported countries.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -161,6 +177,8 @@ export default abstract class FiatProtocol implements IFiatProtocol {
      * @throws {ValueError} If the buy options are not valid.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {BuyError} If the protocol rejects the purchase. See {@link BuyErrorReason} for the list of possible
@@ -178,6 +196,8 @@ export default abstract class FiatProtocol implements IFiatProtocol {
      * @throws {ValueError} If the buy options are not valid.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {BuyError} If the protocol rejects the purchase. See {@link BuyErrorReason} for the list of possible
@@ -195,6 +215,8 @@ export default abstract class FiatProtocol implements IFiatProtocol {
      * @throws {ValueError} If the sell options are not valid.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {SellError} If the protocol rejects the sale. See {@link SellErrorReason} for the list of possible reasons.
@@ -211,6 +233,8 @@ export default abstract class FiatProtocol implements IFiatProtocol {
      * @throws {ValueError} If the buy options are not valid.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {SellError} If the protocol rejects the sale. See {@link SellErrorReason} for the list of possible reasons.
@@ -227,6 +251,8 @@ export default abstract class FiatProtocol implements IFiatProtocol {
      * @throws {NoSuchElementError} If no transaction exists for the given id.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -238,6 +264,8 @@ export default abstract class FiatProtocol implements IFiatProtocol {
      * @returns {Promise<SupportedCryptoAsset[]>} An array of supported crypto assets.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -249,6 +277,8 @@ export default abstract class FiatProtocol implements IFiatProtocol {
      * @returns {Promise<SupportedFiatCurrency[]>} An array of supported fiat currencies.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -260,6 +290,8 @@ export default abstract class FiatProtocol implements IFiatProtocol {
      * @returns {Promise<SupportedCountry[]>} An array of supported countries.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   configuration of the protocol or the account bound to it.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -273,12 +305,14 @@ export type DisposalError = import("./errors.js").DisposalError;
 export type BuyError = import("./errors.js").BuyError;
 export type BuyErrorReason = import("./errors.js").BuyErrorReason;
 export type MaximumFeeExceededError = import("./errors.js").MaximumFeeExceededError;
+export type NetworkError = import("./errors.js").NetworkError;
 export type NoSuchElementError = import("./errors.js").NoSuchElementError;
 export type ReadOnlyAccountRequiredError = import("./errors.js").ReadOnlyAccountRequiredError;
 export type ProviderError = import("./errors.js").ProviderError;
 export type ProviderErrorReason = import("./errors.js").ProviderErrorReason;
 export type SellError = import("./errors.js").SellError;
 export type SellErrorReason = import("./errors.js").SellErrorReason;
+export type TimeoutError = import("./errors.js").TimeoutError;
 export type ValueError = import("./errors.js").ValueError;
 /**
  * Standardized status for an on/off-ramp transaction.

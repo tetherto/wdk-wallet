@@ -33,12 +33,14 @@ import { BridgeError, NotImplementedError, SwapError, SwidgeError } from './erro
 /** @typedef {import('./errors.js').DisposalError} DisposalError */
 /** @typedef {import('./errors.js').InvalidTokenError} InvalidTokenError */
 /** @typedef {import('./errors.js').MaximumFeeExceededError} MaximumFeeExceededError */
+/** @typedef {import('./errors.js').NetworkError} NetworkError */
 /** @typedef {import('./errors.js').NoSuchElementError} NoSuchElementError */
 /** @typedef {import('./errors.js').ReadOnlyAccountRequiredError} ReadOnlyAccountRequiredError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
 /** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
 /** @typedef {import('./errors.js').SwapErrorReason} SwapErrorReason */
 /** @typedef {import('./errors.js').SwidgeErrorReason} SwidgeErrorReason */
+/** @typedef {import('./errors.js').TimeoutError} TimeoutError */
 /** @typedef {import('./errors.js').ValueError} ValueError */
 
 /**
@@ -190,6 +192,8 @@ export class ISwidgeProtocol {
    * @throws {InvalidTokenError} If the from or to tokens don't match an existing token on their respective chains.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {SwidgeError} If the swidge would fail at the network or protocol level, either because the blockchain or
@@ -212,6 +216,8 @@ export class ISwidgeProtocol {
    * @throws {InvalidTokenError} If the from or to tokens don't match an existing token on their respective chains.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it, before the swidge reaches the network. See {@link ProviderErrorReason} for the list of possible
    *   reasons.
@@ -234,6 +240,8 @@ export class ISwidgeProtocol {
    * @throws {NoSuchElementError} If no swidge exists for the given id.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -247,6 +255,8 @@ export class ISwidgeProtocol {
    * @returns {Promise<SwidgeSupportedChain[]>} The supported chains.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -261,6 +271,8 @@ export class ISwidgeProtocol {
    * @returns {Promise<SwidgeSupportedToken[]>} The supported tokens.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -335,6 +347,8 @@ export default class SwidgeProtocol {
    * @throws {InvalidTokenError} If the input or output tokens don't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it, before the swap reaches the network. See {@link ProviderErrorReason} for the list of possible
    *   reasons.
@@ -376,6 +390,8 @@ export default class SwidgeProtocol {
    * @throws {InvalidTokenError} If the input or output tokens don't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {SwapError} If the swap would fail at the network or protocol level, either because the blockchain or the
@@ -417,6 +433,8 @@ export default class SwidgeProtocol {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it, before the bridge reaches the network. See {@link ProviderErrorReason} for the list of possible
    *   reasons.
@@ -461,6 +479,8 @@ export default class SwidgeProtocol {
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {BridgeError} If the bridge would fail at the network or protocol level, either because the blockchain or
@@ -506,6 +526,8 @@ export default class SwidgeProtocol {
    * @throws {InvalidTokenError} If the from or to tokens don't match an existing token on their respective chains.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {SwidgeError} If the swidge would fail at the network or protocol level, either because the blockchain or
@@ -529,6 +551,8 @@ export default class SwidgeProtocol {
    * @throws {InvalidTokenError} If the from or to tokens don't match an existing token on their respective chains.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it, before the swidge reaches the network. See {@link ProviderErrorReason} for the list of possible
    *   reasons.
@@ -552,6 +576,8 @@ export default class SwidgeProtocol {
    * @throws {NoSuchElementError} If no swidge exists for the given id.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -566,6 +592,8 @@ export default class SwidgeProtocol {
    * @returns {Promise<SwidgeSupportedChain[]>} The supported chains.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
@@ -581,6 +609,8 @@ export default class SwidgeProtocol {
    * @returns {Promise<SwidgeSupportedToken[]>} The supported tokens.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   configuration of the protocol or the account bound to it.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
    * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
    *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */

@@ -13,58 +13,82 @@
 // limitations under the License.
 'use strict'
 
-import { ConfigurationError, DisposalError, InvalidTokenError, MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, UnsupportedOperationError, ValueError, WdkError } from '../errors.js'
+import { ConfigurationError, DisposalError, InvalidTokenError, MaximumFeeExceededError, NetworkError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, TimeoutError, UnsupportedOperationError, ValueError, WdkError } from '../errors.js'
 
-export { ConfigurationError, DisposalError, InvalidTokenError, MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, UnsupportedOperationError, ValueError, WdkError }
+export { ConfigurationError, DisposalError, InvalidTokenError, MaximumFeeExceededError, NetworkError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, TimeoutError, UnsupportedOperationError, ValueError, WdkError }
+
+/** @typedef {import('../errors.js').ModuleId} ModuleId */
+/** @typedef {import('../errors.js').Reason} Reason */
+/** @typedef {import('../errors.js').CustomReason} CustomReason */
 
 /**
  * @typedef {Object} SwapErrorOptions
- * @property {SwapErrorReason} reason - The error's reason.
+ * @property {SwapErrorReason | CustomReason} reason - The error's reason. It can be either one of the common reasons
+ *   found in {@link SwapErrorReason}, or if no common reason fits the exception, a custom reason defined by the
+ *   implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} BridgeErrorOptions
- * @property {BridgeErrorReason} reason - The error's reason.
+ * @property {BridgeErrorReason | CustomReason} reason - The error's reason. It can be either one of the common reasons
+ *   found in {@link BridgeErrorReason}, or if no common reason fits the exception, a custom reason defined by the
+ *   implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} SupplyErrorOptions
- * @property {SupplyErrorReason} reason - The error's reason.
+ * @property {SupplyErrorReason | CustomReason} reason - The error's reason. It can be either one of the common reasons
+ *   found in {@link SupplyErrorReason}, or if no common reason fits the exception, a custom reason defined by the
+ *   implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} WithdrawErrorOptions
- * @property {WithdrawErrorReason} reason - The error's reason.
+ * @property {WithdrawErrorReason | CustomReason} reason - The error's reason. It can be either one of the common
+ *   reasons found in {@link WithdrawErrorReason}, or if no common reason fits the exception, a custom reason defined by
+ *   the implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} BorrowErrorOptions
- * @property {BorrowErrorReason} reason - The error's reason.
+ * @property {BorrowErrorReason | CustomReason} reason - The error's reason. It can be either one of the common reasons
+ *   found in {@link BorrowErrorReason}, or if no common reason fits the exception, a custom reason defined by the
+ *   implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} RepayErrorOptions
- * @property {RepayErrorReason} reason - The error's reason.
+ * @property {RepayErrorReason | CustomReason} reason - The error's reason. It can be either one of the common reasons
+ *   found in {@link RepayErrorReason}, or if no common reason fits the exception, a custom reason defined by the
+ *   implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} BuyErrorOptions
- * @property {BuyErrorReason} reason - The error's reason.
+ * @property {BuyErrorReason | CustomReason} reason - The error's reason. It can be either one of the common reasons
+ *   found in {@link BuyErrorReason}, or if no common reason fits the exception, a custom reason defined by the
+ *   implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} SellErrorOptions
- * @property {SellErrorReason} reason - The error's reason.
+ * @property {SellErrorReason | CustomReason} reason - The error's reason. It can be either one of the common reasons
+ *   found in {@link SellErrorReason}, or if no common reason fits the exception, a custom reason defined by the
+ *   implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} SwidgeErrorOptions
- * @property {SwidgeErrorReason} reason - The error's reason.
+ * @property {SwidgeErrorReason | CustomReason} reason - The error's reason. It can be either one of the common reasons
+ *   found in {@link SwidgeErrorReason}, or if no common reason fits the exception, a custom reason defined by the
+ *   implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} SdaErrorOptions
- * @property {SdaErrorReason} reason - The error's reason.
+ * @property {SdaErrorReason | CustomReason} reason - The error's reason. It can be either one of the common reasons
+ *   found in {@link SdaErrorReason}, or if no common reason fits the exception, a custom reason defined by the
+ *   implementation itself (see {@link CustomReason}).
  */
 
 /** @typedef {typeof SwapErrorReason[keyof typeof SwapErrorReason]} SwapErrorReason */
@@ -73,6 +97,11 @@ export { ConfigurationError, DisposalError, InvalidTokenError, MaximumFeeExceede
  * Enum for swap error reasons.
  */
 export const SwapErrorReason = /** @type {const} */ ({
+  /**
+   * Thrown when the swap fails and the network or the protocol doesn't expose enough information to determine the
+   * actual cause of the error.
+   */
+  UNKNOWN: 'UNKNOWN',
   /**
    * Thrown when the account doesn't have enough native tokens to cover the costs of the swap.
    */
@@ -119,11 +148,7 @@ export const SwapErrorReason = /** @type {const} */ ({
    * Thrown when the execution of the swap's on-chain logic fails (e.g., the protocol is not allowed to spend the input
    * tokens).
    */
-  REVERT: 'REVERT',
-  /**
-   * Thrown when the network or the protocol rejects the swap for a cause that doesn't match any of the other reasons.
-   */
-  REJECTED: 'REJECTED'
+  REVERT: 'REVERT'
 })
 
 /** @typedef {typeof BridgeErrorReason[keyof typeof BridgeErrorReason]} BridgeErrorReason */
@@ -132,6 +157,11 @@ export const SwapErrorReason = /** @type {const} */ ({
  * Enum for bridge error reasons.
  */
 export const BridgeErrorReason = /** @type {const} */ ({
+  /**
+   * Thrown when the bridge fails and the network or the protocol doesn't expose enough information to determine the
+   * actual cause of the error.
+   */
+  UNKNOWN: 'UNKNOWN',
   /**
    * Thrown when the account doesn't have enough native tokens to cover the costs of the bridge.
    */
@@ -169,11 +199,7 @@ export const BridgeErrorReason = /** @type {const} */ ({
    * Thrown when the execution of the bridge's on-chain logic fails on the source chain (e.g., the protocol is not
    * allowed to spend the tokens to bridge).
    */
-  REVERT: 'REVERT',
-  /**
-   * Thrown when the network or the protocol rejects the bridge for a cause that doesn't match any of the other reasons.
-   */
-  REJECTED: 'REJECTED'
+  REVERT: 'REVERT'
 })
 
 /** @typedef {typeof SupplyErrorReason[keyof typeof SupplyErrorReason]} SupplyErrorReason */
@@ -182,6 +208,11 @@ export const BridgeErrorReason = /** @type {const} */ ({
  * Enum for supply error reasons.
  */
 export const SupplyErrorReason = /** @type {const} */ ({
+  /**
+   * Thrown when the supply fails and the network or the protocol doesn't expose enough information to determine the
+   * actual cause of the error.
+   */
+  UNKNOWN: 'UNKNOWN',
   /**
    * Thrown when the account doesn't have enough native tokens to cover the costs of the supply.
    */
@@ -222,11 +253,7 @@ export const SupplyErrorReason = /** @type {const} */ ({
    * Thrown when the execution of the supply's on-chain logic fails (e.g., the protocol is not allowed to spend the
    * tokens to supply).
    */
-  REVERT: 'REVERT',
-  /**
-   * Thrown when the network or the protocol rejects the supply for a cause that doesn't match any of the other reasons.
-   */
-  REJECTED: 'REJECTED'
+  REVERT: 'REVERT'
 })
 
 /** @typedef {typeof WithdrawErrorReason[keyof typeof WithdrawErrorReason]} WithdrawErrorReason */
@@ -235,6 +262,11 @@ export const SupplyErrorReason = /** @type {const} */ ({
  * Enum for withdraw error reasons.
  */
 export const WithdrawErrorReason = /** @type {const} */ ({
+  /**
+   * Thrown when the withdraw fails and the network or the protocol doesn't expose enough information to determine the
+   * actual cause of the error.
+   */
+  UNKNOWN: 'UNKNOWN',
   /**
    * Thrown when the account doesn't have enough native tokens to cover the costs of the withdraw.
    */
@@ -281,12 +313,7 @@ export const WithdrawErrorReason = /** @type {const} */ ({
   /**
    * Thrown when the execution of the withdraw's on-chain logic fails (e.g., the recipient can't receive the tokens).
    */
-  REVERT: 'REVERT',
-  /**
-   * Thrown when the network or the protocol rejects the withdraw for a cause that doesn't match any of the other
-   * reasons.
-   */
-  REJECTED: 'REJECTED'
+  REVERT: 'REVERT'
 })
 
 /** @typedef {typeof BorrowErrorReason[keyof typeof BorrowErrorReason]} BorrowErrorReason */
@@ -295,6 +322,11 @@ export const WithdrawErrorReason = /** @type {const} */ ({
  * Enum for borrow error reasons.
  */
 export const BorrowErrorReason = /** @type {const} */ ({
+  /**
+   * Thrown when the borrow fails and the network or the protocol doesn't expose enough information to determine the
+   * actual cause of the error.
+   */
+  UNKNOWN: 'UNKNOWN',
   /**
    * Thrown when the account doesn't have enough native tokens to cover the costs of the borrow.
    */
@@ -340,11 +372,7 @@ export const BorrowErrorReason = /** @type {const} */ ({
    * Thrown when the execution of the borrow's on-chain logic fails (e.g., the account is not allowed to borrow on
    * behalf of the given address).
    */
-  REVERT: 'REVERT',
-  /**
-   * Thrown when the network or the protocol rejects the borrow for a cause that doesn't match any of the other reasons.
-   */
-  REJECTED: 'REJECTED'
+  REVERT: 'REVERT'
 })
 
 /** @typedef {typeof RepayErrorReason[keyof typeof RepayErrorReason]} RepayErrorReason */
@@ -353,6 +381,11 @@ export const BorrowErrorReason = /** @type {const} */ ({
  * Enum for repay error reasons.
  */
 export const RepayErrorReason = /** @type {const} */ ({
+  /**
+   * Thrown when the repay fails and the network or the protocol doesn't expose enough information to determine the
+   * actual cause of the error.
+   */
+  UNKNOWN: 'UNKNOWN',
   /**
    * Thrown when the account doesn't have enough native tokens to cover the costs of the repay.
    */
@@ -393,11 +426,7 @@ export const RepayErrorReason = /** @type {const} */ ({
    * Thrown when the execution of the repay's on-chain logic fails (e.g., the protocol is not allowed to spend the
    * tokens to repay).
    */
-  REVERT: 'REVERT',
-  /**
-   * Thrown when the network or the protocol rejects the repay for a cause that doesn't match any of the other reasons.
-   */
-  REJECTED: 'REJECTED'
+  REVERT: 'REVERT'
 })
 
 /** @typedef {typeof BuyErrorReason[keyof typeof BuyErrorReason]} BuyErrorReason */
@@ -406,6 +435,11 @@ export const RepayErrorReason = /** @type {const} */ ({
  * Enum for buy error reasons.
  */
 export const BuyErrorReason = /** @type {const} */ ({
+  /**
+   * Thrown when the purchase fails and the protocol doesn't expose enough information to determine the actual cause of
+   * the error.
+   */
+  UNKNOWN: 'UNKNOWN',
   /**
    * Thrown when the amount to buy is lower than the minimum currently accepted by the protocol for the given pair of
    * crypto asset and fiat currency.
@@ -429,11 +463,7 @@ export const BuyErrorReason = /** @type {const} */ ({
   /**
    * Thrown when the protocol doesn't allow the purchase in the user's country or region.
    */
-  REGION_NOT_SUPPORTED: 'REGION_NOT_SUPPORTED',
-  /**
-   * Thrown when the protocol rejects the purchase for a cause that doesn't match any of the other reasons.
-   */
-  REJECTED: 'REJECTED'
+  REGION_NOT_SUPPORTED: 'REGION_NOT_SUPPORTED'
 })
 
 /** @typedef {typeof SellErrorReason[keyof typeof SellErrorReason]} SellErrorReason */
@@ -442,6 +472,11 @@ export const BuyErrorReason = /** @type {const} */ ({
  * Enum for sell error reasons.
  */
 export const SellErrorReason = /** @type {const} */ ({
+  /**
+   * Thrown when the sale fails and the protocol doesn't expose enough information to determine the actual cause of the
+   * error.
+   */
+  UNKNOWN: 'UNKNOWN',
   /**
    * Thrown when the amount to sell is lower than the minimum currently accepted by the protocol for the given pair of
    * crypto asset and fiat currency.
@@ -465,11 +500,7 @@ export const SellErrorReason = /** @type {const} */ ({
   /**
    * Thrown when the protocol doesn't allow the sale in the user's country or region.
    */
-  REGION_NOT_SUPPORTED: 'REGION_NOT_SUPPORTED',
-  /**
-   * Thrown when the protocol rejects the sale for a cause that doesn't match any of the other reasons.
-   */
-  REJECTED: 'REJECTED'
+  REGION_NOT_SUPPORTED: 'REGION_NOT_SUPPORTED'
 })
 
 /** @typedef {typeof SwidgeErrorReason[keyof typeof SwidgeErrorReason]} SwidgeErrorReason */
@@ -478,6 +509,11 @@ export const SellErrorReason = /** @type {const} */ ({
  * Enum for swidge error reasons.
  */
 export const SwidgeErrorReason = /** @type {const} */ ({
+  /**
+   * Thrown when the swidge fails and the network or the protocol doesn't expose enough information to determine the
+   * actual cause of the error.
+   */
+  UNKNOWN: 'UNKNOWN',
   /**
    * Thrown when the account doesn't have enough native tokens to cover the costs of the swidge.
    */
@@ -524,11 +560,7 @@ export const SwidgeErrorReason = /** @type {const} */ ({
    * Thrown when the execution of the swidge's on-chain logic fails on the source chain (e.g., the protocol is not
    * allowed to spend the source tokens).
    */
-  REVERT: 'REVERT',
-  /**
-   * Thrown when the network or the protocol rejects the swidge for a cause that doesn't match any of the other reasons.
-   */
-  REJECTED: 'REJECTED'
+  REVERT: 'REVERT'
 })
 
 /** @typedef {typeof SdaErrorReason[keyof typeof SdaErrorReason]} SdaErrorReason */
@@ -537,6 +569,11 @@ export const SwidgeErrorReason = /** @type {const} */ ({
  * Enum for SDA error reasons.
  */
 export const SdaErrorReason = /** @type {const} */ ({
+  /**
+   * Thrown when the operation fails and the protocol doesn't expose enough information to determine the actual cause of
+   * the error.
+   */
+  UNKNOWN: 'UNKNOWN',
   /**
    * Thrown when the amount to deposit is lower than the minimum the protocol currently allows for the route.
    */
@@ -554,11 +591,7 @@ export const SdaErrorReason = /** @type {const} */ ({
    * Thrown when the authenticity of the deposit address can't be verified, so no funds should be sent to it (e.g., the
    * address returned by the protocol doesn't match the one derived by the client).
    */
-  ADDRESS_VERIFICATION_FAILED: 'ADDRESS_VERIFICATION_FAILED',
-  /**
-   * Thrown when the protocol rejects the operation for a cause that doesn't match any of the other reasons.
-   */
-  REJECTED: 'REJECTED'
+  ADDRESS_VERIFICATION_FAILED: 'ADDRESS_VERIFICATION_FAILED'
 })
 
 /**
@@ -610,9 +643,10 @@ export class SwapError extends WdkError {
     this.name = 'SwapError'
 
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link SwapErrorReason}, or if no common
+     * reason fits the exception, a custom reason defined by the implementation itself (see {@link CustomReason}).
      *
-     * @type {SwapErrorReason}
+     * @type {SwapErrorReason | CustomReason}
      */
     this.reason = options.reason
   }
@@ -635,9 +669,11 @@ export class BridgeError extends WdkError {
     this.name = 'BridgeError'
 
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link BridgeErrorReason}, or if no
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      *
-     * @type {BridgeErrorReason}
+     * @type {BridgeErrorReason | CustomReason}
      */
     this.reason = options.reason
   }
@@ -660,9 +696,11 @@ export class SupplyError extends WdkError {
     this.name = 'SupplyError'
 
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link SupplyErrorReason}, or if no
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      *
-     * @type {SupplyErrorReason}
+     * @type {SupplyErrorReason | CustomReason}
      */
     this.reason = options.reason
   }
@@ -685,9 +723,11 @@ export class WithdrawError extends WdkError {
     this.name = 'WithdrawError'
 
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link WithdrawErrorReason}, or if no
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      *
-     * @type {WithdrawErrorReason}
+     * @type {WithdrawErrorReason | CustomReason}
      */
     this.reason = options.reason
   }
@@ -710,9 +750,11 @@ export class BorrowError extends WdkError {
     this.name = 'BorrowError'
 
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link BorrowErrorReason}, or if no
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      *
-     * @type {BorrowErrorReason}
+     * @type {BorrowErrorReason | CustomReason}
      */
     this.reason = options.reason
   }
@@ -735,9 +777,10 @@ export class RepayError extends WdkError {
     this.name = 'RepayError'
 
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link RepayErrorReason}, or if no common
+     * reason fits the exception, a custom reason defined by the implementation itself (see {@link CustomReason}).
      *
-     * @type {RepayErrorReason}
+     * @type {RepayErrorReason | CustomReason}
      */
     this.reason = options.reason
   }
@@ -759,9 +802,10 @@ export class BuyError extends WdkError {
     this.name = 'BuyError'
 
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link BuyErrorReason}, or if no common
+     * reason fits the exception, a custom reason defined by the implementation itself (see {@link CustomReason}).
      *
-     * @type {BuyErrorReason}
+     * @type {BuyErrorReason | CustomReason}
      */
     this.reason = options.reason
   }
@@ -783,9 +827,10 @@ export class SellError extends WdkError {
     this.name = 'SellError'
 
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link SellErrorReason}, or if no common
+     * reason fits the exception, a custom reason defined by the implementation itself (see {@link CustomReason}).
      *
-     * @type {SellErrorReason}
+     * @type {SellErrorReason | CustomReason}
      */
     this.reason = options.reason
   }
@@ -808,9 +853,11 @@ export class SwidgeError extends WdkError {
     this.name = 'SwidgeError'
 
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link SwidgeErrorReason}, or if no
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      *
-     * @type {SwidgeErrorReason}
+     * @type {SwidgeErrorReason | CustomReason}
      */
     this.reason = options.reason
   }
@@ -832,9 +879,10 @@ export class SdaError extends WdkError {
     this.name = 'SdaError'
 
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link SdaErrorReason}, or if no common
+     * reason fits the exception, a custom reason defined by the implementation itself (see {@link CustomReason}).
      *
-     * @type {SdaErrorReason}
+     * @type {SdaErrorReason | CustomReason}
      */
     this.reason = options.reason
   }

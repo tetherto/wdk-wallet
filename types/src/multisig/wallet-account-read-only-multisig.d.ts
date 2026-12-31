@@ -12,6 +12,8 @@ export interface IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySi
      * @returns {Promise<MultisigInfo>} The info.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
     */
@@ -25,6 +27,8 @@ export interface IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySi
      * @throws {ValueError} If the list of proposal's identifiers contains an invalid id.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -37,6 +41,8 @@ export interface IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySi
      * @throws {ValueError} If the proposal's identifier is not a valid id.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      */
@@ -50,6 +56,8 @@ export interface IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySi
      * @throws {NoSuchElementError} If no proposal exists for the given id.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
      * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
      *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {TransactionError} If the transaction would fail at the network level, either because the blockchain would
@@ -61,9 +69,11 @@ export interface IWalletAccountReadOnlyMultisig extends IWalletAccountReadOnlySi
 export type TransactionResult = import("../wallet-account-read-only.js").TransactionResult;
 export type IWalletAccountMultisig = import("./wallet-account-multisig.js").IWalletAccountMultisig;
 export type ConfigurationError = import("./errors.js").ConfigurationError;
+export type NetworkError = import("./errors.js").NetworkError;
 export type NoSuchElementError = import("./errors.js").NoSuchElementError;
 export type ProviderError = import("./errors.js").ProviderError;
 export type ProviderErrorReason = import("./errors.js").ProviderErrorReason;
+export type TimeoutError = import("./errors.js").TimeoutError;
 export type TransactionError = import("./errors.js").TransactionError;
 export type TransactionErrorReason = import("./errors.js").TransactionErrorReason;
 export type ValueError = import("./errors.js").ValueError;
