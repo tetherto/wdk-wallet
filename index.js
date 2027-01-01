@@ -27,6 +27,9 @@
 
 /** @typedef {import('./src/wallet-account.js').KeyPair} KeyPair */
 
+/** @typedef {import('./src/errors.js').ModuleId} ModuleId */
+/** @typedef {import('./src/errors.js').Reason} Reason */
+/** @typedef {import('./src/errors.js').CustomReason} CustomReason */
 /** @typedef {import('./src/errors.js').ProviderErrorOptions} ProviderErrorOptions */
 /** @typedef {import('./src/errors.js').TransactionErrorOptions} TransactionErrorOptions */
 /** @typedef {import('./src/errors.js').TransferErrorOptions} TransferErrorOptions */
@@ -42,4 +45,4 @@ export { ISigner } from './src/signer.js'
 export { IDisposable } from './src/disposable.js'
 export { assertAmount } from './src/assertions.js'
 
-export { AssertionError, DisposalError, InvalidTokenError, InvalidSignerError, MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, TimeoutError, TransactionError, TransactionErrorReason, TransferError, TransferErrorReason, UnsupportedOperationError, ValueError, WdkError } from './src/errors.js'
+export { AssertionError, ConfigurationError, DisposalError, InvalidTokenError, InvalidSignerError, MaximumFeeExceededError, NetworkError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, TimeoutError, TransactionError, TransactionErrorReason, TransferError, TransferErrorReason, UnsupportedOperationError, ValueError, WdkError } from './src/errors.js'

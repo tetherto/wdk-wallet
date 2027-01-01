@@ -13,81 +13,161 @@
 // limitations under the License.
 'use strict'
 
+/** @typedef {string} ModuleId */
+
+/** @typedef {string} Reason */
+
+/**
+ * A custom reason should always begin with the name of the module that defines it, followed by a colon separator and
+ * a unique, meaningful identifier. Preferably, the entire string should be in constant case, e.g.,
+ * `PACKAGE_NAME:CUSTOM_REASON_IDENTIFIER`.
+ *
+ * @typedef {`${ModuleId}:${Reason}`} CustomReason
+ */
+
 /**
  * @typedef {Object} ProviderErrorOptions
- * @property {ProviderErrorReason} reason - The error's reason.
+ * @property {ProviderErrorReason | CustomReason} reason - The error's reason. It can be either one of the common
+ *   reasons found in {@link ProviderErrorReason}, or if no common reason fits the exception, a custom reason defined by
+ *   the implementation itself (see {@link CustomReason}).
  */
 
 /**
  * @typedef {Object} TransactionErrorOptions
- * @property {TransactionErrorReason} reason - The error's reason.
+ * @property {TransactionErrorReason | CustomReason} reason - The error's reason. It can be either one of the common
+ *   reasons found in {@link TransactionErrorReason}, or if no common reason fits the exception, a custom reason defined
+ *   by the implementation itself (see {@link CustomReason}).
  * @property {string} [hash] - The transaction's hash, if the error occurred after the transaction may have been broadcast.
  */
 
 /**
  * @typedef {Object} TransferErrorOptions
- * @property {TransferErrorReason} reason - The error's reason.
+ * @property {TransferErrorReason | CustomReason} reason - The error's reason. It can be either one of the common
+ *   reasons found in {@link TransferErrorReason}, or if no common reason fits the exception, a custom reason defined by
+ *   the implementation itself (see {@link CustomReason}).
  * @property {string} [hash] - The transaction's hash, if the error occurred after the transaction may have been broadcast.
  */
 
+/** @typedef {typeof ProviderErrorReason[keyof typeof ProviderErrorReason]} ProviderErrorReason */
+
 /**
  * Enum for provider error reasons.
- *
- * @readonly
- * @enum {string}
  */
-export const ProviderErrorReason = {
+export const ProviderErrorReason = /** @type {const} */ ({
   /**
-   * Thrown when the client fails to establish a connection with the provider.
+   * Thrown when the request fails and the provider doesn't expose enough information to determine the actual cause of
+   * the error.
    */
-  NETWORK_ERROR: 'NETWORK_ERROR',
+  UNKNOWN: 'UNKNOWN',
   /**
-   * Thrown when the client fails to authenticate to the provider.
+   * Thrown when the provider can't authenticate the client (e.g., the api key is missing, invalid or expired, or the
+   * provider replies with a 401 http status code).
    */
   UNAUTHORIZED: 'UNAUTHORIZED',
   /**
-   * Thrown when the client doesn't have enough permissions to perform an operation.
+   * Thrown when the provider denies the client access to the requested resource or operation (e.g., the api key's plan
+   * doesn't include the rpc method, or the provider replies with a 403 http status code).
    */
   FORBIDDEN: 'FORBIDDEN',
   /**
-   * Thrown when the provider times out.
+   * Thrown when the request fails due to a server-side timeout (e.g., the provider replies with a 408 http status
+   * code).
    */
   REQUEST_TIMEOUT: 'REQUEST_TIMEOUT',
   /**
-   * Thrown when the provider experiences an internal server error.
+   * Thrown when the provider refuses a request because the client has exceeded its rate limit or usage quota (e.g., the
+   * provider replies with a 429 http status code).
    */
-  INTERNAL_SERVER_ERROR: 'INTERNAL_SERVER_ERROR'
-}
+  TOO_MANY_REQUESTS: 'TOO_MANY_REQUESTS',
+  /**
+   * Thrown when the provider fails to process a request because of an unexpected error on its side (e.g., the provider
+   * replies with a 500 http status code).
+   */
+  INTERNAL_SERVER_ERROR: 'INTERNAL_SERVER_ERROR',
+  /**
+   * Thrown when the provider is reachable, but temporarily unable to serve requests (e.g., the node is overloaded,
+   * under maintenance or still syncing, or the provider replies with a 503 http status code).
+   */
+  SERVICE_UNAVAILABLE: 'SERVICE_UNAVAILABLE'
+})
+
+/** @typedef {typeof TransactionErrorReason[keyof typeof TransactionErrorReason]} TransactionErrorReason */
 
 /**
  * Enum for transaction error reasons.
- *
- * @readonly
- * @enum {string}
  */
-export const TransactionErrorReason = {
+export const TransactionErrorReason = /** @type {const} */ ({
   /**
-   * Thrown when the account doesn't have enough funds to perform the transaction.
+   * Thrown when the transaction fails and the network doesn't expose enough information to determine the actual cause
+   * of the error.
    */
-  INSUFFICIENT_BALANCE: 'INSUFFICIENT_BALANCE'
-}
-
-/**
- * Enum for transfer error reasons.
- *
- * @readonly
- * @enum {string}
- */
-export const TransferErrorReason = {
+  UNKNOWN: 'UNKNOWN',
   /**
-   * Thrown when the account doesn't have enough funds to cover the costs of the transfer.
+   * Thrown when the account doesn't have enough native tokens to cover the costs of the transaction, including both
+   * value and fees.
    */
   INSUFFICIENT_BALANCE: 'INSUFFICIENT_BALANCE',
   /**
-   * Thrown when the account doesn't have enough funds to perform the transfer.
+   * Thrown when the network doesn't accept the transaction's nonce, or any equivalent sequence number (e.g., the nonce
+   * has already been used, or is higher than the next expected one).
    */
-  INSUFFICIENT_TOKEN_BALANCE: 'INSUFFICIENT_TOKEN_BALANCE'
-}
+  INVALID_NONCE: 'INVALID_NONCE',
+  /**
+   * Thrown when the network fails to verify the transaction's signature (e.g., the signature is malformed, or has been
+   * produced by the wrong key).
+   */
+  INVALID_SIGNATURE: 'INVALID_SIGNATURE',
+  /**
+   * Thrown when the transaction's validity window ends before the network includes it in a block (e.g., its expiration
+   * time has passed, or it references a block that is too old).
+   */
+  EXPIRED: 'EXPIRED',
+  /**
+   * Thrown when the execution of the transaction's on-chain logic fails (e.g., a smart contract call hits a failed
+   * require).
+   */
+  REVERT: 'REVERT'
+})
+
+/** @typedef {typeof TransferErrorReason[keyof typeof TransferErrorReason]} TransferErrorReason */
+
+/**
+ * Enum for transfer error reasons.
+ */
+export const TransferErrorReason = /** @type {const} */ ({
+  /**
+   * Thrown when the transfer fails and the network doesn't expose enough information to determine the actual cause of
+   * the error.
+   */
+  UNKNOWN: 'UNKNOWN',
+  /**
+   * Thrown when the account doesn't have enough native tokens to cover the costs of the transfer.
+   */
+  INSUFFICIENT_BALANCE: 'INSUFFICIENT_BALANCE',
+  /**
+   * Thrown when the account's balance of the token to transfer is lower than the amount to send.
+   */
+  INSUFFICIENT_TOKEN_BALANCE: 'INSUFFICIENT_TOKEN_BALANCE',
+  /**
+   * Thrown when the network doesn't accept the transfer's nonce, or any equivalent sequence number (e.g., the nonce has
+   * already been used, or is higher than the next expected one).
+   */
+  INVALID_NONCE: 'INVALID_NONCE',
+  /**
+   * Thrown when the network fails to verify the transfer's signature (e.g., the signature is malformed, or has been
+   * produced by the wrong key).
+   */
+  INVALID_SIGNATURE: 'INVALID_SIGNATURE',
+  /**
+   * Thrown when the transfer's validity window ends before the network includes it in a block (e.g., its expiration
+   * time has passed, or it references a block that is too old).
+   */
+  EXPIRED: 'EXPIRED',
+  /**
+   * Thrown when the execution of the transfer's on-chain logic fails (e.g., the token contract is paused).
+   */
+  REVERT: 'REVERT'
+})
 
 /**
  * Super-class for errors thrown by wallet development kit's wallet and protocol modules.
@@ -213,7 +293,7 @@ export class InvalidTokenError extends WdkError {
    * Creates a new invalid token error.
    *
    * @param {string} message - The error's message.
-   * @param {ErrorOptions} options - The error's options.
+   * @param {ErrorOptions} [options] - The error's options.
    */
   constructor (message, options) {
     super(message, options)
@@ -223,9 +303,27 @@ export class InvalidTokenError extends WdkError {
 }
 
 /**
+ * Thrown when an operation requires a setting that is either missing from or invalid in the configuration of the wallet
+ * manager, account or protocol.
+ */
+export class ConfigurationError extends WdkError {
+  /**
+   * Creates a new configuration error.
+   *
+   * @param {string} message - The error's message.
+   * @param {ErrorOptions} [options] - The error's options.
+   */
+  constructor (message, options) {
+    super(message, options)
+
+    this.name = 'ConfigurationError'
+  }
+}
+
+/**
  * Thrown when an operation requires a provider.
  */
-export class ProviderRequiredError extends WdkError {
+export class ProviderRequiredError extends ConfigurationError {
   /**
    * Creates a new provider required error.
    *
@@ -239,7 +337,27 @@ export class ProviderRequiredError extends WdkError {
 }
 
 /**
- * Thrown when a provider fails to perform an operation.
+ * Thrown when a connection error occurs during the interaction with an external service. If a non-idempotent operation
+ * throws a network error, clients should always verify that the request didn't actually reach the service before
+ * retrying.
+ */
+export class NetworkError extends WdkError {
+  /**
+   * Creates a new network error.
+   *
+   * @param {string} message - The error's message.
+   * @param {ErrorOptions} [options] - The error's options.
+   */
+  constructor (message, options) {
+    super(message, options)
+
+    this.name = 'NetworkError'
+  }
+}
+
+/**
+ * Thrown when an error occurs while sending a request to a provider, or the provider itself fails to handle it, before
+ * any transaction reaches the network.
  */
 export class ProviderError extends WdkError {
   /**
@@ -254,16 +372,19 @@ export class ProviderError extends WdkError {
     this.name = 'ProviderError'
 
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link ProviderErrorReason}, or if no
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      *
-     * @type {string}
+     * @type {ProviderErrorReason | CustomReason}
      */
     this.reason = options.reason
   }
 }
 
 /**
- * Thrown when a transaction fails with an error.
+ * Thrown when a transaction fails at the network level, either because the blockchain rejects it, or because its
+ * execution fails.
  */
 export class TransactionError extends WdkError {
   /**
@@ -278,9 +399,11 @@ export class TransactionError extends WdkError {
     this.name = 'TransactionError'
 
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link TransactionErrorReason}, or if no
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      *
-     * @type {string}
+     * @type {TransactionErrorReason | CustomReason}
      */
     this.reason = options.reason
 
@@ -295,11 +418,12 @@ export class TransactionError extends WdkError {
 }
 
 /**
- * Thrown when a transfer fails with an error.
+ * Thrown when a transfer fails at the network level, either because the blockchain rejects it, or because its execution
+ * fails.
  */
 export class TransferError extends WdkError {
   /**
-   * Creates a new transaction error.
+   * Creates a new transfer error.
    *
    * @param {string} message - The error's message.
    * @param {TransferErrorOptions & ErrorOptions} options - The error's options.
@@ -310,9 +434,11 @@ export class TransferError extends WdkError {
     this.name = 'TransferError'
 
     /**
-     * The error's reason.
+     * The error's reason. It can be either one of the common reasons found in {@link TransferErrorReason}, or if no
+     * common reason fits the exception, a custom reason defined by the implementation itself
+     * (see {@link CustomReason}).
      *
-     * @type {string}
+     * @type {TransferErrorReason | CustomReason}
      */
     this.reason = options.reason
 
@@ -334,7 +460,7 @@ export class MaximumFeeExceededError extends WdkError {
    * Creates a new maximum fee exceeded error.
    *
    * @param {string} message - The error's message.
-   * @param {ErrorOptions} options - The error's options.
+   * @param {ErrorOptions} [options] - The error's options.
    */
   constructor (message, options) {
     super(message, options)
@@ -344,16 +470,18 @@ export class MaximumFeeExceededError extends WdkError {
 }
 
 /**
- * Thrown when an operation times out.
+ * Thrown when a request to an external service fails due to a client-side timeout. If a non-idempotent operation throws
+ * a timeout error, clients should always verify that the request didn't actually reach the service before retrying.
  */
 export class TimeoutError extends WdkError {
   /**
    * Create a new timeout error.
    *
    * @param {string} message - The error's message.
+   * @param {ErrorOptions} [options] - The error's options.
    */
-  constructor (message) {
-    super(message)
+  constructor (message, options) {
+    super(message, options)
 
     this.name = 'TimeoutError'
   }

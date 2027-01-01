@@ -30,10 +30,14 @@ export interface IWalletAccountMultisig extends IWalletAccountReadOnlyMultisig, 
      *
      * @param {Transaction} tx - The transaction.
      * @param {MultisigTransactionOptions} [transactionOptions] - The multisig transaction's options.
-     * @returns {Promise<MultisigProposal>} The created proposal; its `status` is `'executed'` when `autoExecute` ran to completion, otherwise `'pending'`.
+     * @returns {Promise<MultisigProposal & MultisigInteractionResult>} The created proposal; its `status` is `'executed'` when `autoExecute` ran to completion, otherwise `'pending'`.
      * @throws {ValueError} If the transaction is not valid.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to propose the transaction.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {AccountNotOwnerError} If the account is not an owner of the multisig wallet.
      */
     propose(tx: Transaction, transactionOptions?: MultisigTransactionOptions): Promise<MultisigProposal & MultisigInteractionResult>;
@@ -41,9 +45,15 @@ export interface IWalletAccountMultisig extends IWalletAccountReadOnlyMultisig, 
      * Approves a pending proposal.
      *
      * @param {string} proposalId - The proposal's id.
-     * @returns {Promise<MultisigProposal>} The multisig proposal.
+     * @returns {Promise<MultisigProposal & MultisigInteractionResult>} The multisig proposal.
      * @throws {ValueError} If the proposal's identifier is not a valid id.
-     * @throws {NoSuchElementError} If no message exists for the given id.
+     * @throws {NoSuchElementError} If no proposal exists for the given id.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {AccountNotOwnerError} If the account is not an owner of the multisig wallet.
      */
     approveProposal(proposalId: string): Promise<MultisigProposal & MultisigInteractionResult>;
@@ -53,7 +63,13 @@ export interface IWalletAccountMultisig extends IWalletAccountReadOnlyMultisig, 
      * @param {string} proposalId - The proposal's id.
      * @returns {Promise<MultisigProposal>} The multisig proposal.
      * @throws {ValueError} If the proposal's identifier is not a valid id.
-     * @throws {NoSuchElementError} If no message exists for the given id.
+     * @throws {NoSuchElementError} If no proposal exists for the given id.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
      * @throws {AccountNotOwnerError} If the account is not an owner of the multisig wallet.
      */
     rejectProposal(proposalId: string): Promise<MultisigProposal>;
@@ -64,9 +80,15 @@ export interface IWalletAccountMultisig extends IWalletAccountReadOnlyMultisig, 
      * @returns {Promise<TransactionResult>} The on-chain transaction's result.
      * @throws {ValueError} If the proposal's identifier is not a valid id.
      * @throws {NoSuchElementError} If no proposal exists for the given id.
-     * @throws {ProviderRequiredError} If the method requires a provider.
-     * @throws {ProviderError} If the provider fails to execute the proposal.
-     * @throws {TransactionError} If the transaction fails with an error.
+     * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+     *   account's configuration.
+     * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+     * @throws {TimeoutError} If the operation fails due to a client-side timeout.
+     * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+     *   to handle it, before the transaction reaches the network. See {@link ProviderErrorReason} for the list of
+     *   possible reasons.
+     * @throws {TransactionError} If the transaction fails at the network level, either because the blockchain rejects it
+     *   or because its execution fails. See {@link TransactionErrorReason} for the list of possible reasons.
      * @throws {AccountNotOwnerError} If the account is not an owner of the multisig wallet.
      * @throws {ThresholdNotMetError} If the proposal's threshold has not been met yet.
      * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the transaction max. fee option.
@@ -79,11 +101,15 @@ export type KeyPair = import("../wallet-account.js").KeyPair;
 export type IDisposable = import("../disposable.js").IDisposable;
 export type MultisigProposal = import("./wallet-account-read-only-multisig.js").MultisigProposal;
 export type AccountNotOwnerError = import("./errors.js").AccountNotOwnerError;
+export type ConfigurationError = import("./errors.js").ConfigurationError;
 export type MaximumFeeExceededError = import("./errors.js").MaximumFeeExceededError;
+export type NetworkError = import("./errors.js").NetworkError;
 export type NoSuchElementError = import("./errors.js").NoSuchElementError;
 export type ProviderError = import("./errors.js").ProviderError;
-export type ProviderRequiredError = import("./errors.js").ProviderRequiredError;
+export type ProviderErrorReason = import("./errors.js").ProviderErrorReason;
+export type TimeoutError = import("./errors.js").TimeoutError;
 export type TransactionError = import("./errors.js").TransactionError;
+export type TransactionErrorReason = import("./errors.js").TransactionErrorReason;
 export type ThresholdNotMetError = import("./errors.js").ThresholdNotMetError;
 export type ValueError = import("./errors.js").ValueError;
 export type MultisigTransactionOptions = {

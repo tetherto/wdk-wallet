@@ -20,9 +20,12 @@ import { NotImplementedError } from './errors.js'
 /** @typedef {import('./multisig-message-signing-read-only.js').MultisigMessageProposal} MultisigMessageProposal */
 
 /** @typedef {import('./errors.js').AccountNotOwnerError} AccountNotOwnerError */
+/** @typedef {import('./errors.js').ConfigurationError} ConfigurationError */
+/** @typedef {import('./errors.js').NetworkError} NetworkError */
 /** @typedef {import('./errors.js').NoSuchElementError} NoSuchElementError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
-/** @typedef {import('./errors.js').ProviderRequiredError} ProviderRequiredError */
+/** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
+/** @typedef {import('./errors.js').TimeoutError} TimeoutError */
 /** @typedef {import('./errors.js').ValueError} ValueError */
 
 /**
@@ -41,8 +44,12 @@ export class IMultisigMessageSigning extends IMultisigMessageSigningReadOnly {
    *
    * @param {string} message - The message to sign.
    * @returns {Promise<MultisigMessageProposal & MultisigSignature>} The multisig message proposal.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to propose the message.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {AccountNotOwnerError} If the account is not an owner of the multisig wallet.
    */
   async proposeMessage (message) {
@@ -56,6 +63,12 @@ export class IMultisigMessageSigning extends IMultisigMessageSigningReadOnly {
    * @returns {Promise<MultisigMessageProposal & MultisigSignature>} The multisig message proposal.
    * @throws {ValueError} If the message's identifier is not a valid id.
    * @throws {NoSuchElementError} If no message exists for the given id.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    * @throws {AccountNotOwnerError} If the account is not an owner of the multisig wallet.
    */
   async approveMessageProposal (messageId) {

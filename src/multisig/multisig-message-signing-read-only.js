@@ -15,8 +15,11 @@
 
 import { NotImplementedError } from './errors.js'
 
+/** @typedef {import('./errors.js').ConfigurationError} ConfigurationError */
+/** @typedef {import('./errors.js').NetworkError} NetworkError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
-/** @typedef {import('./errors.js').ProviderRequiredError} ProviderRequiredError */
+/** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
+/** @typedef {import('./errors.js').TimeoutError} TimeoutError */
 /** @typedef {import('./errors.js').ValueError} ValueError */
 
 /**
@@ -41,8 +44,12 @@ export class IMultisigMessageSigningReadOnly {
    * @returns {Promise<Record<string, MultisigMessageProposal | null>>} For each message hash, the message details or
    *   null if the message has not been found.
    * @throws {ValueError} If the list of message's identifiers contains an invalid id.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the messages.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getMessageProposals (messageIds) {
     throw new NotImplementedError('getMessageProposals(messageIds)')
@@ -54,8 +61,12 @@ export class IMultisigMessageSigningReadOnly {
    * @param {string} messageId - The message's hash.
    * @returns {Promise<MultisigMessageProposal | null>} The message details, or null if it has not been found.
    * @throws {ValueError} If the message's identifier is not a valid id.
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch the message.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   account's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getMessageProposal (messageId) {
     throw new NotImplementedError('getMessageProposal(messageId)')

@@ -27,6 +27,9 @@
 
 /** @typedef {import('./multisig-owner-management.js').MultisigOptions} MultisigOptions */
 
+/** @typedef {import('./errors.js').ModuleId} ModuleId */
+/** @typedef {import('./errors.js').Reason} Reason */
+/** @typedef {import('./errors.js').CustomReason} CustomReason */
 /** @typedef {import('./errors.js').TransactionErrorOptions} TransactionErrorOptions */
 
 export { IWalletAccountReadOnlyMultisig } from './wallet-account-read-only-multisig.js'
@@ -39,4 +42,4 @@ export { IMultisigMessageSigningReadOnly } from './multisig-message-signing-read
 
 export { IMultisigMessageSigning } from './multisig-message-signing.js'
 
-export { AccountNotOwnerError, MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderRequiredError, TransactionError, TransactionErrorReason, ThresholdNotMetError, ValueError, WdkError } from './errors.js'
+export { AccountNotOwnerError, ConfigurationError, MaximumFeeExceededError, NetworkError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, TimeoutError, TransactionError, TransactionErrorReason, ThresholdNotMetError, ValueError, WdkError } from './errors.js'

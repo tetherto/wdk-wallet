@@ -22,8 +22,11 @@ import { DisposalError, InvalidSignerError, NoSuchElementError, NotImplementedEr
 /** @typedef {import('./signer.js').ISigner} ISigner */
 /** @typedef {import('./disposable.js').IDisposable} IDisposable */
 
+/** @typedef {import('./errors.js').ConfigurationError} ConfigurationError */
+/** @typedef {import('./errors.js').NetworkError} NetworkError */
 /** @typedef {import('./errors.js').ProviderError} ProviderError */
-/** @typedef {import('./errors.js').ProviderRequiredError} ProviderRequiredError */
+/** @typedef {import('./errors.js').ProviderErrorReason} ProviderErrorReason */
+/** @typedef {import('./errors.js').TimeoutError} TimeoutError */
 
 /**
  * @typedef {Object} WalletConfig
@@ -271,8 +274,12 @@ export default class WalletManager {
    *
    * @abstract
    * @returns {Promise<FeeRates>} The fee rates (in base unit).
-   * @throws {ProviderRequiredError} If the method requires a provider.
-   * @throws {ProviderError} If the provider fails to fetch fee rates.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   wallet manager's configuration.
+   * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
+   * @throws {TimeoutError} If the operation fails due to a client-side timeout.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
    */
   async getFeeRates () {
     throw new NotImplementedError('getFeeRates()')

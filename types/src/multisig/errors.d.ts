@@ -20,14 +20,21 @@ export class ThresholdNotMetError extends WdkError {
      */
     constructor(message: string);
 }
+export type ModuleId = import("../errors.js").ModuleId;
+export type Reason = import("../errors.js").Reason;
+export type CustomReason = import("../errors.js").CustomReason;
 export type TransactionErrorOptions = import("../errors.js").TransactionErrorOptions;
+import { ConfigurationError } from '../errors.js';
 import { MaximumFeeExceededError } from '../errors.js';
+import { NetworkError } from '../errors.js';
 import { NoSuchElementError } from '../errors.js';
 import { NotImplementedError } from '../errors.js';
 import { ProviderError } from '../errors.js';
+import { ProviderErrorReason } from '../errors.js';
 import { ProviderRequiredError } from '../errors.js';
+import { TimeoutError } from '../errors.js';
 import { TransactionError } from '../errors.js';
 import { TransactionErrorReason } from '../errors.js';
 import { ValueError } from '../errors.js';
 import { WdkError } from '../errors.js';
-export { MaximumFeeExceededError, NoSuchElementError, NotImplementedError, ProviderError, ProviderRequiredError, TransactionError, TransactionErrorReason, ValueError, WdkError };
+export { ConfigurationError, MaximumFeeExceededError, NetworkError, NoSuchElementError, NotImplementedError, ProviderError, ProviderErrorReason, ProviderRequiredError, TimeoutError, TransactionError, TransactionErrorReason, ValueError, WdkError };
