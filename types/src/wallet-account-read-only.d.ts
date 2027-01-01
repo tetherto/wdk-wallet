@@ -23,6 +23,7 @@ export interface IWalletAccountReadOnly extends IWalletAccountReadOnlySimple {
      * @param {Transaction} tx - The transaction.
      * @returns {Promise<Omit<TransactionResult, 'hash'>>} The transaction's quotes.
      * @throws {ValueError} If the transaction is not valid.
+     * @throws {UnsupportedOperationError} If the wallet account class doesn't support arbitrary transactions.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
      * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
@@ -40,6 +41,7 @@ export interface IWalletAccountReadOnly extends IWalletAccountReadOnlySimple {
      * @param {TransferOptions} options - The transfer's options.
      * @returns {Promise<Omit<TransferResult, 'hash'>>} The transfer's quotes.
      * @throws {ValueError} If the transfer options are not valid.
+     * @throws {UnsupportedOperationError} If the wallet account class doesn't support token transfers.
      * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
@@ -173,6 +175,7 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      * @param {Transaction} tx - The transaction.
      * @returns {Promise<Omit<TransactionResult, 'hash'>>} The transaction's quotes.
      * @throws {ValueError} If the transaction is not valid.
+     * @throws {UnsupportedOperationError} If the wallet account class doesn't support arbitrary transactions.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.
      * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
@@ -191,6 +194,7 @@ export default abstract class WalletAccountReadOnly implements IWalletAccountRea
      * @param {TransferOptions} options - The transfer's options.
      * @returns {Promise<Omit<TransferResult, 'hash'>>} The transfer's quotes.
      * @throws {ValueError} If the transfer options are not valid.
+     * @throws {UnsupportedOperationError} If the wallet account class doesn't support token transfers.
      * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
      * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
      *   account's configuration.

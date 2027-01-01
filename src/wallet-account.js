@@ -34,6 +34,7 @@ import { NotImplementedError } from './errors.js'
 /** @typedef {import('./errors.js').TransactionErrorReason} TransactionErrorReason */
 /** @typedef {import('./errors.js').TransferError} TransferError */
 /** @typedef {import('./errors.js').TransferErrorReason} TransferErrorReason */
+/** @typedef {import('./errors.js').UnsupportedOperationError} UnsupportedOperationError */
 /** @typedef {import('./errors.js').ValueError} ValueError */
 
 /**
@@ -88,6 +89,12 @@ export class IWalletAccount {
    * @param {Transaction} tx - The transaction to sign.
    * @returns {Promise<TSignedTransaction>} The signed transaction.
    * @throws {ValueError} If the transaction is not valid.
+   * @throws {UnsupportedOperationError} If the wallet account class doesn't support arbitrary transactions.
+   * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
+   *   account's configuration.
+   * @throws {ProviderError} If an error occurs while sending the request to the provider, or the provider itself fails
+   *   to handle it. See {@link ProviderErrorReason} for the list of possible reasons.
+   * @throws {MaximumFeeExceededError} If the costs of the transaction exceed the transaction max. fee option.
    * @throws {DisposalError} If the account has been disposed.
    */
   async signTransaction (tx) {
@@ -111,6 +118,7 @@ export class IWalletAccount {
    * @param {Transaction | TSignedTransaction} tx - The transaction.
    * @returns {Promise<TransactionResult>} The transaction's result.
    * @throws {ValueError} If the transaction is not valid.
+   * @throws {UnsupportedOperationError} If the wallet account class doesn't support arbitrary transactions.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
@@ -133,6 +141,7 @@ export class IWalletAccount {
    * @param {Transaction | TSignedTransaction} tx - The transaction.
    * @returns {Promise<Omit<TransactionResult, 'hash'>>} The transaction's quotes.
    * @throws {ValueError} If the transaction is not valid.
+   * @throws {UnsupportedOperationError} If the wallet account class doesn't support arbitrary transactions.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
    * @throws {NetworkError} If a connection error occurs during the interaction with the provider.
@@ -153,6 +162,7 @@ export class IWalletAccount {
    * @param {TransferOptions} options - The transfer's options.
    * @returns {Promise<TransferResult>} The transfer's result.
    * @throws {ValueError} If the transfer options are not valid.
+   * @throws {UnsupportedOperationError} If the wallet account class doesn't support token transfers.
    * @throws {InvalidTokenError} If the token's address doesn't match an existing token on the network.
    * @throws {ConfigurationError} If the operation requires a setting that is either missing from or invalid in the
    *   account's configuration.
